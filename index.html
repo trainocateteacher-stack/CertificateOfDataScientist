@@ -108,9 +108,17 @@
             <p class="text-[11px] text-slate-500">毎時10分休憩 / 11:50-12:50 昼休憩</p>
           </div>
           <button type="button" id="btn-dataset-overview" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold px-2.5 py-1 rounded border border-sky-200">
-            🎢 データ一覧
+            📊 データ一覧
           </button>
         </div>
+
+        <button type="button" id="btn-open-prologue" class="w-full mb-3 p-2.5 rounded-xl bg-gradient-to-r from-[#0f2942] to-[#166088] hover:opacity-95 text-white text-left flex items-center justify-between gap-2 shadow-xs">
+          <div>
+            <span class="block text-[10px] font-extrabold text-amber-300">PROLOGUE / 09:40</span>
+            <span class="text-xs font-extrabold">🎢 案件プロローグ（依頼の確認）</span>
+          </div>
+          <span class="text-xs text-sky-200">▶</span>
+        </button>
 
         <nav id="timetable-nav" class="space-y-3" aria-label="講義タイムテーブル">
           <!-- Populated dynamically by JS -->
@@ -118,8 +126,11 @@
       </div>
     </aside>
 
-    <!-- Right Content Area: Active Module (5-Step Flow) OR Dataset Explorer OR Instructor View -->
+    <!-- Right Content Area: Prologue OR Active Module (5-Step Flow) OR Dataset Explorer OR Instructor View -->
     <main class="lg:col-span-8 xl:col-span-9 space-y-6">
+
+      <!-- View 0: Case Prologue / Kickoff View -->
+      <div id="prologue-view" class="hidden space-y-6"></div>
 
       <!-- View 1: Student 5-Step Module View -->
       <div id="student-module-view" class="space-y-6">
@@ -132,19 +143,19 @@
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3 sm:p-4">
           <div class="grid grid-cols-5 gap-1.5 sm:gap-2 text-center text-xs font-bold">
             <a href="#step1-section" class="p-2 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">
-              <span class="block text-[10px] text-amber-600">STEP 1</span>① 導入4択 (Pre)
+              <span class="block text-[10px] text-amber-600">STEP 1</span>① 導入クイズ
             </a>
             <a href="#step2-section" class="p-2 rounded-lg bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100">
-              <span class="block text-[10px] text-purple-600">STEP 2</span>② かるい解説
+              <span class="block text-[10px] text-purple-600">STEP 2</span>② ポイント解説
             </a>
             <a href="#step3-section" class="p-2 rounded-lg bg-orange-50 text-orange-900 border border-orange-200 hover:bg-orange-100">
-              <span class="block text-[10px] text-orange-600">STEP 3</span>③ スライド解説
+              <span class="block text-[10px] text-orange-600">STEP 3</span>③ スライド要点
             </a>
             <a href="#step4-section" class="p-2 rounded-lg bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100">
               <span class="block text-[10px] text-sky-600">STEP 4</span>④ データ演習
             </a>
             <a href="#step5-section" class="p-2 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100">
-              <span class="block text-[10px] text-emerald-600">STEP 5</span>⑤ 類似4択 (Post)
+              <span class="block text-[10px] text-emerald-600">STEP 5</span>⑤ 確認クイズ
             </a>
           </div>
         </div>
@@ -152,42 +163,43 @@
         <!-- STEP 1: Pre-Quiz (導入4択問題) -->
         <section id="step1-section" class="bg-white rounded-xl border-2 border-amber-300 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="step-badge bg-amber-100 text-amber-900">STEP 1：まずは直観で挑戦！ DS検定 導入4択クイズ (Pre-Quiz)</span>
+            <span class="step-badge bg-amber-100 text-amber-900">STEP 1：導入4択クイズ</span>
             <span id="step1-status-badge" class="text-xs font-bold text-slate-500">未回答</span>
           </div>
           <div id="step1-content"></div>
         </section>
 
-        <!-- STEP 2: Light Hook Explanation (かるい問題の解説) -->
+        <!-- STEP 2: Point Explanation -->
         <section id="step2-section" class="bg-white rounded-xl border border-purple-200 shadow-sm p-5 sm:p-6">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="step-badge bg-purple-100 text-purple-900">STEP 2：かるい問題の解説 ＆ なぜここで引っかかる？</span>
+            <span class="step-badge bg-purple-100 text-purple-900">STEP 2：解説と着眼点</span>
           </div>
           <div id="step2-content"></div>
         </section>
 
-        <!-- STEP 3: Slide Explanation (スライド解説) -->
+        <!-- STEP 3: Slide Explanation -->
         <section id="step3-section" class="bg-white rounded-xl border border-orange-200 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span class="step-badge bg-orange-100 text-orange-900">STEP 3：スライド要点・図解解説（テキスト完全連動）</span>
+            <span class="step-badge bg-orange-100 text-orange-900">STEP 3：スライドの要点</span>
             <span id="step3-pages-badge" class="text-xs font-extrabold bg-slate-100 text-slate-700 px-2.5 py-1 rounded"></span>
           </div>
           <div id="step3-content" class="space-y-4"></div>
         </section>
 
-        <!-- STEP 4: Interactive Theme Park Data Lab (テーマパーク実践演習) -->
+        <!-- STEP 4: Interactive Theme Park Data Lab -->
         <section id="step4-section" class="bg-white rounded-xl border-2 border-sky-400 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span class="step-badge bg-sky-100 text-sky-900">STEP 4：テーマパークデータで直観操作！インタラクティブ実践演習</span>
-            <span id="step4-status-badge" class="text-xs font-bold text-sky-700">操作してミッションを記録しよう</span>
+            <span class="step-badge bg-sky-100 text-sky-900">STEP 4：テーマパークデータ演習</span>
+            <span id="step4-status-badge" class="text-xs font-bold text-sky-700">演習を進めて案件ノートに記録</span>
           </div>
+          <div id="step4-mission-bar" class="mb-4"></div>
           <div id="step4-lab-container" class="space-y-4"></div>
         </section>
 
-        <!-- STEP 5: Post-Quiz (仕上げ類似4択問題ふたたび) -->
+        <!-- STEP 5: Post-Quiz -->
         <section id="step5-section" class="bg-white rounded-xl border-2 border-emerald-400 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="step-badge bg-emerald-100 text-emerald-900">STEP 5：理解度チェック！類似4択問題＆テキスト練習問題リベンジ (Post-Quiz)</span>
+            <span class="step-badge bg-emerald-100 text-emerald-900">STEP 5：理解度チェック（類似4択）</span>
             <span id="step5-status-badge" class="text-xs font-bold text-slate-500">未回答</span>
           </div>
           <div id="step5-content"></div>
@@ -209,14 +221,21 @@
       <div id="dataset-explorer-view" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
-            <span class="step-badge bg-sky-100 text-sky-900">共通題材データベース</span>
-            <h2 class="text-lg font-extrabold text-slate-900 mt-1">🎢 待ち時間データ（wait_times_raw）一覧</h2>
+            <span class="step-badge bg-sky-100 text-sky-900">共通題材データベース（支給3ファイル）</span>
+            <h2 id="exp-title" class="text-lg font-extrabold text-slate-900 mt-1">🎢 待ち時間データ（wait_times_raw.csv）</h2>
           </div>
           <button type="button" id="btn-close-dataset-view" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">
             ✕ 講義モジュールに戻る
           </button>
         </div>
-        <div class="flex flex-wrap gap-2 items-center bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+        <!-- データセット切替タブ -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-ds="wait_times_raw" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-[#0f2942] text-white text-xs font-extrabold cursor-pointer">🎢 wait_times_raw.csv（待ち時間）</button>
+          <button type="button" data-ds="survey_raw" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">📋 survey_raw.csv（アンケート生データ）</button>
+          <button type="button" data-ds="daily_ops" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">📅 daily_ops.csv（日別運営記録）</button>
+        </div>
+        <!-- フィルターバー（wait_times_raw用） -->
+        <div id="exp-filters-wait" class="flex flex-wrap gap-2 items-center bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
           <label class="font-bold">天気:
             <select id="exp-weather" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
               <option value="">すべて</option>
@@ -243,25 +262,55 @@
           </label>
           <button type="button" id="btn-exp-reset" class="px-3 py-1 rounded bg-slate-200 hover:bg-slate-300 font-bold">条件リセット</button>
         </div>
+        <!-- フィルターバー（survey_raw用） -->
+        <div id="exp-filters-survey" class="hidden flex flex-wrap gap-2 items-center bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+          <label class="font-bold">年:
+            <select id="exp-sv-year" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="">すべて (2025/2026)</option>
+              <option value="2026">2026年</option>
+              <option value="2025">2025年</option>
+            </select>
+          </label>
+          <label class="font-bold">回答方法:
+            <select id="exp-sv-channel" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="">すべて</option>
+              <option value="paper">紙 (paper)</option>
+              <option value="app">アプリ (app)</option>
+            </select>
+          </label>
+          <label class="font-bold">確認フィルタ:
+            <select id="exp-sv-focus" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="">すべて</option>
+              <option value="pii_text">自由記述に個人情報あり（氏名・電話・会員番号等）</option>
+              <option value="has_email">email が入っている行</option>
+              <option value="missing_sat">総合満足度が欠損の行</option>
+            </select>
+          </label>
+          <button type="button" id="btn-exp-sv-reset" class="px-3 py-1 rounded bg-slate-200 hover:bg-slate-300 font-bold">条件リセット</button>
+        </div>
+        <!-- フィルターバー（daily_ops用） -->
+        <div id="exp-filters-ops" class="hidden flex flex-wrap gap-2 items-center bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+          <label class="font-bold">年:
+            <select id="exp-ops-year" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="">すべて (2025/2026)</option>
+              <option value="2026">2026年</option>
+              <option value="2025">2025年</option>
+            </select>
+          </label>
+          <label class="font-bold">天気:
+            <select id="exp-ops-weather" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="">すべて</option>
+              <option value="sunny">晴れ (sunny)</option>
+              <option value="cloudy">曇り (cloudy)</option>
+              <option value="rainy">雨 (rainy)</option>
+            </select>
+          </label>
+          <button type="button" id="btn-exp-ops-reset" class="px-3 py-1 rounded bg-slate-200 hover:bg-slate-300 font-bold">条件リセット</button>
+        </div>
         <div id="exp-metrics" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs"></div>
         <div class="overflow-x-auto max-h-96 border border-slate-200 rounded-lg">
           <table class="w-full text-xs text-left border-collapse">
-            <thead class="bg-slate-800 text-white sticky top-0">
-              <tr>
-                <th class="p-2">record_id</th>
-                <th class="p-2">日付</th>
-                <th class="p-2">天気</th>
-                <th class="p-2">気温</th>
-                <th class="p-2">来園者数</th>
-                <th class="p-2">アトラクション</th>
-                <th class="p-2">分類</th>
-                <th class="p-2">時刻</th>
-                <th class="p-2">公式待ち時間</th>
-                <th class="p-2">一般列</th>
-                <th class="p-2">出口評価</th>
-                <th class="p-2">売店売上</th>
-              </tr>
-            </thead>
+            <thead id="exp-thead" class="bg-slate-800 text-white sticky top-0"></thead>
             <tbody id="exp-tbody" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
@@ -450,6 +499,7 @@
 
   <script src="assets/data.js?v=4"></script>
   <script src="assets/sqldb.js?v=4"></script>
+  <script src="assets/story.js?v=17"></script>
   <script>
   (function () {
     "use strict";
@@ -523,16 +573,17 @@
         title: "Di-Lite 3領域とデータサイエンティストの3大スキル",
         goal: "デジタルリテラシー（Di-Lite）の3試験と、DS検定が定義する3つのスキルセット（ビジネス力・データサイエンス力・データエンジニアリング力）をテーマパークの課題と結びつけて説明できる。",
         preQuiz: {
-          q: "【導入4択】テーマパークの「待ち時間が長くて顧客満足度が下がっている」という問題を解決したいとき、最初に「どのアトラクションの目標待ち時間を何分にするか（KGI/KPI）」を定義する力は、DS検定の3つのスキルセットのうちどれに該当するでしょうか？",
+          multi: true,
+          q: "運営部長から「アンケートの満足度が4月から6月で下がっている。待ち時間のせいだと思うので、対策を提言してほしい」と依頼を受けました。この提言を完成させるために、どんな力が必要でしょうか？（当てはまるものをすべて選択してください）",
           options: [
-            "1. データエンジニアリング力（環境構築・SQL・プログラミング）",
-            "2. ビジネス力（課題背景を理解し、ビジネス課題を整理・解決する力）",
-            "3. データサイエンス力（統計数理・機械学習・データ可視化）",
-            "4. ハードウェア保守力（遊具の物理的な点検・修理スキル）"
+            "1. ビジネス力（課題背景の理解・目的やKPIの整理・改善提言）",
+            "2. データサイエンス力（統計数理・データ可視化・仮説検証）",
+            "3. データエンジニアリング力（データ基盤の構築・SQLによる抽出・運用管理）",
+            "4. 設備保守力（アトラクションの物理的な点検・整備スキル）"
           ],
-          answer: 1,
-          hookTitle: "「データ分析＝数学やプログラミング」だけではありません！",
-          hookText: "DS検定では、いきなり計算やAI開発を始めるのではなく、まず『課題背景を理解してビジネス課題を整理する＝ビジネス力（159項目）』、次に『統計やAIで分析する＝データサイエンス力（309項目）』、そして『データベースやシステムとして実装・運用する＝データエンジニアリング力（182項目）』の3つが揃って初めて価値が出ると定義しています（スライド p.15-16）。"
+          answer: [0, 1, 2],
+          hookTitle: "部長の求める提言を完成させるには、3つの力すべてが必要になる",
+          hookText: "データ分析と聞くと統計やプログラミング（2や3）だけを思い浮かべがちですが、いきなりデータを触り始めると「部長が本当に知りたいこと」とズレた報告になってしまいます。まずは依頼の背景と目的・KPIを整理する<strong>「1. ビジネス力（159項目）」</strong>、次にアンケートや待ち時間データを可視化・統計で確かめる<strong>「2. データサイエンス力（309項目）」</strong>、そしてデータを安全に抽出・蓄積し継続運用を支える<strong>「3. データエンジニアリング力（182項目）」</strong>の3つすべてが揃って、はじめて説得力のある提言が完成します。"
         },
         slidePoints: [
           {
@@ -547,7 +598,7 @@
           }
         ],
         caseMemo: { from: "運営部長", text: "着任おめでとう。さっそくだが、アンケートの満足度が4月から6月で下がっている。待ち時間のせいだと思うので、対策を提言してほしい。" },
-        record: { tag: null, prompt: "この依頼で必要になる3つのスキルを、自分の言葉で分けてください", placeholder: "例：ビジネス力＝依頼の目的を確かめる／データサイエンス力＝…／データエンジニアリング力＝…" },
+        record: null,
         labType: "m1_skill_sorter",
         postQuiz: {
           q: "【類似4択リベンジ】デジタルリテラシー協議会が定義する「Di-Lite」の3領域と、DS検定リテラシーレベルの対象レベルに関する記述として、最も適切なものはどれか？（p.10, p.14）",
@@ -569,10 +620,37 @@
         chapter: "第2章 社会におけるデータ・AI利活用（前半）",
         slides: "p.17 - p.27, p.32",
         duration: "30分 (10:10-10:40)",
-        title: "データリテラシー3要素と「疑似相関」「誇張グラフ」の罠",
-        goal: "データを「読み解く・説明する・扱う」3つの力を理解し、テーマパークのデータから「疑似相関（交絡因子）」と「グラフの縦軸誇張」を見抜くことができる。",
+        title: "AI利活用とデータリテラシー（疑似相関・誇張グラフを見抜く）",
+        goal: "社会におけるデータ・AI利活用の広がりを踏まえ、AIが作った資料やグラフに対しても「読み解く・説明する・扱う」3つの力で疑似相関と縦軸の誇張を見抜ける。",
         preQuiz: {
-          q: "【導入4択（スライド p.32 練習問題1）】次のデータの組み合わせのうち、「相関関係はあるが、因果関係は無い（疑似相関）」と考えられるものはどれか？",
+          q: "運営部長は、生成AIにデータを読み込ませて会議資料（グラフと要約コメント）を作成し、その結果をそのまま信じています。AIやデータ分析の結果を業務で使う際に、人間側がまず気をつけるべき姿勢として最も適切なものはどれでしょうか？",
+          options: [
+            "1. AIが作成したグラフや要約は客観的なので、縦軸の目盛りや集計条件を確認せずそのまま意思決定に使う",
+            "2. AIが「強い相関がある」と出力した2つの指標は、必ず原因と結果（因果関係）があると判断する",
+            "3. AIは便利だが誤った解釈や誇張表現をすることもあるため、人間がデータの読み解き方やグラフの見せ方を確かめて判断する",
+            "4. AIには誤りの可能性があるため、業務では一切AIを使わず手計算だけで分析する"
+          ],
+          answer: 2,
+          hookTitle: "AIが作った資料でも、人間の「データリテラシー」で確かめる必要がある",
+          hookText: "AIはグラフを描いたり『相関がある』と文章化したりするのは得意ですが、縦軸を途中で切って差を大きく見せてしまったり、見かけ上の相関（疑似相関）を原因のように書いてしまったりすることがあります。AIの活用が広がるからこそ、人間側には<strong>『適切に読み解く力・説明する力・扱う力（データリテラシー）』</strong>が欠かせません。下のスライド要点を確認したら、部長がAIで作った資料を自分の手で確かめてみましょう。"
+        },
+        slidePoints: [
+          {
+            page: "p.21 - p.22",
+            title: "2-1. 社会におけるデータ・AI利活用（背景）",
+            body: "データ量の増加・計算性能の向上・AI技術の進歩により、さまざまな業務でビッグデータとAIが活用されています。<br>・<strong>4つのAI類型（p.22）</strong>：<strong>認識型AI</strong>（画像・音声認識）、<strong>会話型AI</strong>（チャットボット・翻訳）、<strong>予測型AI</strong>（需要予測・異常検知）、<strong>実行型AI</strong>（自動運転・制御）"
+          },
+          {
+            page: "p.24 - p.27",
+            title: "2-2. データリテラシーの3つの力（AIの出力を見抜く力）",
+            body: "AIやツールの出力をうのみにせず、人間が正しく判断するための基礎的素養です。<br>① <strong>適切に読み解く力（p.25）</strong>：分布・ばらつき、<strong>相関と因果（疑似相関）</strong>、母集団を意識する<br>② <strong>適切に説明する力（p.26）</strong>：<strong>縦軸を途中で切って誇張しない</strong>、条件を揃えた比較対象を設定する<br>③ <strong>適切に扱う力（p.27）</strong>：スプレッドシート等で並べ替えやクロス集計を行う"
+          }
+        ],
+        caseMemo: { from: "運営部長", text: "生成AIにデータを読み込ませて会議資料を作らせてみたんだ。満足度はこのとおり急降下だ。AIも『売店がよく売れる日ほど待ち時間が長い』と言っている。混雑が全部悪いんだよ。" },
+        record: null,
+        labType: "m2_spurious_and_axis",
+        postQuiz: {
+          q: "【スライド p.32 練習問題1】次のデータの組み合わせのうち、相関関係はあるが、因果関係は無いと考えられるものはどれか？",
           options: [
             "1. 数学のテストの点数と理科のテストの点数",
             "2. 気温とアイスクリームの販売数",
@@ -580,29 +658,7 @@
             "4. ある商品の仕入れ価格と販売価格"
           ],
           answer: 0,
-          hookTitle: "2つの数字が一緒に増えていても「原因と結果」とは限りません！",
-          hookText: "スライド p.25 の『小学校で学ぶ漢字の数が増えると身長が伸びる』と同じく、数学の点数が高いから理科の点数が上がるのではなく、背後に『学習習慣・基礎学力』という共通の第3要因があります（p.32, p.173 正解：1）。テーマパークでも『飲食（アイス）が売れる日ほど待ち時間が長い』というデータが出ますが、アイス禁止にしたら待ち時間は減るでしょうか？下の演習で確かめてみましょう！"
-        },
-        slidePoints: [
-          {
-            page: "p.21 - p.24",
-            title: "ビッグデータ×4つのAI類型と、データリテラシー3つの力",
-            body: "・<strong>4つのAI類型（p.22）</strong>：認識型AI（画像・音声認識）、会話型AI（チャットボット・翻訳）、予測型AI（需要予測・異常検知）、実行型AI（自動運転・制御）<br>・<strong>データリテラシーの3要素（p.24）</strong>：<br>① <strong>適切に読み解く力（p.25）</strong>：分布・ばらつき、相関と因果、母集団を意識する<br>② <strong>適切に説明する力（p.26）</strong>：縦軸を途中で切って誇張しない、条件を揃えた比較対象を設定する<br>③ <strong>適切に扱う力（p.27）</strong>：スプレッドシート等で並べ替えやクロス集計を行う"
-          }
-        ],
-        caseMemo: { from: "運営部長", text: "資料を用意しておいた。満足度はこのとおり急降下だ。それに売店がよく売れる日ほど待ち時間が長い。混雑が全部悪いんだよ。" },
-        record: { tag: "空", prompt: "部長の資料と相関から「言えること」と「まだ言えないこと」を分けて書いてください", placeholder: "例：言えること＝… ／ まだ言えないこと＝…" },
-        labType: "m2_spurious_and_axis",
-        postQuiz: {
-          q: "【類似4択リベンジ】テーマパークのデータ分析において、「飲食売上（アイスクリーム等）が多い日ほどアトラクションの平均待ち時間が長い」という強い正の相関が見られた。このデータの解釈とグラフ表現として最も適切なものはどれか？（p.25-26）",
-          options: [
-            "1. アイスクリームの販売が待ち時間増加の直接の原因（因果関係）であるため、アイスの販売を中止すれば待ち時間は短くなる",
-            "2. 「気温や週末の来園者数増加」という共通要因によって両方とも増えている疑似相関の可能性が高いため、天候や来園者数で条件を揃えて比較する",
-            "3. グラフで報告する際は、少しの差でも劇的に見えるよう縦軸の最小値を意図的に切り取って強調するのが適切である",
-            "4. 相関関係が確認できた場合は、いかなる場合でも100%因果関係があると断定してよい"
-          ],
-          answer: 1,
-          explanation: "正解は2です。「気温・来園者数」という第3の要因が飲食売上と待ち時間の双方を押し上げているため、条件を揃えた比較（層別化）が必要です（p.25-26）。また、縦軸を切り取って誇張するグラフは不適切です（p.26）。"
+          explanation: "正解は1です。数学の点数が高いから理科の点数が上がるのではなく、「学習習慣や基礎学力」という共通の要因によって両方が高くなる疑似相関です（2と4は因果関係があり、3は相関がありません。スライド p.25, p.32, p.173）。"
         }
       },
 
@@ -616,16 +672,16 @@
         title: "個人情報保護法・GDPR・AI社会原則とデータ倫理",
         goal: "顧客のアクセスログや行動データを活用する際の法規制（個人情報保護法・GDPR・CCPA）、匿名加工情報、AI社会原則を正しく判断できる。",
         preQuiz: {
-          q: "【導入4択（スライド p.32 練習問題2）】自社のサイトにアクセスした顧客の情報を活用する際に、最も適切なものはどれか？",
+          q: "情報システム課から、メールアドレスや自由記述（一部に氏名・電話番号・会員番号が混在）が入ったままのアンケート生データ（survey_raw.csv）を受け取りました。分析を始める前の対応として最も適切なものはどれでしょうか？",
           options: [
-            "1. 顧客がサイトにアクセスした際に得られた顧客データを分析の対象として自由に利用する。",
-            "2. 取得したデータに対し、個人を特定できないように匿名加工した上で利用する。",
-            "3. 削除要請があった日付以降のデータを削除したうえで、それ以外のデータを利用する。",
-            "4. 適切に匿名加工したデータが漏洩した場合、どのようなデータが漏洩したかという情報は社内に留めておく。"
+            "1. 自社が集めたアンケートデータなので、メールアドレスもそのまま残して外部の生成AIサービスにアップロードする",
+            "2. 分析に不要なメールアドレス列を削除し、自由記述に含まれる個人を特定できる情報も伏せ字・匿名加工した上で扱う",
+            "3. 個人が特定できても社内だけで見れば問題ないため、そのまま全社員に共有フォルダで配布する",
+            "4. 万一データ漏洩が起きた場合でも、匿名加工してあれば社内に留めて公表・報告は一切しない"
           ],
           answer: 1,
-          hookTitle: "「自社サイトに集まったデータだから何をしても自由」は大間違い！",
-          hookText: "個人を特定できる顧客データを無断で目的外利用することは個人情報保護法やGDPRに抵触します。特定の個人を識別できないよう適切に『匿名加工情報』に変換して活用すること、また万一漏洩が起きた場合は社内に隠蔽せず適切に報告・公表することが求められます（スライド p.29, p.32, p.173 正解：2）。"
+          hookTitle: "分析を始める前に、個人を特定できる情報の扱い方を確認する",
+          hookText: "自社が集めた顧客データであっても、個人を特定できる情報を目的外に利用したり、そのまま外部へ持ち出したりすることは個人情報保護法やGDPRなどのルールに抵触します。分析に不要な列を削除し、特定の個人を識別できない形（匿名加工情報など）に整えてから扱うこと、さらに万一の漏洩時も隠蔽せず適切に報告することが基本です。"
         },
         slidePoints: [
           {
@@ -638,15 +694,15 @@
         record: { tag: null, prompt: "分析を始める前に、消す・加工する列とその理由を書いてください", placeholder: "例：email は… ／ free_text は…" },
         labType: "m3_ethics_judge",
         postQuiz: {
-          q: "【類似4択リベンジ】テーマパークが海外観光客を含む来園者アプリの位置情報・購買ログをAI分析に活用する際のコンプライアンスとAI社会原則に関する記述として、適切なものはどれか？（p.29, p.62）",
+          q: "【スライド p.32 練習問題2】自社のサイトにアクセスした顧客の情報を活用する際に、最も適切なものはどれか？",
           options: [
-            "1. 日本国内のテーマパークであれば、EU在住者のデータを扱っていてもGDPR（EU一般データ保護規則）やCCPAを意識する必要は一切ない",
-            "2. AI社会原則では「公平性・説明責任・透明性・人間中心の判断」が重視されており、顧客データは個人を特定できないよう匿名加工や暗号化を施して安全に管理する",
-            "3. 園内の防犯カメラ映像や顔認証データは個人情報に該当しないため、SNSに無断公開してよい",
-            "4. AIが出した予測結果については、人間は一切確認せず100%無条件に従うのが「人間中心のAI社会原則」である"
+            "1. 顧客がサイトにアクセスした際に得られた顧客データを分析の対象として自由に利用する。",
+            "2. 取得したデータに対し、個人を特定できないように匿名加工した上で利用する。",
+            "3. 削除要請があった日付以降のデータを削除したうえで、それ以外のデータを利用する。",
+            "4. 適切に匿名加工したデータが漏洩した場合、どのようなデータが漏洩したかという情報は社内に留めておく。"
           ],
           answer: 1,
-          explanation: "正解は2です。データは国境をまたいで活用されるためGDPRやCCPAも押さえる必要があり（p.62）、AI社会原則（公平性・説明責任・透明性・人間中心）と匿名加工・暗号化による保護が不可欠です（p.29）。"
+          explanation: "正解は2です。顧客データを分析に活用する際は、特定の個人を識別できないよう適切に匿名加工した上で利用します。また、漏洩が起きた場合は社内に留めず適切に報告・公表する必要があります（スライド p.29, p.32, p.173）。"
         }
       },
 
@@ -660,7 +716,7 @@
         title: "データドリブン思考・KPIツリー分解と「空・雨・傘」",
         goal: "ビジネスの目的（KGI）をKPIツリーで要素分解し、データから得た事実を「空・雨・傘」や「WHYの並び立て」で論理的な提案ストーリーに組み立てられる。",
         preQuiz: {
-          q: "【導入4択】テーマパークのプロジェクトマネージャーから「今年のパーク全体の売上高を前年比+10%達成したい」という目標が示された。このとき、最終目標である「売上高+10%」と、それを達成するために中間管理する「1日あたり来園者数」「飲食購買率」などの指標の呼び方の組み合わせとして正しいものはどれか？（p.43, p.47）",
+          q: "運営部長から「いざ本格的にデータ分析を進めるとなると、まず最初に何を決めておけばいいんだ？」と聞かれました。データドリブンな進め方で、分析に着手する前に依頼主とすり合わせる「最終目標の指標」と「そこに向けて追いかける中間指標」の組み合わせとして正しいものはどれでしょうか？",
           options: [
             "1. 最終目標：KPI ／ 中間指標：KGI",
             "2. 最終目標：KGI（重要目標達成指標） ／ 中間指標：KPI（重要業績評価指標）",
@@ -668,23 +724,23 @@
             "4. 最終目標：サブクエリ ／ 中間指標：正規化"
           ],
           answer: 1,
-          hookTitle: "目的（KGI）を見失うと、分析の「手戻り」が発生します！",
-          hookText: "スライド p.44 にあるように、PMが『売上を上げたい』と思っているのに、データサイエンティストが勝手に『コスト削減のために仕入れデータを分析しました』と報告すると大きな手戻りになります。まずゴールである KGI（Goal）を定め、それを KPIツリー（p.47）で『来園者数 × 客単価』のように分解して認識を合わせることがデータドリブンの第一歩です。"
+          hookTitle: "いきなり集計に入らず、まず最終目標（KGI）と進め方（スコープ）を合わせる",
+          hookText: "分析を始める前に依頼主（運営部長）とゴールがズレていると、せっかく集計しても「知りたかったのはそれじゃない」と大きな手戻りになります。たとえばテーマパーク全体の最終目標（<strong>KGI</strong>）を<strong>パーク売上</strong>と置くと、来園者数・リピート（平均来園回数）を通じて<strong>顧客満足度</strong>が重要な中間指標（<strong>KPI</strong>）としてつながります。まずは目標と調査範囲（スコープ）をすり合わせ、まだ分かっていない「満足度低下の本当の原因（KSF）」を午後のデータ分析で突き止めていきましょう。"
         },
         slidePoints: [
           {
             page: "p.40 - p.47",
             title: "データドリブンとKPIツリーによる目的の明確化",
-            body: "・<strong>役割分担（p.40-41）</strong>：ビジネスリーダー（領域特定・活用）⇄ PM（ビジネス課題を分析課題へ翻訳・品質管理）⇄ データサイエンティスト（理解・収集・分析・評価）<br>・<strong>KGIとKPIツリー（p.43, p.47）</strong>：<code>売上(KGI) ＝ 購買者数 × 客単価 ＝ (のべ来園者数 × 購買率) × 客単価</code> のように要素分解し、どこを何%改善するか道筋を具体化する。"
+            body: "・<strong>役割分担（p.40-41）</strong>：ビジネスリーダー（領域特定・活用）⇄ PM（ビジネス課題を分析課題へ翻訳・品質管理）⇄ データサイエンティスト（理解・収集・分析・評価）<br>・<strong>KGIとKPIツリー（p.43, p.47）</strong>：最終目標（KGI）を構成要素（KPI）に分解し、どこを改善するかの道筋と手戻り防止の認識合わせを行う（p.44）。"
           },
           {
             page: "p.48 - p.50",
             title: "スコーピング（5フォース）とストーリーライン（WHYの並び立て / 空・雨・傘）",
-            body: "・<strong>スコーピング（p.48）</strong>：「要求（やりたいこと）」を洗い出し、「要件（できること）」を絞る。現状分析には<strong>5フォース分析</strong>（業界内競争、新規参入者、代替品、買い手の交渉力、売り手の交渉力）を活用。<br>・<strong>空・雨・傘（p.50）</strong>：<strong>「空（事実・課題の確認）」➔「雨（解釈・課題の深堀）」➔「傘（結論・アクション）」</strong>の順序で論理を組み立てる。"
+            body: "・<strong>スコーピング（p.48）</strong>：「要求（やりたいこと）」を洗い出し、「要件（できること）」を絞る。業界の競争環境を整理する枠組みとして<strong>5フォース分析</strong>（業界内競争、新規参入者、代替品、買い手の交渉力、売り手の交渉力）がある。<br>・<strong>空・雨・傘（p.50）</strong>：<strong>「空（事実・課題の確認）」➔「雨（解釈・課題の深堀）」➔「傘（結論・アクション）」</strong>の順序で論理を組み立てる。"
           }
         ],
-        caseMemo: { from: "運営部長", text: "で、何を目標にして、何を見ればいいんだ？" },
-        record: { tag: "空", prompt: "満足度を最終目標（KGI）にした KPI と、確かめたい仮説を書いてください", placeholder: "例：KGI＝… ／ KPI＝… ／ 仮説＝…" },
+        caseMemo: { from: "運営部長", text: "なるほど、思い込みやデータの扱いには気をつけないとな。それで、いざ本格的にデータ分析を進めるとなると、どういう手順で何から手をつければいいんだ？ まず最初に決めておくべきことを整理してくれ。" },
+        record: null,
         labType: "m4_kpi_and_sru",
         postQuiz: {
           q: "【類似4択リベンジ】論理的思考のアプローチである「スコーピング」「5フォース分析」「空・雨・傘」に関する記述として、最も適切なものはどれか？（p.48-50）",
@@ -753,12 +809,39 @@
         id: "m6",
         code: "Module 6",
         chapter: "第4章 データサイエンス力①（データ確認と4大可視化）",
-        slides: "p.66 - p.82, p.129",
+        slides: "p.66 - p.82",
         duration: "35分 (13:15-13:50)",
         title: "データチェックリストと4大グラフ（ヒストグラム・クロス集計・箱ひげ・散布図）",
         goal: "データの偏り（常連客アンケート等）や異常値を点検し、ヒストグラム・クロス集計表・箱ひげ図（四分位数）・散布図（相関係数 r）を正しく使い分けられる。",
         preQuiz: {
-          q: "【導入4択（スライド p.129 練習問題2）】2変数または3変数のデータの分布（関係性）を把握するために利用する可視化表現として適切なものはどれか？",
+          q: "先輩データサイエンティストから「まずはテーマパークの実データ全体を眺めよう」と声をかけられました。退園時アンケートの満足度が6月に下がった理由を探るため、分析の最初に行う「データ確認・理解」の姿勢として最も適切なものはどれでしょうか？",
+          options: [
+            "1. 全体の平均点だけを見て、6月にパークの品質が急落したとすぐ結論づける",
+            "2. 件数や回答方法・年代などの内訳に偏りや欠損がないか確認し、グラフやクロス集計で全体の傾向を把握する",
+            "3. 都合の悪い数値や外れ値が見つかったら、理由を確認せずその場で削除して平均を上げ直す",
+            "4. 回答数が極端に少ない日の平均値も、回答数が多い日と同じ重みでそのまま断定材料にする"
+          ],
+          answer: 1,
+          hookTitle: "いきなり結論を出さず、「データ確認」と「可視化による全体把握」から始める",
+          hookText: "データを手に入れたら、まずは件数・期間・偏り・欠損・異常値を点検する<strong>「データ確認」</strong>を行い、次にヒストグラム・クロス集計表・箱ひげ図・散布図などで全体の傾向をつかむ<strong>「データ理解」</strong>へ進むのがデータハンドリングの基本です。このあとのスライド要点と実データ演習で、4つのグラフの使い分けを身につけましょう。"
+        },
+        slidePoints: [
+          {
+            page: "p.72 - p.76",
+            title: "データハンドリング3段階・データチェックリスト・データが示す意味",
+            body: "・<strong>インフォデミックとデータ利用（p.72）</strong>：不正確な情報や恣意的なグラフに振り回されないよう、適切なデータハンドリングが重要。<br>・<strong>データハンドリング3段階（p.73）</strong>：①データ確認 ➔ ②データ理解（可視化・基本統計量） ➔ ③データ加工。<br>・<strong>データチェックリスト（p.74）</strong>：①データ項目（抜け漏れ・重複）②データ量（件数・期間）③データ質（偏り・欠損・異常値/外れ値）の3観点で点検。<br>・<strong>データ確認の具体例（p.75-76）</strong>：<em>常連客のみのアンケート</em>は満足度が高く偏る／<em>1か月間まったく同じ出退勤時刻</em>はシステム不具合や人為的加工を疑う。"
+          },
+          {
+            page: "p.77 - p.82",
+            title: "4つの可視化手法と相関係数 r (-1 〜 +1)",
+            body: "・<strong>ヒストグラム（p.78）</strong>：区間（ビン）ごとの度数分布。区間幅の設定（10分幅 vs 5分幅）で見える情報が変わる。<br>・<strong>クロス集計表（p.79）</strong>：2つのカテゴリ因子（例：天気 × 分類）を掛け合わせて平均や件数を集計。<br>・<strong>箱ひげ図（p.80）</strong>：最小値・<strong>第1四分位数(Q1)</strong>・<strong>中央値</strong>・<strong>第3四分位数(Q3)</strong>・最大値・外れ値で散らばりを表現。<br>・<strong>散布図と相関係数 r（p.81-82）</strong>：2変数の関係をプロット。相関係数 r は <strong>-1 〜 +1</strong> の範囲をとり、+1 に近いほど強い正の相関、-1 に近いほど強い負の相関、0 に近いほど無相関。"
+          }
+        ],
+        caseMemo: { from: "先輩データサイエンティスト", text: "ここからは、いよいよテーマパークの実データを使って『2026年4〜6月に退園時アンケートの総合満足度が下がった原因』を確かめていこう。いきなり結論を決めつけず、まずはグラフや表でデータ全体を眺めるのが鉄則だ。『どの層・どの回答方法の満足度が下がっているのか』『待ち時間や天候は2025年（前年）と比べてどう違うのか』を、4つの可視化手法で順番に見ていこう。" },
+        record: { tag: "雨", prompt: "グラフで見えた「満足度が下がった理由の候補」を書いてください", placeholder: "例：6月は回答方法が… ／ 一般列の待ち時間が… ／ 雨の日は…" },
+        labType: "m6_four_charts",
+        postQuiz: {
+          q: "【理解度チェック（第4章 練習問題2）】2変数または3変数のデータの分布（関係性）を把握するために利用する可視化表現として適切なものはどれか？",
           options: [
             "1. 棒グラフ",
             "2. 散布図",
@@ -766,34 +849,7 @@
             "4. 折れ線グラフ"
           ],
           answer: 1,
-          hookTitle: "「1つの変数のばらつき」を見るのか、「2つの変数の関係」を見るのかでグラフが変わります！",
-          hookText: "2つの量的データ（例：来園者数と待ち時間、家の広さと家賃）の関係性・相関を見るには『散布図』（3変数なら円の大きさを加えたバブルチャート）を使います（p.81, p.129, p.175 正解：2）。一方、1つの変数の分布を見るなら『ヒストグラム（p.78）』や『箱ひげ図（p.80）』を使います。"
-        },
-        slidePoints: [
-          {
-            page: "p.73 - p.76",
-            title: "データハンドリング3段階と「データが示す意味・背景」の罠",
-            body: "・<strong>データハンドリング（p.73）</strong>：①データ確認 ➔ ②データ理解（可視化・基本統計量） ➔ ③データ加工。<br>・<strong>データ確認の具体例（p.75-76）</strong>：<br>① <em>常連客のみの満足度アンケート</em>：常連客は元々満足度が高い偏りがあり、1回しか来なかった不満客が漏れている。<br>② <em>1か月間まったく同じ出退勤時刻のデータ</em>：システム不具合または人為的に加工された疑いがある。"
-          },
-          {
-            page: "p.78 - p.82",
-            title: "4つの可視化手法と相関係数 r (-1 〜 +1)",
-            body: "・<strong>ヒストグラム（p.78）</strong>：区間（ビン）ごとの度数分布。区間幅の設定（10分幅 vs 5分幅）で見える情報が変わる。<br>・<strong>クロス集計表（p.79）</strong>：2つのカテゴリ因子（例：天気 × エリア）を掛け合わせて平均や件数を集計。<br>・<strong>箱ひげ図（p.80）</strong>：最小値・<strong>第1四分位数(Q1)</strong>・<strong>中央値</strong>・<strong>第3四分位数(Q3)</strong>・最大値・外れ値で散らばりを表現。<br>・<strong>散布図と相関係数 r（p.81-82）</strong>：$-1 \le r \le +1$。$+1$に近いほど強い正の相関、$-1$に近いほど強い負の相関、$0$に近いほど無相関。"
-          }
-        ],
-        caseMemo: { from: "先輩データサイエンティスト", text: "まずは全体を眺めよう。誰の回答で下がっているのか、去年と比べてどうかも見てみるといい。" },
-        record: { tag: "雨", prompt: "グラフで見えた「満足度が下がった理由の候補」を書いてください", placeholder: "例：6月は回答方法が… ／ 一般列の待ち時間が… ／ 雨の日は…" },
-        labType: "m6_four_charts",
-        postQuiz: {
-          q: "【類似4択リベンジ】9個のデータ「 1, 2, 6, 7, 10, 12, 15, 18, 19 」の箱ひげ図を作成したとき、「第1四分位数」「中央値」「第3四分位数」の組み合わせとして正しいものはどれか？（スライド p.80）",
-          options: [
-            "1. 第1四分位数 = 2 ／ 中央値 = 10 ／ 第3四分位数 = 18",
-            "2. 第1四分位数 = 4 ／ 中央値 = 10 ／ 第3四分位数 = 16.5",
-            "3. 第1四分位数 = 6 ／ 中央値 = 12 ／ 第3四分位数 = 15",
-            "4. 第1四分位数 = 1 ／ 中央値 = 10 ／ 第3四分位数 = 19"
-          ],
-          answer: 1,
-          explanation: "正解は2です（スライド p.80 の図解そのまま！）。9個の中央（5番目）が 中央値 = 10。中央値より小さい4個 {1, 2, 6, 7} の中央値は (2+6)÷2 = 4（第1四分位数）。大きい4個 {12, 15, 18, 19} の中央値は (15+18)÷2 = 16.5（第3四分位数）となります。"
+          explanation: "正解は2（散布図）です。2つの量的データの関係性・相関を把握するには散布図を使います（3変数の場合は円の大きさ等を加えたバブルチャート）。1変数の分布を見るならヒストグラム（p.78）や箱ひげ図（p.80）を使います（スライド p.81, p.129）。"
         }
       },
 
@@ -1314,11 +1370,11 @@
           <p class="text-xs sm:text-sm text-slate-600 mt-1.5 bg-slate-50 border-l-4 border-[#1677a8] p-2.5 rounded-r-lg">
             <strong>🎯 この単元のゴール：</strong> ${m.goal}
           </p>
-          ${m.caseMemo ? `
+          ${window.ParkStory ? ParkStory.renderCaseMemo(m, PARK) : (m.caseMemo ? `
           <div class="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs sm:text-sm">
             <span class="font-extrabold text-amber-900">📨 案件メモ（${m.caseMemo.from}より）</span>
             <p class="mt-1 text-slate-800">${m.caseMemo.text}</p>
-          </div>` : ""}
+          </div>` : "")}
         `;
       }
 
@@ -1346,10 +1402,14 @@
             </div>
           `
           )
-          .join("");
+          .join("") + (window.ParkStory && ParkStory.renderBonusColumn ? ParkStory.renderBonusColumn(m) : "");
       }
 
-      // STEP 4: Interactive Hands-On Lab
+      // STEP 4: Mission Bar & Interactive Hands-On Lab
+      const s4Badge = document.getElementById("step4-status-badge");
+      if (s4Badge) s4Badge.textContent = m.record ? "演習を進めて案件ノートに記録" : "演習を進めて確認";
+      const missionEl = document.getElementById("step4-mission-bar");
+      if (missionEl) missionEl.innerHTML = window.ParkStory ? ParkStory.renderMissionBar(m) : "";
       renderStep4Lab(m);
 
       // STEP 5: Post-Quiz
@@ -1364,11 +1424,30 @@
       if (indEl) indEl.textContent = `${m.code} (${currentModuleIdx + 1} / ${MODULES.length})`;
     }
 
+    function getSelectedChoices(ans) {
+      if (!ans) return [];
+      if (Array.isArray(ans.choices)) return ans.choices;
+      return typeof ans.choice === "number" ? [ans.choice] : [];
+    }
+
+    function formatChoiceLabel(ans, circled = false) {
+      const list = getSelectedChoices(ans);
+      if (!list.length) return "-";
+      if (circled) return list.map((i) => ["①", "②", "③", "④"][i] || "?").join("");
+      return list.map((i) => i + 1).join(", ");
+    }
+
+    function isCorrectOption(quizObj, idx) {
+      return Array.isArray(quizObj.answer) ? quizObj.answer.includes(idx) : idx === quizObj.answer;
+    }
+
     function renderQuizStep(stage, m) {
       const isPre = stage === "pre";
       const quizObj = isPre ? m.preQuiz : m.postQuiz;
+      const isMulti = Boolean(quizObj.multi);
       const savedMap = isPre ? studentState.preAnswers : studentState.postAnswers;
       const saved = savedMap[m.id];
+      const savedChoices = getSelectedChoices(saved);
 
       const container = document.getElementById(isPre ? "step1-content" : "step5-content");
       const badge = document.getElementById(isPre ? "step1-status-badge" : "step5-status-badge");
@@ -1376,18 +1455,83 @@
 
       if (badge) {
         if (saved) {
+          const lbl = formatChoiceLabel(saved);
           badge.innerHTML = saved.correct
-            ? `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">⭕ 回答済（選択肢${saved.choice + 1}：正解！）</span>`
-            : `<span class="text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded">❌ 回答済（選択肢${saved.choice + 1}を選択）</span>`;
+            ? `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">⭕ 回答済（選択肢${lbl}：正解）</span>`
+            : `<span class="text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded">❌ 回答済（選択肢${lbl}を選択）</span>`;
         } else {
-          badge.innerHTML = `<span class="text-slate-500">選択肢を選んで「回答を記録」を押してください</span>`;
+          badge.innerHTML = `<span class="text-slate-500">${isMulti ? "当てはまるものをすべて選んで回答してください" : "選択肢を選んで回答してください"}</span>`;
         }
+      }
+
+      if (isMulti) {
+        const optsHtml = quizObj.options
+          .map((opt, idx) => {
+            const isSelected = savedChoices.includes(idx);
+            const isCorrectChoice = isCorrectOption(quizObj, idx);
+            let cls = isSelected
+              ? "border-sky-500 bg-sky-50 text-slate-900 font-bold"
+              : "border-slate-200 bg-slate-50 hover:bg-sky-50 text-slate-800";
+            if (saved) {
+              if (isCorrectChoice) cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+              else if (isSelected) cls = "border-rose-400 bg-rose-50 text-rose-950";
+            }
+            const rightTag = saved
+              ? isCorrectChoice
+                ? (isSelected ? "⭕ 正解（選択済）" : "⭕ 正解（未選択）")
+                : (isSelected ? "❌ 不要（あなたの選択）" : "")
+              : "";
+            return `
+              <label class="option-btn w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm flex items-center justify-between gap-2 cursor-pointer ${cls}">
+                <span class="flex items-center gap-2.5">
+                  <input type="checkbox" data-idx="${idx}" class="quiz-multi-chk w-4 h-4 accent-[#1677a8] rounded" ${isSelected ? "checked" : ""}>
+                  <span>${opt}</span>
+                </span>
+                <span class="text-xs font-extrabold shrink-0">${rightTag}</span>
+              </label>
+            `;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <p class="text-sm sm:text-base font-bold text-slate-900 mb-3 leading-relaxed">${quizObj.q}</p>
+          <div class="space-y-2">${optsHtml}</div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <span id="quiz-multi-hint-${stage}" class="text-xs text-slate-500">複数選択できます（いくつ選んでも構いません）</span>
+            <button type="button" id="btn-quiz-multi-submit-${stage}" class="bg-[#1677a8] hover:bg-[#125e85] text-white text-xs sm:text-sm font-extrabold px-5 py-2 rounded-xl shadow-xs cursor-pointer">
+              ${saved ? "選び直して再回答する ▶" : "この選択で回答する ▶"}
+            </button>
+          </div>
+        `;
+
+        const submitBtn = document.getElementById(`btn-quiz-multi-submit-${stage}`);
+        if (submitBtn) {
+          submitBtn.addEventListener("click", () => {
+            const picked = [...container.querySelectorAll(".quiz-multi-chk:checked")].map((el) => Number(el.dataset.idx)).sort((a, b) => a - b);
+            if (!picked.length) {
+              const h = document.getElementById(`quiz-multi-hint-${stage}`);
+              if (h) h.innerHTML = `<span class="text-rose-600 font-bold">1つ以上選択してください。</span>`;
+              return;
+            }
+            const expected = [...quizObj.answer].sort((a, b) => a - b);
+            const isOk = picked.length === expected.length && picked.every((v, i) => v === expected[i]);
+            savedMap[m.id] = {
+              choices: picked,
+              choice: picked[0],
+              correct: isOk,
+              time: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })
+            };
+            saveLocalState();
+            renderActiveModule();
+          });
+        }
+        return;
       }
 
       const optsHtml = quizObj.options
         .map((opt, idx) => {
           const isSelected = saved && saved.choice === idx;
-          const isCorrectChoice = idx === quizObj.answer;
+          const isCorrectChoice = isCorrectOption(quizObj, idx);
           let cls = "border-slate-200 bg-slate-50 hover:bg-sky-50 text-slate-800";
           if (saved) {
             if (isCorrectChoice) cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
@@ -1409,10 +1553,10 @@
         const preSaved = studentState.preAnswers[m.id];
         const growthMsg =
           preSaved && !preSaved.correct && saved.correct
-            ? "🎉 素晴らしい！Step 1の導入クイズでは惜しくも不正解でしたが、演習を経て見事リベンジ正解を達成しました！"
+            ? "正解です。STEP 1 から理解が深まりました。"
             : saved.correct
-            ? "✅ バッチリ正解です！この単元のDS検定ポイントをしっかり習得できています。"
-            : "💡 解説を確認して、もう1度選択肢を見直してみましょう（何度でも選び直せます）。";
+            ? "正解です。この単元の要点を押さえられています。"
+            : "下の解説を確認して、もう一度見直してみましょう（選び直せます）。";
         feedbackHtml = `
           <div class="mt-4 p-4 rounded-xl border ${saved.correct ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"} text-xs sm:text-sm space-y-1">
             <div class="font-extrabold">${growthMsg}</div>
@@ -1430,7 +1574,7 @@
       container.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const choiceIdx = Number(btn.dataset.idx);
-          const isOk = choiceIdx === quizObj.answer;
+          const isOk = isCorrectOption(quizObj, choiceIdx);
           savedMap[m.id] = {
             choice: choiceIdx,
             correct: isOk,
@@ -1450,13 +1594,13 @@
         ? `<div class="mb-2 inline-block text-xs font-extrabold px-2.5 py-1 rounded ${
             preSaved.correct ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"
           }">
-            Step 1 のあなたの回答：選択肢 ${preSaved.choice + 1} （${preSaved.correct ? "⭕ 正解！" : "💡 引っかかりやすいポイントを確認しましょう"}）
+            STEP 1 のあなたの回答：選択肢 ${formatChoiceLabel(preSaved)} （${preSaved.correct ? "⭕ 正解" : "ポイントを確認しましょう"}）
            </div>`
-        : `<div class="mb-2 text-xs text-purple-700 font-bold">👆 まずは上の Step 1 で直観で1つ選択肢をクリックしてみましょう！</div>`;
+        : `<div class="mb-2 text-xs text-purple-700 font-bold">👆 まずは上の STEP 1 に回答してから確認しましょう。</div>`;
 
       s2.innerHTML = `
         ${statusBanner}
-        <h3 class="text-base font-extrabold text-purple-950 mb-1.5">💡 ${m.preQuiz.hookTitle}</h3>
+        <h3 class="text-base font-extrabold text-purple-950 mb-1.5">${m.preQuiz.hookTitle}</h3>
         <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${m.preQuiz.hookText}</p>
       `;
     }
@@ -1564,7 +1708,6 @@
               </div>
             </div>
           </div>
-          ${renderLabSaveBox(m, "あなたが業務で最も伸ばしたいスキル領域（ビジネス力 / DS力 / DE力）とその理由", "例：ビジネス力。データの集計結果を他部署への提案につなげたいため。")}
         `;
 
         const checkM1 = () => {
@@ -1574,11 +1717,14 @@
           document.getElementById("m1-res-a").innerHTML = a ? (a === "biz" ? "<span class='text-emerald-700'>⭕ 正解！目的定義・合意形成はビジネス力です。</span>" : "<span class='text-rose-600'>💡 課題整理・目標設定は「ビジネス力」です。</span>") : "";
           document.getElementById("m1-res-b").innerHTML = b ? (b === "ds" ? "<span class='text-emerald-700'>⭕ 正解！統計・可視化・AIモデリングはDS力です。</span>" : "<span class='text-rose-600'>💡 統計・機械学習・可視化は「データサイエンス力」です。</span>") : "";
           document.getElementById("m1-res-c").innerHTML = c ? (c === "de" ? "<span class='text-emerald-700'>⭕ 正解！DB構築・SQL・セキュリティはDE力です。</span>" : "<span class='text-rose-600'>💡 基盤・SQL・セキュリティは「データエンジニアリング力」です。</span>") : "";
+          const badgeEl = document.getElementById("step4-status-badge");
+          if (badgeEl && a === "biz" && b === "ds" && c === "de") {
+            badgeEl.innerHTML = `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 3問とも確認済</span>`;
+          }
         };
         ["m1-task-a", "m1-task-b", "m1-task-c"].forEach((id) => {
           document.getElementById(id).addEventListener("change", checkM1);
         });
-        wireLabSaveBox(m, () => "タスクA=ビジネス力、タスクB=データサイエンス力、タスクC=データエンジニアリング力の3領域の役割分担を確認完了。");
         return;
       }
 
@@ -1608,6 +1754,9 @@
               </div>
               <p class="text-xs text-slate-600">日ごとの「売店売上の合計」と「平均待ち時間」の関係です（2026年4〜6月、90日。1点が1日）。点にマウスを重ねると詳細が出ます。</p>
               <div id="m2-scatter-box" class="bg-white border border-slate-200 rounded-lg p-3"></div>
+              <div id="m2-scatter-detail" class="bg-slate-900 text-slate-100 rounded-lg px-3 py-2 text-[11px] font-bold min-h-[2rem] flex items-center">
+                👆 グラフ上の点にマウスを重ねる（またはクリックする）と、その日の詳細がここに表示されます
+              </div>
               <p id="m2-scatter-caption" class="text-xs font-bold text-slate-700"></p>
             </div>
 
@@ -1618,27 +1767,43 @@
               </div>
               <p class="text-xs text-slate-600">アンケートの総合満足度（1〜5）の月平均です。縦軸の最小値を 3.4 から 1 に戻すと、印象はどう変わりますか？</p>
               <input id="m2-axis-slider" type="range" min="1" max="3.4" step="0.2" value="3.4" class="w-full">
-              <div id="m2-bar-box" class="bg-white border border-slate-200 rounded-lg p-3 h-40 flex items-end justify-around gap-4"></div>
+              <div id="m2-bar-box" class="bg-white border border-slate-200 rounded-lg p-3 h-56 flex items-end justify-around gap-4"></div>
             </div>
           </div>
-          ${renderLabSaveBox(m, "", "")}
         `;
 
         let stratified = false;
         const renderScatter = () => {
-          const circles = pts.map((p) => {
+          const circles = pts.map((p, idx) => {
             const cx = 30 + ((p.food - xMin) / (xMax - xMin)) * 245;
             const cy = 135 - ((p.wait - yMin) / (yMax - yMin)) * 120;
             const color = !stratified ? "#1677a8" : p.vis <= q1 ? "#2563eb" : p.vis <= q2 ? "#16a34a" : "#dc2626";
-            return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="${color}" opacity="0.8"><title>${p.date}：売上${p.food.toLocaleString()}円／待ち${ParkData.fmt(p.wait)}分／来園${p.vis.toLocaleString()}人</title></circle>`;
+            return `<g class="m2-pt cursor-pointer" data-idx="${idx}">
+              <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="transparent"/>
+              <circle class="m2-dot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.8" fill="${color}" opacity="0.85" stroke="#ffffff" stroke-width="0.6"/>
+            </g>`;
           }).join("");
-          document.getElementById("m2-scatter-box").innerHTML = `
-            <svg viewBox="0 0 290 155" class="w-full h-40">
+          const scatterEl = document.getElementById("m2-scatter-box");
+          scatterEl.innerHTML = `
+            <svg viewBox="0 0 290 155" class="w-full h-44">
               <line x1="28" y1="10" x2="28" y2="138" stroke="#94a3b8"/><line x1="28" y1="138" x2="280" y2="138" stroke="#94a3b8"/>
               <text x="150" y="152" font-size="9" text-anchor="middle" fill="#475569">横軸：その日の売店売上の合計（円）</text>
               <text x="10" y="75" font-size="9" text-anchor="middle" fill="#475569" transform="rotate(-90 10 75)">平均待ち時間（分）</text>
               ${circles}
             </svg>`;
+          const detailEl = document.getElementById("m2-scatter-detail");
+          const showPt = (g) => {
+            const p = pts[Number(g.dataset.idx)];
+            if (!p || !detailEl) return;
+            scatterEl.querySelectorAll(".m2-dot").forEach((d) => { d.setAttribute("r", "3.8"); d.setAttribute("stroke", "#ffffff"); d.setAttribute("stroke-width", "0.6"); });
+            const dot = g.querySelector(".m2-dot");
+            if (dot) { dot.setAttribute("r", "6"); dot.setAttribute("stroke", "#0f172a"); dot.setAttribute("stroke-width", "1.5"); }
+            detailEl.innerHTML = `📅 <span class="text-amber-300 mx-1">${p.date}</span> ｜ 売店売上：${p.food.toLocaleString()}円 ｜ 平均待ち：${ParkData.fmt(p.wait)}分 ｜ 来園者：${p.vis.toLocaleString()}人`;
+          };
+          scatterEl.querySelectorAll(".m2-pt").forEach((g) => {
+            g.addEventListener("mouseenter", () => showPt(g));
+            g.addEventListener("click", () => showPt(g));
+          });
           document.getElementById("m2-scatter-caption").innerHTML = stratified
             ? `🔍 <strong>来園者数で色分け：</strong>🔵少ない日／🟢ふつうの日／🔴多い日。色が左下から右上へ順に並んでいます。来園者数の影響を取り除いた相関は <strong>r = ${ParkData.fmt(rPart, 2)}</strong> です。`
             : `👀 <strong>全体：</strong>相関係数 <strong>r = ${ParkData.fmt(rAll, 2)}</strong>。売店がよく売れる日ほど待ち時間が長いように見えますが…？`;
@@ -1665,7 +1830,6 @@
         document.getElementById("m2-axis-slider").addEventListener("input", renderBars);
         renderScatter();
         renderBars();
-        wireLabSaveBox(m, () => `言えること：日別の売店売上と平均待ち時間の相関は r=${ParkData.fmt(rAll, 2)}。まだ言えないこと：来園者数の影響を除くと r=${ParkData.fmt(rPart, 2)} なので、売店と待ち時間に直接の関係があるとは言えない。満足度は${ParkData.fmt(monthly[0].val, 2)}→${ParkData.fmt(monthly[2].val, 2)}だが、縦軸を1から描くと差は小さく見える。`);
         return;
       }
 
@@ -1724,71 +1888,202 @@
         return;
       }
 
-      // ---- M4 Lab: KPI Tree & Sky-Rain-Umbrella Builder ----
+      // ---- M4 Lab: スライド p.47・p.48・p.50 の図と完全連動する3タブ演習 ----
       if (m.labType === "m4_kpi_and_sru") {
-        box.innerHTML = `
-          <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-4">
-            <h4 class="text-sm font-extrabold text-slate-900">🌳 演習1：動くKPIツリー分解シミュレーター（スライド p.47 連動）</h4>
-            <p class="text-xs text-slate-600">KGI「1日あたり飲食売上高 400万円（現状比+15%）」を達成するために、どのKPI（来園者数・購買率・客単価）を伸ばすかスライダーを動かしてシミュレーションしましょう。</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-3.5 rounded-xl border border-slate-200 text-xs">
-              <div>
-                <label class="font-bold block">① のべ来園者数: <strong id="m4-vis-val" class="text-sky-700">10,000</strong> 人</label>
-                <input id="m4-vis" type="range" min="6000" max="15000" step="500" value="10000" class="w-full mt-1">
-              </div>
-              <div>
-                <label class="font-bold block">② 飲食購買率: <strong id="m4-rate-val" class="text-sky-700">35</strong> %</label>
-                <input id="m4-rate" type="range" min="20" max="60" step="1" value="35" class="w-full mt-1">
-              </div>
-              <div>
-                <label class="font-bold block">③ 平均客単価: <strong id="m4-unit-val" class="text-sky-700">1,000</strong> 円</label>
-                <input id="m4-unit" type="range" min="800" max="1500" step="50" value="1000" class="w-full mt-1">
-              </div>
-            </div>
-            <div id="m4-kgi-result" class="bg-[#0f2942] text-white p-3 rounded-xl text-xs sm:text-sm font-bold text-center"></div>
+        const kpiChoices = [
+          { val: "", label: "-- 当てはまる指標を選択 --" },
+          { val: "unit", label: "客単価（チケット・売店等）" },
+          { val: "repeat", label: "平均来園回数（リピート）" },
+          { val: "temp", label: "当日の平均気温（掛け算の要素ではない）" },
+          { val: "comm", label: "スタッフの通勤時間（無関係）" }
+        ];
+        const f5Spots = [
+          { id: "new",   pos: "md:col-start-2 md:row-start-1", title: "上：新規参入者",       ans: "new",   hint: "近隣に新しい大型レジャー施設が開業する脅威" },
+          { id: "supp",  pos: "md:col-start-1 md:row-start-2", title: "左：売り手の交渉力",   ans: "supp",  hint: "人気キャラクター版権元や遊具メーカーの値上げ" },
+          { id: "rival", pos: "md:col-start-2 md:row-start-2", title: "中央：業界内での競争", ans: "rival", hint: "既存の大手テーマパーク同士の集客・価格競争" },
+          { id: "buyer", pos: "md:col-start-3 md:row-start-2", title: "右：買い手の交渉力",   ans: "buyer", hint: "SNS口コミで比較され、不満客が他施設へ流れる（※今回の満足度低下に直結！）" },
+          { id: "sub",   pos: "md:col-start-2 md:row-start-3", title: "下：代替品の存在",     ans: "sub",   hint: "動画配信・ゲーム・旅行など他の休日レジャーへの流出" }
+        ];
+        const f5Options = [
+          { val: "", label: "-- テーマパークの脅威を選択 --" },
+          { val: "rival", label: "既存の大手テーマパーク同士の集客競争" },
+          { val: "new",   label: "近隣に新しい大型レジャー施設が開業する" },
+          { val: "sub",   label: "動画配信・旅行など他の休日レジャーへの流出" },
+          { val: "buyer", label: "SNS口コミで比較され、来園者が他施設へ乗り換える" },
+          { val: "supp",  label: "人気キャラ版権元やアトラクション製造元の値上げ" }
+        ];
+        const sruSlots = [
+          { id: "sky",  badge: "🌤️ 空（事実・課題の確認）",    ans: "sky",  bg: "bg-sky-50 border-sky-300",     exp: "データ上で確認できている事実（4〜6月の満足度平均の低下）です。" },
+          { id: "rain", badge: "🌧️ 雨（解釈・これから確かめる仮説）", ans: "rain", bg: "bg-indigo-50 border-indigo-300", exp: "午後（Module 6以降）にデータで深堀り・検証する仮説です。" },
+          { id: "umb",  badge: "☂️ 傘（結論・アクション方針）",   ans: "umb",  bg: "bg-emerald-50 border-emerald-300", exp: "事実と検証を踏まえて夕方に提言するアクション方針です。" }
+        ];
+        const sruOptions = [
+          { val: "", label: "-- 当てはまる文を選択 --" },
+          { val: "sky",  label: "4〜6月にかけて、退園時アンケートの総合満足度の平均が下がっている" },
+          { val: "rain", label: "待ち時間の変化や回答者層の変化が、満足度低下に関係しているのではないか" },
+          { val: "umb",  label: "原因をデータで特定したうえで、待ち時間対策や調査運用の改善案を提言する" }
+        ];
 
-            <h4 class="text-sm font-extrabold text-slate-900 pt-2">☂️ 演習2：「空・雨・傘」ストーリーライン作成（スライド p.50 連動）</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div class="bg-white p-3 rounded-lg border border-slate-200">
-                <strong class="text-sky-800 block mb-1">🌤️ 空（事実・課題の確認）</strong>
-                <textarea id="m4-sky" rows="3" class="w-full border border-slate-300 rounded p-2" placeholder="例：部長の資料では、アンケートの満足度が4月から6月で下がっている"></textarea>
-              </div>
-              <div class="bg-white p-3 rounded-lg border border-slate-200">
-                <strong class="text-sky-800 block mb-1">🌧️ 雨（解釈・課題の深堀）</strong>
-                <textarea id="m4-rain" rows="3" class="w-full border border-slate-300 rounded p-2" placeholder="例：（仮説）待ち時間が長くなったからでは？ 本当かどうかは M6 以降のデータで確かめる"></textarea>
-              </div>
-              <div class="bg-white p-3 rounded-lg border border-slate-200">
-                <strong class="text-sky-800 block mb-1">☂️ 傘（結論・アクション）</strong>
-                <textarea id="m4-umb" rows="3" class="w-full border border-slate-300 rounded p-2" placeholder="例：（いまは仮の打ち手でよい。最後の M12 で書き直す）"></textarea>
-              </div>
-            </div>
-          </div>
-          ${renderLabSaveBox(m, "あなたの『空・雨・傘』改善提案まとめ（下の保存ボタンで講師画面へ提出されます）", "空・雨・傘の提案を入力")}
-        `;
-
-        const updateKpi = () => {
-          const v = Number(document.getElementById("m4-vis").value);
-          const r = Number(document.getElementById("m4-rate").value);
-          const u = Number(document.getElementById("m4-unit").value);
-          document.getElementById("m4-vis-val").textContent = v.toLocaleString();
-          document.getElementById("m4-rate-val").textContent = r;
-          document.getElementById("m4-unit-val").textContent = u.toLocaleString();
-          const buyers = Math.round(v * (r / 100));
-          const sales = buyers * u;
-          const achieved = sales >= 4000000;
-          document.getElementById("m4-kgi-result").innerHTML = `
-            KGI 売上高 ＝ 購買者数 ${buyers.toLocaleString()}人 (来園${v.toLocaleString()}×購買率${r}%) × 客単価 ${u.toLocaleString()}円 ＝ <span class="text-amber-300 text-base">${(sales / 10000).toFixed(1)} 万円</span>
-            ${achieved ? "🎉 【目標400万円 達成！】" : "（目標400万円まであと " + ((4000000 - sales) / 10000).toFixed(1) + " 万円）"}
-          `;
+        const state = { tab: "kpi", kpi: { a: "", b: "" }, f5: {}, sru: {} };
+        const checkDone = () => {
+          const okKpi = state.kpi.a === "unit" && state.kpi.b === "repeat";
+          const okF5 = f5Spots.every((s) => state.f5[s.id] === s.ans);
+          const okSru = sruSlots.every((s) => state.sru[s.id] === s.ans);
+          const cnt = [okKpi, okF5, okSru].filter(Boolean).length;
+          const badgeEl = document.getElementById("step4-status-badge");
+          if (badgeEl) {
+            badgeEl.innerHTML = cnt === 3
+              ? `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 3つの図すべて確認済</span>`
+              : `<span class="text-sky-700">進捗：${cnt} / 3 つの図を完了</span>`;
+          }
+          return { okKpi, okF5, okSru };
         };
-        ["m4-vis", "m4-rate", "m4-unit"].forEach((id) => document.getElementById(id).addEventListener("input", updateKpi));
-        updateKpi();
 
-        wireLabSaveBox(m, () => {
-          const s = document.getElementById("m4-sky").value.trim();
-          const r = document.getElementById("m4-rain").value.trim();
-          const u = document.getElementById("m4-umb").value.trim();
-          return `KGI＝アンケートの総合満足度。仮説の段階の空・雨・傘：【空】${s} ➔ 【雨】${r} ➔ 【傘】${u}`;
-        });
+        const renderM4 = () => {
+          const done = checkDone();
+          const tabBtn = (id, label, isOk) => `
+            <button type="button" data-m4tab="${id}" class="m4-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition ${
+              state.tab === id ? "bg-[#0f2942] text-white shadow-xs" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+            }">${isOk ? "✅ " : ""}${label}</button>`;
+
+          let bodyHtml = "";
+          if (state.tab === "kpi") {
+            const optsHtml = (cur) => kpiChoices.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
+            const fbA = !state.kpi.a ? "" : state.kpi.a === "unit"
+              ? `<span class="text-emerald-700">⭕ 正解！「パーク売上 ＝ のべ来園者数 × 客単価」です。</span>`
+              : `<span class="text-rose-700">💡 「のべ来園者数 × ○○ ＝ パーク売上」になる指標を選びましょう（スライド p.47）。</span>`;
+            const fbB = !state.kpi.b ? "" : state.kpi.b === "repeat"
+              ? `<span class="text-emerald-700">⭕ 正解！「のべ来園者数 ＝ ユニーク来園者数 × 平均来園回数」です。</span>`
+              : `<span class="text-rose-700">💡 「ユニーク来園者数 × ○○ ＝ のべ来園者数」になる指標を選びましょう（スライド p.47）。</span>`;
+
+            bodyHtml = `
+              <p class="text-xs text-slate-600">スライド p.47 と同じ<strong>掛け算の KPI ツリー</strong>で「パーク売上（KGI）」を分解すると、今回の<strong>顧客満足度</strong>がどこにつながるかが見えてきます。2つの空欄を埋めて完成させましょう。</p>
+              <div class="overflow-x-auto pb-1">
+                <div class="min-w-[680px] grid grid-cols-12 items-center gap-2 bg-white border border-slate-200 rounded-xl p-4 text-xs">
+                  <!-- 左：KGI -->
+                  <div class="col-span-3">
+                    <div class="bg-[#0f2942] text-white rounded-xl p-3 text-center shadow-xs">
+                      <span class="block text-[10px] text-amber-300 font-extrabold">KGI（最終目標）</span>
+                      <strong class="text-sm">パーク売上</strong>
+                      <span class="block text-[10px] text-sky-200 mt-0.5">チケット＋売店等</span>
+                    </div>
+                  </div>
+                  <!-- イコール -->
+                  <div class="col-span-1 text-center font-extrabold text-slate-400 text-base">＝</div>
+                  <!-- 中央：第2階層（のべ来園者数 × 客単価） -->
+                  <div class="col-span-3 space-y-2">
+                    <div class="bg-sky-50 border-2 border-sky-300 rounded-xl p-2.5 text-center font-extrabold text-sky-950">
+                      のべ来園者数
+                      <span class="block text-[10px] font-normal text-sky-700 mt-0.5">さらに右へ分解 ➔</span>
+                    </div>
+                    <div class="text-center font-extrabold text-slate-400">×</div>
+                    <div class="bg-amber-50/80 border-2 border-amber-300 rounded-xl p-2 space-y-1">
+                      <span class="block text-[10px] font-extrabold text-amber-900">空欄①（売上の構成要素）</span>
+                      <select id="m4-kpi-a" class="w-full border border-amber-400 rounded px-2 py-1 text-xs font-bold bg-white">${optsHtml(state.kpi.a)}</select>
+                      <div class="text-[11px] font-bold">${fbA}</div>
+                    </div>
+                  </div>
+                  <!-- イコール（上枝の分解） -->
+                  <div class="col-span-1 text-center font-extrabold text-sky-500 text-base self-start pt-4">＝</div>
+                  <!-- 右：第3階層（ユニーク来園者数 × 平均来園回数 → 顧客満足度） -->
+                  <div class="col-span-4 space-y-2 self-start">
+                    <div class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-2 text-center font-extrabold text-slate-800">
+                      ユニーク来園者数
+                      <span class="block text-[10px] font-normal text-slate-500">＝ 商圏人口 × 認知率 (p.47)</span>
+                    </div>
+                    <div class="text-center font-extrabold text-slate-400">×</div>
+                    <div class="bg-sky-50/70 border-2 border-sky-300 rounded-xl p-2 space-y-1">
+                      <span class="block text-[10px] font-extrabold text-sky-900">空欄②（のべ来園者数の分解）</span>
+                      <select id="m4-kpi-b" class="w-full border border-sky-400 rounded px-2 py-1 text-xs font-bold bg-white">${optsHtml(state.kpi.b)}</select>
+                      <div class="text-[11px] font-bold">${fbB}</div>
+                    </div>
+                    <div class="text-center text-[11px] font-extrabold text-rose-600">▲ 大きく左右する先行指標</div>
+                    <div class="bg-rose-50 border-2 border-rose-400 rounded-xl p-2.5 text-center shadow-2xs">
+                      <span class="block text-[10px] font-extrabold text-rose-700">🎯 今回の調査テーマ</span>
+                      <strong class="text-xs text-rose-950">顧客満足度（総合満足度）</strong>
+                      <span class="block text-[10px] font-mono text-rose-700 mt-0.5">overall_sat ／ 再来園意向</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-slate-800 leading-relaxed">
+                <strong class="text-amber-950">💡 ここから先（なぜ満足度が下がったか＝KSF）は午後で突き止める</strong><br>
+                パーク売上（KGI）を分解していくと、リピート（平均来園回数）を左右する重要指標として<strong>顧客満足度</strong>が位置づけられます。ただし「何が顧客満足度を下げているのか（KSF：重要成功要因）」はまだ分からない段階なので、午後のデータ分析（Module 6以降）で原因を特定してから、Module 10 で毎週追う現場 KPI を定めます。
+              </div>`;
+          } else if (state.tab === "f5") {
+            const optsHtml = (cur) => f5Options.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
+            bodyHtml = `
+              <p class="text-xs text-slate-600">スライド p.48 の<strong>5（ファイブ）フォース分析</strong>と同じ十字配置です。テーマパークを取り巻く5つの脅威を当てはめて、「なぜ今回の満足度低下を最優先スコープにするのか」を確認しましょう。</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 bg-white border border-slate-200 rounded-xl p-4 text-xs">
+                ${f5Spots.map((sp) => {
+                  const cur = state.f5[sp.id] || "";
+                  const isRight = cur && cur === sp.ans;
+                  const boxCls = sp.id === "rival"
+                    ? "bg-amber-50 border-2 border-amber-400"
+                    : sp.id === "buyer"
+                    ? "bg-rose-50/70 border-2 border-rose-300"
+                    : "bg-slate-50 border border-slate-300";
+                  const fb = !cur ? "" : isRight
+                    ? `<div class="text-[11px] font-bold text-emerald-700 mt-1">⭕ 正解：${sp.hint}</div>`
+                    : `<div class="text-[11px] font-bold text-rose-700 mt-1">💡 もう一度見直してみましょう（${sp.title}に合う脅威はどれ？）</div>`;
+                  return `
+                    <div class="${sp.pos} ${boxCls} rounded-xl p-3 space-y-1.5 shadow-2xs">
+                      <div class="font-extrabold text-slate-900">${sp.title}</div>
+                      <select data-f5="${sp.id}" class="m4-f5-sel w-full border border-slate-300 rounded px-2 py-1 text-[11px] font-bold bg-white">${optsHtml(cur)}</select>
+                      ${fb}
+                    </div>`;
+                }).join("")}
+              </div>`;
+          } else {
+            const optsHtml = (cur) => sruOptions.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
+            bodyHtml = `
+              <p class="text-xs text-slate-600">スライド p.50 の<strong>「空・雨・傘」</strong>の順序に合わせて、調査前の部長との認識合わせ（p.44 手戻り防止）を組み立てましょう。</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                ${sruSlots.map((sl) => {
+                  const cur = state.sru[sl.id] || "";
+                  const isRight = cur && cur === sl.ans;
+                  const fb = !cur ? "" : isRight
+                    ? `<div class="text-[11px] font-bold text-emerald-800 mt-1.5">⭕ 正解：${sl.exp}</div>`
+                    : `<div class="text-[11px] font-bold text-rose-700 mt-1.5">💡 「${sl.badge}」の役割に合う文を選びましょう。</div>`;
+                  return `
+                    <div class="${sl.bg} border-2 rounded-xl p-3 space-y-2">
+                      <div class="font-extrabold text-slate-900">${sl.badge}</div>
+                      <select data-sru="${sl.id}" class="m4-sru-sel w-full border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">${optsHtml(cur)}</select>
+                      ${fb}
+                    </div>`;
+                }).join("")}
+              </div>`;
+          }
+
+          box.innerHTML = `
+            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-sm font-extrabold text-slate-900">📐 演習：スライド p.46〜50 の3つの図をテーマパーク案件に当てはめる</h4>
+                <div class="flex flex-wrap gap-1.5">
+                  ${tabBtn("kpi", "① KPIツリー図 (p.47)", done.okKpi)}
+                  ${tabBtn("f5",  "② 5フォース十字図 (p.48)", done.okF5)}
+                  ${tabBtn("sru", "③ 空・雨・傘 (p.50)", done.okSru)}
+                </div>
+              </div>
+              ${bodyHtml}
+            </div>`;
+
+          box.querySelectorAll(".m4-tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => { state.tab = btn.dataset.m4tab; renderM4(); });
+          });
+          const selA = document.getElementById("m4-kpi-a");
+          const selB = document.getElementById("m4-kpi-b");
+          if (selA) selA.addEventListener("change", () => { state.kpi.a = selA.value; renderM4(); });
+          if (selB) selB.addEventListener("change", () => { state.kpi.b = selB.value; renderM4(); });
+          box.querySelectorAll(".m4-f5-sel").forEach((s) => {
+            s.addEventListener("change", () => { state.f5[s.dataset.f5] = s.value; renderM4(); });
+          });
+          box.querySelectorAll(".m4-sru-sel").forEach((s) => {
+            s.addEventListener("change", () => { state.sru[s.dataset.sru] = s.value; renderM4(); });
+          });
+        };
+
+        renderM4();
         return;
       }
 
@@ -2410,33 +2705,106 @@
     // =========================================================================
     // 7. DATASET EXPLORER VIEW
     // =========================================================================
+    let currentDatasetTab = "wait_times_raw";
+
     function renderDatasetExplorer() {
+      const titleEl = document.getElementById("exp-title");
+      const theadEl = document.getElementById("exp-thead");
+      const tbodyEl = document.getElementById("exp-tbody");
+      const metricsEl = document.getElementById("exp-metrics");
+      const titles = {
+        wait_times_raw: "🎢 待ち時間データ（wait_times_raw.csv）",
+        survey_raw: "📋 退園時アンケート生データ（survey_raw.csv）",
+        daily_ops: "📅 日別運営記録（daily_ops.csv）"
+      };
+      if (titleEl) titleEl.textContent = titles[currentDatasetTab] || titles.wait_times_raw;
+      document.querySelectorAll(".exp-tab-btn").forEach((b) => {
+        const act = b.dataset.ds === currentDatasetTab;
+        b.className = act
+          ? "exp-tab-btn px-3.5 py-2 rounded-lg bg-[#0f2942] text-white text-xs font-extrabold cursor-pointer"
+          : "exp-tab-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer";
+      });
+      document.getElementById("exp-filters-wait").classList.toggle("hidden", currentDatasetTab !== "wait_times_raw");
+      document.getElementById("exp-filters-survey").classList.toggle("hidden", currentDatasetTab !== "survey_raw");
+      document.getElementById("exp-filters-ops").classList.toggle("hidden", currentDatasetTab !== "daily_ops");
+
+      if (!PARK) {
+        metricsEl.innerHTML = "";
+        theadEl.innerHTML = "";
+        tbodyEl.innerHTML = `<tr><td class="p-3">${PARK_ERROR ? "データを読み込めませんでした：" + PARK_ERROR : "データを読み込んでいます…"}</td></tr>`;
+        return;
+      }
+      const cell = (v, unit = "") => (v === null || v === undefined || v === "" ? "-" : `${typeof v === "number" ? v.toLocaleString() : v}${unit}`);
+
+      if (currentDatasetTab === "survey_raw") {
+        const yr = document.getElementById("exp-sv-year").value;
+        const ch = document.getElementById("exp-sv-channel").value;
+        const focus = document.getElementById("exp-sv-focus").value;
+        const piiRe = /\d{3}-\d{4}-\d{4}|会員番号|@/;
+        let rows = PARK.survey_raw.filter((r) => (!yr || r.date.startsWith(yr)) && (!ch || r.channel === ch));
+        if (focus === "pii_text") rows = rows.filter((r) => piiRe.test(r.free_text || ""));
+        else if (focus === "has_email") rows = rows.filter((r) => Boolean(r.email));
+        else if (focus === "missing_sat") rows = rows.filter((r) => r.overall_sat === null);
+
+        const emailCnt = rows.filter((r) => Boolean(r.email)).length;
+        const piiTextCnt = rows.filter((r) => piiRe.test(r.free_text || "")).length;
+        const missCnt = rows.filter((r) => r.overall_sat === null).length;
+        metricsEl.innerHTML = [
+          ["該当件数", `${rows.length.toLocaleString()} 件`],
+          ["平均総合満足度", `${ParkData.fmt(ParkData.mean(rows.map((r) => r.overall_sat)), 2)}`],
+          ["email あり", `${emailCnt.toLocaleString()} 件`],
+          ["自由記述に個人情報", `${piiTextCnt.toLocaleString()} 件`],
+          ["満足度 欠損", `${missCnt.toLocaleString()} 件`]
+        ].map(([k, v]) => `<div class="bg-sky-50 border border-sky-200 p-2.5 rounded-lg"><span>${k}</span><strong class="block text-sm text-slate-900">${v}</strong></div>`).join("");
+
+        theadEl.innerHTML = `<tr><th class="p-2">id</th><th class="p-2">date</th><th class="p-2">channel</th><th class="p-2">age_group</th><th class="p-2">companion</th><th class="p-2">visit_type</th><th class="p-2">pass</th><th class="p-2">overall_sat</th><th class="p-2">wait_sat</th><th class="p-2">complaint</th><th class="p-2">free_text</th><th class="p-2">email</th></tr>`;
+        tbodyEl.innerHTML = rows.slice(0, 200).map((r) => {
+          const hasPiiText = piiRe.test(r.free_text || "");
+          const hasMail = Boolean(r.email);
+          const isMiss = r.overall_sat === null;
+          const cls = hasPiiText ? "bg-rose-100 font-bold text-rose-950" : isMiss ? "bg-amber-50" : hasMail ? "bg-rose-50/50" : "even:bg-slate-50";
+          return `<tr class="${cls}"><td class="p-2">${r.response_id}</td><td class="p-2 whitespace-nowrap">${r.date}</td><td class="p-2">${r.channel}</td><td class="p-2 whitespace-nowrap">${r.age_group}</td><td class="p-2 whitespace-nowrap">${r.companion}</td><td class="p-2 whitespace-nowrap">${r.visit_type}</td><td class="p-2">${r.priority_pass}</td><td class="p-2">${r.overall_sat === null ? "欠損" : r.overall_sat}</td><td class="p-2">${cell(r.wait_sat)}</td><td class="p-2">${r.complaint_flag}</td><td class="p-2 min-w-[12rem]">${r.free_text || ""}</td><td class="p-2 font-mono">${r.email || ""}</td></tr>`;
+        }).join("") + (rows.length > 200 ? `<tr><td colspan="12" class="p-2 text-slate-500">…ほか ${(rows.length - 200).toLocaleString()} 件（先頭200件を表示中。上のフィルタで絞り込めます）</td></tr>` : "");
+        return;
+      }
+
+      if (currentDatasetTab === "daily_ops") {
+        const yr = document.getElementById("exp-ops-year").value;
+        const wx = document.getElementById("exp-ops-weather").value;
+        const rows = PARK.daily_ops.filter((d) => (!yr || String(d.year) === yr) && (!wx || d.weather === wx));
+        metricsEl.innerHTML = [
+          ["該当件数", `${rows.length.toLocaleString()} 日`],
+          ["平均来園者数", `${Math.round(ParkData.mean(rows.map((r) => r.park_visitors)) || 0).toLocaleString()} 人`],
+          ["平均売店売上", `${Math.round(ParkData.mean(rows.map((r) => r.food_sales_yen_total)) || 0).toLocaleString()} 円`],
+          ["雨の日", `${rows.filter((r) => r.weather === "rainy").length} 日`],
+          ["優先パス販売あり", `${rows.filter((r) => r.priority_pass_sold > 0).length} 日`]
+        ].map(([k, v]) => `<div class="bg-sky-50 border border-sky-200 p-2.5 rounded-lg"><span>${k}</span><strong class="block text-sm text-slate-900">${v}</strong></div>`).join("");
+        theadEl.innerHTML = `<tr><th class="p-2">date</th><th class="p-2">曜日</th><th class="p-2">weather</th><th class="p-2">気温</th><th class="p-2">来園者数</th><th class="p-2">売店売上合計</th><th class="p-2">運休回数</th><th class="p-2">優先パス販売数</th><th class="p-2">アンケート方式</th></tr>`;
+        tbodyEl.innerHTML = rows.map((r) => `<tr class="even:bg-slate-50"><td class="p-2 whitespace-nowrap">${r.date}</td><td class="p-2">${r.day_of_week}</td><td class="p-2">${r.weather}</td><td class="p-2">${cell(r.temperature_c, "℃")}</td><td class="p-2">${cell(r.park_visitors)}</td><td class="p-2">${cell(r.food_sales_yen_total, "円")}</td><td class="p-2">${r.downtime_count}</td><td class="p-2">${cell(r.priority_pass_sold)}</td><td class="p-2">${r.survey_channel}</td></tr>`).join("");
+        return;
+      }
+
       const w = document.getElementById("exp-weather").value;
       const c = document.getElementById("exp-category").value;
       const mode = document.getElementById("exp-clean").value;
-      if (!PARK) {
-        document.getElementById("exp-metrics").innerHTML = "";
-        document.getElementById("exp-tbody").innerHTML = `<tr><td colspan="12" class="p-2">${PARK_ERROR ? "データを読み込めませんでした：" + PARK_ERROR : "データを読み込んでいます…"}</td></tr>`;
-        return;
-      }
       let rows = PARK.wait_times_raw.filter((d) => (!w || d.weather === w) && (!c || d.category === c));
       if (mode === "clean") rows = rows.filter((d) => d.wait_time_min !== null && d.wait_time_min < 180 && d.downtime_flag === 0);
       const waits = rows.map((r) => r.wait_time_min);
       const nums = ParkData.num(waits);
-      document.getElementById("exp-metrics").innerHTML = [
+      metricsEl.innerHTML = [
         ["該当件数", `${rows.length.toLocaleString()} 件`], ["平均待ち時間", `${ParkData.fmt(ParkData.mean(waits))} 分`],
         ["中央値", `${ParkData.fmt(ParkData.median(waits))} 分`], ["最大", `${nums.length ? Math.max(...nums) : "-"} 分`],
         ["状態", mode === "clean" ? "記録ミス・運休を除外" : "元データ（記録ミス・欠損を含む）"],
       ].map(([k, v]) => `<div class="bg-sky-50 border border-sky-200 p-2.5 rounded-lg"><span>${k}</span><strong class="block text-sm text-slate-900">${v}</strong></div>`).join("");
-      const cell = (v, unit = "") => (v === null ? "欠損" : `${typeof v === "number" ? v.toLocaleString() : v}${unit}`);
-      document.getElementById("exp-tbody").innerHTML = rows.slice(0, 200).map((r) => {
+      theadEl.innerHTML = `<tr><th class="p-2">record_id</th><th class="p-2">日付</th><th class="p-2">天気</th><th class="p-2">気温</th><th class="p-2">来園者数</th><th class="p-2">アトラクション</th><th class="p-2">分類</th><th class="p-2">時刻</th><th class="p-2">公式待ち時間</th><th class="p-2">一般列</th><th class="p-2">出口評価</th><th class="p-2">売店売上</th></tr>`;
+      tbodyEl.innerHTML = rows.slice(0, 200).map((r) => {
         const isOut = r.wait_time_min !== null && r.wait_time_min >= 180;
         const isMiss = r.temperature_c === null || (r.satisfaction_1to5 === null && r.downtime_flag === 0);
         const cls = isOut ? "bg-rose-100 font-bold text-rose-900" : isMiss ? "bg-amber-100 font-bold text-amber-900" : "even:bg-slate-50";
         return `<tr class="${cls}"><td class="p-2">${r.record_id}</td><td class="p-2">${r.date} (${r.day_of_week})</td><td class="p-2">${r.weather}</td>
-          <td class="p-2">${cell(r.temperature_c, "℃")}</td><td class="p-2">${cell(r.park_visitors)}</td><td class="p-2">${r.attraction}</td>
-          <td class="p-2">${r.category}</td><td class="p-2">${r.hour}:00</td><td class="p-2">${cell(r.wait_time_min, "分")}</td>
-          <td class="p-2">${cell(r.wait_standby_min, "分")}</td><td class="p-2">${r.downtime_flag ? "運休" : cell(r.satisfaction_1to5)}</td><td class="p-2">${cell(r.food_sales_yen, "円")}</td></tr>`;
+          <td class="p-2">${r.temperature_c === null ? "欠損" : r.temperature_c + "℃"}</td><td class="p-2">${cell(r.park_visitors)}</td><td class="p-2">${r.attraction}</td>
+          <td class="p-2">${r.category}</td><td class="p-2">${r.hour}:00</td><td class="p-2">${r.wait_time_min === null ? "欠損" : r.wait_time_min + "分"}</td>
+          <td class="p-2">${r.wait_standby_min === null ? "欠損" : r.wait_standby_min + "分"}</td><td class="p-2">${r.downtime_flag ? "運休" : (r.satisfaction_1to5 === null ? "欠損" : r.satisfaction_1to5)}</td><td class="p-2">${cell(r.food_sales_yen, "円")}</td></tr>`;
       }).join("") + (rows.length > 200 ? `<tr><td colspan="12" class="p-2 text-slate-500">…ほか ${(rows.length - 200).toLocaleString()} 件（すべて見るには「Excel風操作」ページへ）</td></tr>` : "");
     }
 
@@ -2457,8 +2825,13 @@
         rec.currentModule = MODULES[Math.min(11, idx * 2 + 3)].id;
         MODULES.forEach((m, mIdx) => {
           const preOk = ((idx + mIdx) % 3 !== 0);
-          const preChoice = preOk ? m.preQuiz.answer : (m.preQuiz.answer + 1) % 4;
-          rec.preAnswers[m.id] = { choice: preChoice, correct: preOk, time: "10:" + (15 + mIdx) };
+          if (m.preQuiz.multi) {
+            const preChoices = preOk ? [...m.preQuiz.answer] : [1];
+            rec.preAnswers[m.id] = { choices: preChoices, choice: preChoices[0], correct: preOk, time: "10:" + (15 + mIdx) };
+          } else {
+            const preChoice = preOk ? m.preQuiz.answer : (m.preQuiz.answer + 1) % 4;
+            rec.preAnswers[m.id] = { choice: preChoice, correct: preOk, time: "10:" + (15 + mIdx) };
+          }
 
           const postOk = ((idx + mIdx) % 7 !== 0);
           const postChoice = postOk ? m.postQuiz.answer : (m.postQuiz.answer + 2) % 4;
@@ -2527,10 +2900,10 @@
                 const pre = stu.preAnswers && stu.preAnswers[m.id];
                 const post = stu.postAnswers && stu.postAnswers[m.id];
                 const preBadge = pre
-                  ? `<span class="px-1 py-0.5 rounded ${pre.correct ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-rose-100 text-rose-900"}">${["①", "②", "③", "④"][pre.choice] || "?"}${pre.correct ? "⭕" : "❌"}</span>`
+                  ? `<span class="px-1 py-0.5 rounded ${pre.correct ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-rose-100 text-rose-900"}">${formatChoiceLabel(pre, true)}${pre.correct ? "⭕" : "❌"}</span>`
                   : `<span class="text-slate-300">-</span>`;
                 const postBadge = post
-                  ? `<span class="px-1 py-0.5 rounded ${post.correct ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-rose-100 text-rose-900"}">${["①", "②", "③", "④"][post.choice] || "?"}${post.correct ? "⭕" : "❌"}</span>`
+                  ? `<span class="px-1 py-0.5 rounded ${post.correct ? "bg-emerald-100 text-emerald-900 font-bold" : "bg-rose-100 text-rose-900"}">${formatChoiceLabel(post, true)}${post.correct ? "⭕" : "❌"}</span>`
                   : `<span class="text-slate-300">-</span>`;
                 return `<td class="p-1.5 border border-slate-200 text-center whitespace-nowrap">${preBadge} <span class="text-slate-300">|</span> ${postBadge}</td>`;
               }).join("");
@@ -2610,21 +2983,26 @@
       const buildDistCard = (stageLabel, quizObj, isPre) => {
         const counts = [0, 0, 0, 0];
         const namesByOpt = [[], [], [], []];
+        let respondents = 0;
         students.forEach((stu) => {
           const map = isPre ? stu.preAnswers : stu.postAnswers;
           const ans = map && map[m.id];
-          if (ans && ans.choice >= 0 && ans.choice < 4) {
-            counts[ans.choice]++;
-            namesByOpt[ans.choice].push(stu.name);
+          const picked = getSelectedChoices(ans).filter((c) => c >= 0 && c < 4);
+          if (picked.length) {
+            respondents++;
+            picked.forEach((c) => {
+              counts[c]++;
+              namesByOpt[c].push(stu.name);
+            });
           }
         });
-        const total = Math.max(1, counts.reduce((a, b) => a + b, 0));
+        const total = Math.max(1, quizObj.multi ? respondents : counts.reduce((a, b) => a + b, 0));
 
         const rows = quizObj.options
           .map((opt, idx) => {
             const cnt = counts[idx];
             const pct = Math.round((cnt / total) * 100);
-            const isCorrect = idx === quizObj.answer;
+            const isCorrect = isCorrectOption(quizObj, idx);
             const barColor = showAns && isCorrect ? "bg-emerald-600" : "bg-sky-600";
             return `
               <div class="space-y-1 p-2 rounded border ${showAns && isCorrect ? "bg-emerald-50/70 border-emerald-300" : "bg-white border-slate-200"}">
@@ -2656,26 +3034,50 @@
     // =========================================================================
     // 9. VIEW SWITCHING & EVENT LISTENERS
     // =========================================================================
-    function showStudentView() {
-      document.getElementById("student-module-view").classList.remove("hidden");
-      document.getElementById("dataset-explorer-view").classList.add("hidden");
-      document.getElementById("instructor-dashboard-view").classList.add("hidden");
-      document.getElementById("case-note-view").classList.add("hidden");
+    const ALL_VIEWS = ["prologue-view", "student-module-view", "dataset-explorer-view", "instructor-dashboard-view", "case-note-view"];
+    function hideAllViews() {
+      ALL_VIEWS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
     }
 
-    function showDatasetView() {
-      document.getElementById("student-module-view").classList.add("hidden");
+    function showPrologueView() {
+      hideAllViews();
+      const el = document.getElementById("prologue-view");
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.innerHTML = window.ParkStory ? ParkStory.renderPrologue(studentState.name, PARK) : "";
+      if (window.ParkStory && ParkStory.wireParkMap) ParkStory.wireParkMap(el, PARK);
+      const startBtn = document.getElementById("btn-start-from-prologue");
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          currentModuleIdx = 0;
+          studentState.currentModule = MODULES[0].id;
+          saveLocalState();
+          showStudentView();
+          renderActiveModule();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    }
+
+    function showStudentView() {
+      hideAllViews();
+      document.getElementById("student-module-view").classList.remove("hidden");
+    }
+
+    function showDatasetView(tabName) {
+      if (typeof tabName === "string" && tabName) currentDatasetTab = tabName;
+      hideAllViews();
       document.getElementById("dataset-explorer-view").classList.remove("hidden");
-      document.getElementById("instructor-dashboard-view").classList.add("hidden");
-      document.getElementById("case-note-view").classList.add("hidden");
       renderDatasetExplorer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showInstructorView() {
-      document.getElementById("student-module-view").classList.add("hidden");
-      document.getElementById("dataset-explorer-view").classList.add("hidden");
+      hideAllViews();
       document.getElementById("instructor-dashboard-view").classList.remove("hidden");
-      document.getElementById("case-note-view").classList.add("hidden");
       renderInstructorDashboard();
     }
 
@@ -2690,8 +3092,7 @@
     }
 
     function showCaseNote() {
-      ["student-module-view", "dataset-explorer-view", "instructor-dashboard-view"].forEach((id) =>
-        document.getElementById(id).classList.add("hidden"));
+      hideAllViews();
       document.getElementById("case-note-view").classList.remove("hidden");
       const txt = caseNoteText();
       document.getElementById("case-note-body").innerHTML = txt
@@ -2792,6 +3193,7 @@
           errEl.classList.remove("hidden");
           return;
         }
+        const isFirstEntry = !studentState.name && !Object.keys(studentState.preAnswers || {}).length && !Object.keys(studentState.labResponses || {}).length;
         errEl.classList.add("hidden");
         studentState.name = nameVal;
         studentState.dept = deptVal;
@@ -2800,6 +3202,10 @@
         modal.classList.add("hidden");
         modal.classList.remove("flex");
         renderActiveModule();
+        if (isFirstEntry) {
+          showPrologueView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       };
 
       document.getElementById("btn-open-profile").addEventListener("click", openNameModal);
@@ -2852,21 +3258,50 @@
         }
       });
 
-      // 5. Dataset Explorer Controls
-      document.getElementById("btn-dataset-overview").addEventListener("click", showDatasetView);
+      // 5. Prologue & Dataset Explorer Controls
+      const openPrologueBtn = document.getElementById("btn-open-prologue");
+      if (openPrologueBtn) {
+        openPrologueBtn.addEventListener("click", () => {
+          showPrologueView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+      document.getElementById("btn-dataset-overview").addEventListener("click", () => showDatasetView());
+      document.querySelectorAll(".exp-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentDatasetTab = btn.dataset.ds;
+          renderDatasetExplorer();
+        });
+      });
+      document.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest(".btn-open-dataset-tab") : null;
+        if (btn && btn.dataset.openDataset) showDatasetView(btn.dataset.openDataset);
+      });
       document.getElementById("btn-open-case-note").addEventListener("click", showCaseNote);
       document.getElementById("btn-close-case-note").addEventListener("click", showStudentView);
       document.getElementById("btn-copy-case-note").addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(caseNoteText()); } catch (e) {}
       });
       document.getElementById("btn-close-dataset-view").addEventListener("click", showStudentView);
-      ["exp-weather", "exp-category", "exp-clean"].forEach((id) => {
-        document.getElementById(id).addEventListener("change", renderDatasetExplorer);
+      ["exp-weather", "exp-category", "exp-clean", "exp-sv-year", "exp-sv-channel", "exp-sv-focus", "exp-ops-year", "exp-ops-weather"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", renderDatasetExplorer);
       });
       document.getElementById("btn-exp-reset").addEventListener("click", () => {
         document.getElementById("exp-weather").value = "";
         document.getElementById("exp-category").value = "";
         document.getElementById("exp-clean").value = "raw";
+        renderDatasetExplorer();
+      });
+      document.getElementById("btn-exp-sv-reset").addEventListener("click", () => {
+        document.getElementById("exp-sv-year").value = "";
+        document.getElementById("exp-sv-channel").value = "";
+        document.getElementById("exp-sv-focus").value = "";
+        renderDatasetExplorer();
+      });
+      document.getElementById("btn-exp-ops-reset").addEventListener("click", () => {
+        document.getElementById("exp-ops-year").value = "";
+        document.getElementById("exp-ops-weather").value = "";
         renderDatasetExplorer();
       });
 
@@ -2904,7 +3339,7 @@
           const sc = calcStudentScores(stu);
           const preCols = MODULES.map((m) => {
             const a = stu.preAnswers && stu.preAnswers[m.id];
-            return a ? `${a.choice + 1}(${a.correct ? "O" : "X"})` : "-";
+            return a ? `"${formatChoiceLabel(a)}(${a.correct ? "O" : "X"})"` : "-";
           });
           const postCols = MODULES.map((m) => {
             const a = stu.postAnswers && stu.postAnswers[m.id];
@@ -2953,7 +3388,12 @@
     updateHeaderStats();
     renderActiveModule();
     ParkData.loadTables(PARK_TABLES)
-      .then((t) => { PARK = t; renderActiveModule(); })
+      .then((t) => {
+        PARK = t;
+        renderActiveModule();
+        const pv = document.getElementById("prologue-view");
+        if (pv && !pv.classList.contains("hidden")) showPrologueView();
+      })
       .catch((e) => { PARK_ERROR = e.message; renderActiveModule(); });
 
     // Show student name registration modal on first visit if name is empty

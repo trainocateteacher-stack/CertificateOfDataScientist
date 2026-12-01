@@ -221,7 +221,7 @@
       <div id="dataset-explorer-view" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
-            <span class="step-badge bg-sky-100 text-sky-900">共通題材データベース（支給3ファイル）</span>
+            <span class="step-badge bg-sky-100 text-sky-900">共通題材データベース（支給3ファイル ＋ α 集計前ログ抜粋）</span>
             <h2 id="exp-title" class="text-lg font-extrabold text-slate-900 mt-1">🎢 待ち時間データ（wait_times_raw.csv）</h2>
           </div>
           <button type="button" id="btn-close-dataset-view" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">
@@ -233,7 +233,9 @@
           <button type="button" data-ds="wait_times_raw" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-[#0f2942] text-white text-xs font-extrabold cursor-pointer">🎢 wait_times_raw.csv（待ち時間）</button>
           <button type="button" data-ds="survey_raw" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">📋 survey_raw.csv（アンケート生データ）</button>
           <button type="button" data-ds="daily_ops" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">📅 daily_ops.csv（日別運営記録）</button>
+          <button type="button" data-ds="ride_events_sample" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold cursor-pointer">🧾 ＋α 集計前・搭乗ログ抜粋（ride_events_sample.csv）</button>
         </div>
+        <div id="exp-granularity-note" class="text-xs bg-slate-50 border-l-4 border-[#1677a8] px-3 py-2 rounded-r-lg text-slate-700"></div>
         <!-- フィルターバー（wait_times_raw用） -->
         <div id="exp-filters-wait" class="flex flex-wrap gap-2 items-center bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
           <label class="font-bold">天気:
@@ -306,6 +308,30 @@
             </select>
           </label>
           <button type="button" id="btn-exp-ops-reset" class="px-3 py-1 rounded bg-slate-200 hover:bg-slate-300 font-bold">条件リセット</button>
+        </div>
+        <!-- フィルターバー（＋α ride_events_sample用） -->
+        <div id="exp-filters-events" class="hidden flex flex-wrap gap-2 items-center bg-amber-50/70 p-3 rounded-lg border border-amber-200 text-xs">
+          <label class="font-bold">アトラクション:
+            <select id="exp-ev-attr" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="">すべて（8施設）</option>
+              <option value="Sky Coaster">Sky Coaster</option>
+              <option value="Galaxy Flight">Galaxy Flight</option>
+              <option value="Jungle Cruise">Jungle Cruise</option>
+              <option value="Pirate Voyage">Pirate Voyage</option>
+              <option value="Magic Castle">Magic Castle</option>
+              <option value="Wonder Carousel">Wonder Carousel</option>
+              <option value="Dinosaur Lab">Dinosaur Lab</option>
+              <option value="Ocean Theater">Ocean Theater</option>
+            </select>
+          </label>
+          <label class="font-bold">列の種類 (lane):
+            <select id="exp-ev-lane" class="ml-1 border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="">すべて</option>
+              <option value="standby">一般列 (standby)</option>
+              <option value="priority">優先パス列 (priority)</option>
+            </select>
+          </label>
+          <button type="button" id="btn-exp-ev-reset" class="px-3 py-1 rounded bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold">条件リセット</button>
         </div>
         <div id="exp-metrics" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs"></div>
         <div class="overflow-x-auto max-h-96 border border-slate-200 rounded-lg">
@@ -509,7 +535,7 @@
     // =========================================================================
     let PARK = null;
     let PARK_ERROR = null;
-    const PARK_TABLES = ["wait_times_raw", "wait_times_clean", "survey_raw", "survey_clean", "daily_ops"];
+    const PARK_TABLES = ["wait_times_raw", "wait_times_clean", "survey_raw", "survey_clean", "daily_ops", "ride_events_sample"];
 
     function needData(box) {
       if (PARK) return false;
@@ -2715,18 +2741,36 @@
       const titles = {
         wait_times_raw: "🎢 待ち時間データ（wait_times_raw.csv）",
         survey_raw: "📋 退園時アンケート生データ（survey_raw.csv）",
-        daily_ops: "📅 日別運営記録（daily_ops.csv）"
+        daily_ops: "📅 日別運営記録（daily_ops.csv）",
+        ride_events_sample: "🧾 ＋α 集計前・搭乗イベントログ抜粋（ride_events_sample.csv）"
+      };
+      const notes = {
+        wait_times_raw: "<strong>データの粒度：</strong>1行 ＝ 日付 × アトラクション × 時間帯（10/11/13/14/16時）の集計・定時計測ログ（3,600行）。当日の天候・来園者数等を結合済みです（<code>raw</code>＝欠損・異常値の加工前）。集計前の1人ずつの搭乗ログは右の「＋α」タブで確認できます。",
+        survey_raw: "<strong>データの粒度：</strong>1行 ＝ 来園者1名の退園時アンケート回答（<code>response_id</code> 単位）。メールアドレスや自由記述の個人情報・欠損を含む加工前データです。",
+        daily_ops: "<strong>データの粒度：</strong>1行 ＝ 営業日1日（<code>date</code> 単位、2025年・2026年の計180日）。パーク全体の来園者数・売店売上合計・天候・優先パス販売数などを日次集計したテーブルです。",
+        ride_events_sample: "<strong>＋α 集計前（アトミック単位）のサンプル：</strong>1行 ＝ 来園者1名の1回の搭乗イベント（2026-05-03 13:00台・全8施設×各20件＝160件）。これを「日付 × アトラクション × 時間帯」で平均・集計した値が <code>wait_times_raw.csv</code> の1行になります。特定アトラクションで絞り込むと、公式待ち時間（全体平均）と一般列（standby）の違いを直接確認できます。"
       };
       if (titleEl) titleEl.textContent = titles[currentDatasetTab] || titles.wait_times_raw;
+      const noteEl = document.getElementById("exp-granularity-note");
+      if (noteEl) {
+        noteEl.innerHTML = notes[currentDatasetTab] || "";
+        noteEl.className = currentDatasetTab === "ride_events_sample"
+          ? "text-xs bg-amber-50 border-l-4 border-amber-500 px-3 py-2 rounded-r-lg text-amber-950 leading-relaxed"
+          : "text-xs bg-slate-50 border-l-4 border-[#1677a8] px-3 py-2 rounded-r-lg text-slate-700 leading-relaxed";
+      }
       document.querySelectorAll(".exp-tab-btn").forEach((b) => {
         const act = b.dataset.ds === currentDatasetTab;
+        const isBonus = b.dataset.ds === "ride_events_sample";
         b.className = act
           ? "exp-tab-btn px-3.5 py-2 rounded-lg bg-[#0f2942] text-white text-xs font-extrabold cursor-pointer"
+          : isBonus
+          ? "exp-tab-btn px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold cursor-pointer"
           : "exp-tab-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer";
       });
       document.getElementById("exp-filters-wait").classList.toggle("hidden", currentDatasetTab !== "wait_times_raw");
       document.getElementById("exp-filters-survey").classList.toggle("hidden", currentDatasetTab !== "survey_raw");
       document.getElementById("exp-filters-ops").classList.toggle("hidden", currentDatasetTab !== "daily_ops");
+      document.getElementById("exp-filters-events").classList.toggle("hidden", currentDatasetTab !== "ride_events_sample");
 
       if (!PARK) {
         metricsEl.innerHTML = "";
@@ -2781,6 +2825,33 @@
         ].map(([k, v]) => `<div class="bg-sky-50 border border-sky-200 p-2.5 rounded-lg"><span>${k}</span><strong class="block text-sm text-slate-900">${v}</strong></div>`).join("");
         theadEl.innerHTML = `<tr><th class="p-2">date</th><th class="p-2">曜日</th><th class="p-2">weather</th><th class="p-2">気温</th><th class="p-2">来園者数</th><th class="p-2">売店売上合計</th><th class="p-2">運休回数</th><th class="p-2">優先パス販売数</th><th class="p-2">アンケート方式</th></tr>`;
         tbodyEl.innerHTML = rows.map((r) => `<tr class="even:bg-slate-50"><td class="p-2 whitespace-nowrap">${r.date}</td><td class="p-2">${r.day_of_week}</td><td class="p-2">${r.weather}</td><td class="p-2">${cell(r.temperature_c, "℃")}</td><td class="p-2">${cell(r.park_visitors)}</td><td class="p-2">${cell(r.food_sales_yen_total, "円")}</td><td class="p-2">${r.downtime_count}</td><td class="p-2">${cell(r.priority_pass_sold)}</td><td class="p-2">${r.survey_channel}</td></tr>`).join("");
+        return;
+      }
+
+      if (currentDatasetTab === "ride_events_sample") {
+        const attr = document.getElementById("exp-ev-attr").value;
+        const lane = document.getElementById("exp-ev-lane").value;
+        const allEv = PARK.ride_events_sample || [];
+        const rows = allEv.filter((r) => (!attr || r.attraction === attr) && (!lane || r.lane === lane));
+        const stdRows = rows.filter((r) => r.lane === "standby");
+        const prioRows = rows.filter((r) => r.lane === "priority");
+        const prioPct = rows.length ? Math.round((prioRows.length / rows.length) * 100) : 0;
+        metricsEl.innerHTML = [
+          ["該当イベント数", `${rows.length.toLocaleString()} 件`],
+          ["全体平均待ち（≒公式）", `${ParkData.fmt(ParkData.mean(rows.map((r) => r.actual_wait_min)))} 分`],
+          ["一般列平均（standby）", `${stdRows.length ? ParkData.fmt(ParkData.mean(stdRows.map((r) => r.actual_wait_min))) + " 分" : "-"}`],
+          ["優先列割合（priority）", `${prioPct}% (${prioRows.length}件)`],
+          ["出口評価平均", `${ParkData.fmt(ParkData.mean(rows.map((r) => r.exit_rating)), 2)}`]
+        ].map(([k, v]) => `<div class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg"><span>${k}</span><strong class="block text-sm text-slate-900">${v}</strong></div>`).join("");
+        theadEl.innerHTML = `<tr><th class="p-2">event_id</th><th class="p-2">日付</th><th class="p-2">並んだ時刻</th><th class="p-2">搭乗時刻</th><th class="p-2">visitor_id</th><th class="p-2">アトラクション</th><th class="p-2">列 (lane)</th><th class="p-2">実待ち時間</th><th class="p-2">出口評価</th></tr>`;
+        tbodyEl.innerHTML = rows.map((r) => {
+          const isPrio = r.lane === "priority";
+          const rowCls = isPrio ? "bg-amber-50/70" : "even:bg-slate-50";
+          const laneBadge = isPrio
+            ? `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 font-bold">priority（優先）</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 font-bold">standby（一般）</span>`;
+          return `<tr class="${rowCls}"><td class="p-2 font-mono">${r.event_id}</td><td class="p-2 whitespace-nowrap">${r.date}</td><td class="p-2 font-mono">${r.entered_queue_at}</td><td class="p-2 font-mono">${r.boarded_at}</td><td class="p-2 font-mono">${r.visitor_id}</td><td class="p-2 whitespace-nowrap font-bold">${r.attraction}</td><td class="p-2 whitespace-nowrap">${laneBadge}</td><td class="p-2 font-bold">${r.actual_wait_min}分</td><td class="p-2">${r.exit_rating}</td></tr>`;
+        }).join("");
         return;
       }
 
@@ -3283,7 +3354,7 @@
         try { await navigator.clipboard.writeText(caseNoteText()); } catch (e) {}
       });
       document.getElementById("btn-close-dataset-view").addEventListener("click", showStudentView);
-      ["exp-weather", "exp-category", "exp-clean", "exp-sv-year", "exp-sv-channel", "exp-sv-focus", "exp-ops-year", "exp-ops-weather"].forEach((id) => {
+      ["exp-weather", "exp-category", "exp-clean", "exp-sv-year", "exp-sv-channel", "exp-sv-focus", "exp-ops-year", "exp-ops-weather", "exp-ev-attr", "exp-ev-lane"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener("change", renderDatasetExplorer);
       });
@@ -3302,6 +3373,11 @@
       document.getElementById("btn-exp-ops-reset").addEventListener("click", () => {
         document.getElementById("exp-ops-year").value = "";
         document.getElementById("exp-ops-weather").value = "";
+        renderDatasetExplorer();
+      });
+      document.getElementById("btn-exp-ev-reset").addEventListener("click", () => {
+        document.getElementById("exp-ev-attr").value = "";
+        document.getElementById("exp-ev-lane").value = "";
         renderDatasetExplorer();
       });
 

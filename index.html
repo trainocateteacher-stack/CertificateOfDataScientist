@@ -83,8 +83,9 @@
         </button>
 
         <!-- Share / Export Code Button for Student -->
-        <button type="button" id="btn-open-case-note" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg">📒 案件ノート</button>
-        <button type="button" id="btn-open-sync-modal" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">
+        <button type="button" id="btn-open-references" class="bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-300/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">📚 参考</button>
+        <button type="button" id="btn-open-case-note" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">📒 案件ノート</button>
+        <button type="button" id="btn-open-sync-modal" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm cursor-pointer">
           📤 回答提出・同期
         </button>
 
@@ -112,12 +113,19 @@
           </button>
         </div>
 
-        <button type="button" id="btn-open-prologue" class="w-full mb-3 p-2.5 rounded-xl bg-gradient-to-r from-[#0f2942] to-[#166088] hover:opacity-95 text-white text-left flex items-center justify-between gap-2 shadow-xs">
+        <button type="button" id="btn-open-prologue" class="w-full mb-2 p-2.5 rounded-xl bg-gradient-to-r from-[#0f2942] to-[#166088] hover:opacity-95 text-white text-left flex items-center justify-between gap-2 shadow-xs cursor-pointer">
           <div>
             <span class="block text-[10px] font-extrabold text-amber-300">PROLOGUE / 09:40</span>
             <span class="text-xs font-extrabold">🎢 案件プロローグ（依頼の確認）</span>
           </div>
           <span class="text-xs text-sky-200">▶</span>
+        </button>
+        <button type="button" id="btn-open-references-side" class="w-full mb-3 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-950 text-left flex items-center justify-between gap-2 cursor-pointer">
+          <div>
+            <span class="block text-[10px] font-extrabold text-indigo-600">REFERENCE / 公式リンク集</span>
+            <span class="text-xs font-extrabold">📚 参考（Di-Lite・法規制・AI原則 等）</span>
+          </div>
+          <span class="text-xs text-indigo-500">▶</span>
         </button>
 
         <nav id="timetable-nav" class="space-y-3" aria-label="講義タイムテーブル">
@@ -352,6 +360,25 @@
           </div>
         </div>
         <div id="case-note-body" class="space-y-4 text-sm"></div>
+      </div>
+
+      <!-- View 3.5: Reference / Glossary & Official Links Tab -->
+      <div id="references-view" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <span class="step-badge bg-indigo-100 text-indigo-900">REFERENCE / 公式ガイド・制度まとめ</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">📚 参考：スライド登場の資格・法規制・AI原則・セキュリティ公式リンク集</h2>
+            <p class="text-xs text-slate-600 mt-0.5">スライド上で名前だけ登場する制度・資格・ガイドライン（p.10〜16 Di-Lite／p.29・61〜62 法規制・AI原則／p.165〜168 セキュリティ等）の要点と公式サイトをまとめています。</p>
+          </div>
+          <button type="button" id="btn-close-references" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold cursor-pointer">
+            ✕ 講義モジュールに戻る
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div id="ref-category-tabs" class="flex flex-wrap gap-1.5"></div>
+          <input id="ref-search-input" type="search" placeholder="用語やページ番号で検索（例：p.29、GDPR、Di-Lite）" class="w-full sm:w-72 border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none">
+        </div>
+        <div id="ref-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
 
       <div id="instructor-dashboard-view" class="hidden space-y-5">
@@ -1942,8 +1969,21 @@
         return;
       }
 
-      // ---- M4 Lab: スライド p.47・p.48・p.50 の図と完全連動する3タブ演習 ----
+      // ---- M4 Lab: スライド p.42・p.47・p.48・p.50 の図と完全連動する4タブ演習 ----
       if (m.labType === "m4_kpi_and_sru") {
+        const ddSteps = [
+          { id: "hyp",  num: "②", title: "課題・仮説",   ans: "hyp",  cls: "bg-sky-50 border-sky-300",       exp: "目的に対して「何が満足度を下げているのか」の仮説を立てます（p.42）。" },
+          { id: "data", num: "③", title: "データの準備", ans: "data", cls: "bg-indigo-50 border-indigo-300", exp: "仮説を確かめるために必要なデータ（3ファイル）を想定・準備します（p.42-43）。" },
+          { id: "ana",  num: "④", title: "データ分析",   ans: "ana",  cls: "bg-amber-50 border-amber-300",   exp: "午後のModule 6〜9で、可視化・統計・比較により仮説を検証します。" },
+          { id: "dec",  num: "⑤", title: "意思決定",     ans: "dec",  cls: "bg-emerald-50 border-emerald-300", exp: "分析結果から具体的なアクション・改善提言を決定します（Module 12）。" }
+        ];
+        const ddOptions = [
+          { val: "",     label: "-- 当てはまる内容を選択 --" },
+          { val: "hyp",  label: "満足度低下の要因を仮説立てる（待ち時間・運営・回答層など）" },
+          { val: "data", label: "日次運営・待ち時間・アンケートの3データを整理・点検する" },
+          { val: "ana",  label: "可視化・基本統計量・比較検証で原因を絞り込む（午後 M6〜M9）" },
+          { val: "dec",  label: "特定した原因に基づき、経営陣へ具体的な改善策を提言する（M12）" }
+        ];
         const kpiChoices = [
           { val: "", label: "-- 当てはまる指標を選択 --" },
           { val: "unit", label: "客単価（チケット・売店等）" },
@@ -1978,19 +2018,20 @@
           { val: "umb",  label: "原因をデータで特定したうえで、待ち時間対策や調査運用の改善案を提言する" }
         ];
 
-        const state = { tab: "kpi", kpi: { a: "", b: "" }, f5: {}, sru: {} };
+        const state = { tab: "dd", dd: {}, kpi: { a: "", b: "" }, f5: {}, sru: {} };
         const checkDone = () => {
+          const okDd = ddSteps.every((s) => state.dd[s.id] === s.ans);
           const okKpi = state.kpi.a === "unit" && state.kpi.b === "repeat";
           const okF5 = f5Spots.every((s) => state.f5[s.id] === s.ans);
           const okSru = sruSlots.every((s) => state.sru[s.id] === s.ans);
-          const cnt = [okKpi, okF5, okSru].filter(Boolean).length;
+          const cnt = [okDd, okKpi, okF5, okSru].filter(Boolean).length;
           const badgeEl = document.getElementById("step4-status-badge");
           if (badgeEl) {
-            badgeEl.innerHTML = cnt === 3
-              ? `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 3つの図すべて確認済</span>`
-              : `<span class="text-sky-700">進捗：${cnt} / 3 つの図を完了</span>`;
+            badgeEl.innerHTML = cnt === 4
+              ? `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 4つの図すべて確認済</span>`
+              : `<span class="text-sky-700">進捗：${cnt} / 4 つの図を完了</span>`;
           }
-          return { okKpi, okF5, okSru };
+          return { okDd, okKpi, okF5, okSru };
         };
 
         const renderM4 = () => {
@@ -2001,7 +2042,51 @@
             }">${isOk ? "✅ " : ""}${label}</button>`;
 
           let bodyHtml = "";
-          if (state.tab === "kpi") {
+          if (state.tab === "dd") {
+            const optsHtml = (cur) => ddOptions.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
+            bodyHtml = `
+              <p class="text-xs text-slate-600">スライド p.42 の<strong>「データドリブンな考え方」5段階フロー</strong>をテーマパーク案件に当てはめて、午後の分析から最終提言までの全体像を整理しましょう。</p>
+              <div class="bg-white border border-slate-200 rounded-xl p-3 text-xs space-y-1.5">
+                <div class="font-extrabold text-slate-800">📋 データドリブンな考え方に必要な4つの条件（スライド p.42）</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-700">
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5"><strong>1.</strong> ステークホルダーの利害・目的と合致している</div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5"><strong>2.</strong> 分析目的を満たす論理構成になっている</div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5"><strong>3.</strong> 論理構成から必要なデータを想定・準備できている</div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5"><strong>4.</strong> 分析によって得られた結果から意思決定ができる</div>
+                </div>
+              </div>
+              <div class="overflow-x-auto pb-1">
+                <div class="min-w-[780px] flex items-stretch gap-1.5 bg-white border border-slate-200 rounded-xl p-3.5 text-xs">
+                  <!-- ① ビジネスの目的（起点） -->
+                  <div class="w-36 shrink-0 bg-[#0f2942] text-white rounded-xl p-3 flex flex-col justify-center text-center shadow-xs">
+                    <span class="text-[10px] text-amber-300 font-extrabold">① ビジネスの目的</span>
+                    <strong class="text-xs mt-1 leading-snug">パーク売上・リピート来園の維持向上</strong>
+                    <span class="text-[10px] text-sky-200 mt-1.5">（例 p.42：売り上げを上げたい）</span>
+                  </div>
+                  ${ddSteps.map((st) => {
+                    const cur = state.dd[st.id] || "";
+                    const isRight = cur && cur === st.ans;
+                    const fb = !cur ? "" : isRight
+                      ? `<div class="text-[11px] font-bold text-emerald-700 mt-1 leading-snug">⭕ 正解：${st.exp}</div>`
+                      : `<div class="text-[11px] font-bold text-rose-700 mt-1 leading-snug">💡 「${st.title}」の段階で行う内容を選びましょう。</div>`;
+                    return `
+                      <div class="flex items-center text-slate-400 font-extrabold text-sm shrink-0">➔</div>
+                      <div class="flex-1 min-w-[140px] ${st.cls} border-2 rounded-xl p-2.5 flex flex-col justify-between space-y-1.5">
+                        <div>
+                          <span class="inline-block text-[10px] font-extrabold text-slate-600">${st.num} STEP</span>
+                          <div class="font-extrabold text-slate-900 text-xs">${st.title}</div>
+                        </div>
+                        <select data-dd="${st.id}" class="m4-dd-sel w-full border border-slate-300 rounded-lg px-1.5 py-1 text-[11px] font-bold bg-white">${optsHtml(cur)}</select>
+                        ${fb}
+                      </div>`;
+                  }).join("")}
+                </div>
+              </div>
+              <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs text-slate-800 leading-relaxed">
+                <strong class="text-sky-950">🧭 1日の講義全体とつながる地図</strong><br>
+                いきなりデータ分析（④）から始めず、まず<strong>目的（①）➔ 課題・仮説（②）➔ データの準備（③）</strong>の順で設計しておくことで、午後の分析結果がそのまま<strong>意思決定（⑤）</strong>に直結します。
+              </div>`;
+          } else if (state.tab === "kpi") {
             const optsHtml = (cur) => kpiChoices.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
             const fbA = !state.kpi.a ? "" : state.kpi.a === "unit"
               ? `<span class="text-emerald-700">⭕ 正解！「パーク売上 ＝ のべ来園者数 × 客単価」です。</span>`
@@ -2112,11 +2197,12 @@
           box.innerHTML = `
             <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-extrabold text-slate-900">📐 演習：スライド p.46〜50 の3つの図をテーマパーク案件に当てはめる</h4>
+                <h4 class="text-sm font-extrabold text-slate-900">📐 演習：スライド p.42〜50 の4つの図をテーマパーク案件に当てはめる</h4>
                 <div class="flex flex-wrap gap-1.5">
-                  ${tabBtn("kpi", "① KPIツリー図 (p.47)", done.okKpi)}
-                  ${tabBtn("f5",  "② 5フォース十字図 (p.48)", done.okF5)}
-                  ${tabBtn("sru", "③ 空・雨・傘 (p.50)", done.okSru)}
+                  ${tabBtn("dd",  "① データドリブン思考 (p.42)", done.okDd)}
+                  ${tabBtn("kpi", "② KPIツリー図 (p.47)", done.okKpi)}
+                  ${tabBtn("f5",  "③ 5フォース十字図 (p.48)", done.okF5)}
+                  ${tabBtn("sru", "④ 空・雨・傘 (p.50)", done.okSru)}
                 </div>
               </div>
               ${bodyHtml}
@@ -2124,6 +2210,9 @@
 
           box.querySelectorAll(".m4-tab-btn").forEach((btn) => {
             btn.addEventListener("click", () => { state.tab = btn.dataset.m4tab; renderM4(); });
+          });
+          box.querySelectorAll(".m4-dd-sel").forEach((s) => {
+            s.addEventListener("change", () => { state.dd[s.dataset.dd] = s.value; renderM4(); });
           });
           const selA = document.getElementById("m4-kpi-a");
           const selB = document.getElementById("m4-kpi-b");
@@ -3226,12 +3315,250 @@
     // =========================================================================
     // 9. VIEW SWITCHING & EVENT LISTENERS
     // =========================================================================
-    const ALL_VIEWS = ["prologue-view", "student-module-view", "dataset-explorer-view", "instructor-dashboard-view", "case-note-view"];
+    const ALL_VIEWS = ["prologue-view", "student-module-view", "dataset-explorer-view", "instructor-dashboard-view", "case-note-view", "references-view"];
     function hideAllViews() {
       ALL_VIEWS.forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add("hidden");
       });
+    }
+
+    const REFERENCE_ITEMS = [
+      {
+        cat: "資格・Di-Lite",
+        pages: "p.10 - p.12",
+        modId: "m1",
+        title: "Di-Lite（デジタルリテラシー協議会）",
+        summary: "すべてのビジネスパーソンが身につけるべきIT・データサイエンス・AIの3領域を定義し、ITパスポート・DS検定・G検定の3試験を推奨する官民連携の取り組みです。3試験すべてに合格すると「DX推進パスポート」が発行されます。",
+        links: [
+          { label: "デジタルリテラシー協議会とは（Di-Lite公式）", url: "https://www.dilite.jp/about" },
+          { label: "DX推進パスポート（Di-Lite公式）", url: "https://www.dilite.jp/passport" }
+        ]
+      },
+      {
+        cat: "資格・Di-Lite",
+        pages: "p.10",
+        modId: "m1",
+        title: "ITパスポート試験（iパス）",
+        summary: "IPA（情報処理推進機構）が実施するIT・ソフトウェア領域の国家試験です。経営戦略（ストラテジ）・IT管理（マネジメント）・IT基礎技術（テクノロジ）の3分野を幅広く問います。",
+        links: [
+          { label: "ITパスポート試験とは？（IPA公式）", url: "https://www.ipa.go.jp/shiken/kubun/ip/ip_index.html" }
+        ]
+      },
+      {
+        cat: "資格・Di-Lite",
+        pages: "p.14 - p.16",
+        modId: "m1",
+        title: "DS検定® リテラシーレベル ＆ スキルチェックリスト",
+        summary: "一般社団法人データサイエンティスト協会が実施する検定試験です。見習いレベル（★ アシスタントデータサイエンティスト）を対象に、ビジネス力・データサイエンス力・データエンジニアリング力の3領域を体系化しています。",
+        links: [
+          { label: "DS検定® 公式ページ（データサイエンティスト協会）", url: "https://www.datascientist.or.jp/dscertification/" },
+          { label: "スキルチェックリスト最新発表（データサイエンティスト協会）", url: "https://www.datascientist.or.jp/news/n-news/post-4954/" }
+        ]
+      },
+      {
+        cat: "資格・Di-Lite",
+        pages: "p.10",
+        modId: "m1",
+        title: "G検定（ジェネラリスト検定）",
+        summary: "一般社団法人日本ディープラーニング協会（JDLA）が実施する、AI・ディープラーニングの基礎知識と事業活用リテラシーを問う検定試験です。",
+        links: [
+          { label: "G検定とは（JDLA公式）", url: "https://www.jdla.org/certificate/general/" }
+        ]
+      },
+      {
+        cat: "法規制・AI倫理",
+        pages: "p.29, p.62",
+        modId: "m3",
+        title: "個人情報保護法（改正個人情報保護法）",
+        summary: "氏名や連絡先などの「個人情報」の適正な取得・利用目的の特定・第三者提供の制限・重大な漏えい時の個人情報保護委員会への報告および本人通知義務などを定める日本の法律です。",
+        links: [
+          { label: "個人情報保護法を分かりやすく解説（政府広報オンライン）", url: "https://www.gov-online.go.jp/article/201703/entry-7660.html" },
+          { label: "マンガで学ぶ個人情報保護法（個人情報保護委員会）", url: "https://www.ppc.go.jp/news/anime_personalinfo/top/" },
+          { label: "法令・ガイドライン一覧（個人情報保護委員会）", url: "https://www.ppc.go.jp/personalinfo/legal/" }
+        ]
+      },
+      {
+        cat: "法規制・AI倫理",
+        pages: "p.29, p.32",
+        modId: "m3",
+        title: "匿名加工情報・仮名加工情報",
+        summary: "特定の個人を識別できず元の個人情報も復元できないように加工したのが「匿名加工情報」（所定の手続きで本人同意なく第三者提供が可能）。社内分析向けに他の情報と照合しない限り特定できない形にするのが「仮名加工情報」です。",
+        links: [
+          { label: "匿名加工情報とは（個人情報保護委員会）", url: "https://www.ppc.go.jp/personalinfo/tokumeikakouInfo/" },
+          { label: "匿名加工情報と仮名加工情報の違い（個人情報保護委員会 FAQ）", url: "https://www.ppc.go.jp/all_faq_index/faq1-q14-1/" }
+        ]
+      },
+      {
+        cat: "法規制・AI倫理",
+        pages: "p.29, p.62",
+        modId: "m3",
+        title: "GDPR（EU一般データ保護規則）",
+        summary: "2018年施行のEU（EEA域内）における個人データ保護規則です。EU在住者へ商品・サービスを提供する日本企業にも域外適用され、違反時の高額な制裁金や域外移転ルール（日本は十分性認定を取得）が実務上の要点になります。",
+        links: [
+          { label: "EU（外国制度）GDPR情報（個人情報保護委員会）", url: "https://www.ppc.go.jp/enforcement/infoprovision/EU/" },
+          { label: "特集 EU一般データ保護規則（GDPR）（ジェトロ）", url: "https://www.jetro.go.jp/world/europe/eu/gdpr/" }
+        ]
+      },
+      {
+        cat: "法規制・AI倫理",
+        pages: "p.62",
+        modId: "m3",
+        title: "CCPA（カリフォルニア州消費者プライバシー法）",
+        summary: "2020年施行の米国カリフォルニア州のプライバシー法です。州民に自己データの開示・削除・販売オプトアウトの権利を認めており、一定規模以上の日本企業にも適用される可能性があります。",
+        links: [
+          { label: "外国制度：アメリカ合衆国（個人情報保護委員会）", url: "https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" },
+          { label: "CCPA 仮日本語訳（個人情報保護委員会 PDF）", url: "https://www.ppc.go.jp/files/pdf/ccpa-provisions-ja.pdf" }
+        ]
+      },
+      {
+        cat: "法規制・AI倫理",
+        pages: "p.29, p.61",
+        modId: "m3",
+        title: "人間中心のAI社会原則 ＆ AI事業者ガイドライン",
+        summary: "内閣府の「人間中心のAI社会原則」（公平性・説明責任・透明性・人間中心の判断など）を土台に、総務省・経済産業省が開発者・提供者・利用者向けの実践指針を「AI事業者ガイドライン」として公開しています。",
+        links: [
+          { label: "人間中心のAI社会原則（内閣府 PDF）", url: "https://www8.cao.go.jp/cstp/ai/aigensoku.pdf" },
+          { label: "AI事業者ガイドライン（経済産業省）", url: "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html" }
+        ]
+      },
+      {
+        cat: "法規制・AI倫理",
+        pages: "p.30",
+        modId: "m3",
+        title: "生成AIと著作権（創作物の権利）",
+        summary: "AIが描いた絵や生成した文章をめぐり、既存著作物との類似性・依拠性による著作権侵害の考え方や、AI生成物に著作権が認められる条件について文化庁が整理・公開しています。",
+        links: [
+          { label: "AIと著作権について（文化庁）", url: "https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html" }
+        ]
+      },
+      {
+        cat: "法規制・AI倫理",
+        pages: "p.29, p.61",
+        modId: "m5",
+        title: "データ倫理・不正行為（捏造・改ざん・盗用）",
+        summary: "存在しないデータを作る「捏造」、都合よく書き換える「改ざん」、無断引用する「盗用」は特定不正行為として厳禁です。仮説と違う分析結果が出ても、データを書き換えずに新しい知見を受け入れます。",
+        links: [
+          { label: "研究活動における不正行為への対応等（文部科学省）", url: "https://www.mext.go.jp/a_menu/jinzai/fusei/" }
+        ]
+      },
+      {
+        cat: "ビジネス・契約",
+        pages: "p.57 - p.58",
+        modId: "m5",
+        title: "AI開発の契約形態（準委任契約・請負契約）とデータ契約",
+        summary: "AIやデータ分析は事前に精度保証が難しいため、段階的に検証するアジャイル開発と「準委任契約」が多く採用されます。経済産業省が契約時の論点やチェックリストをまとめています。",
+        links: [
+          { label: "AI・データの利用に関する契約ガイドライン（経済産業省）", url: "https://www.meti.go.jp/policy/mono_info_service/connected_industries/sharing_and_utilization.html" },
+          { label: "AIの利用・開発に関する契約チェックリスト（経済産業省）", url: "https://www.meti.go.jp/press/2024/02/20250218003/20250218003.html" }
+        ]
+      },
+      {
+        cat: "セキュリティ",
+        pages: "p.29, p.165",
+        modId: "m12",
+        title: "情報セキュリティの3要素（CIA：機密性・完全性・可用性）",
+        summary: "許可された人だけアクセスできる「機密性」、改ざんされていない「完全性」、必要な時にいつでも使える「可用性」の3観点で情報資産を守ります。",
+        links: [
+          { label: "情報セキュリティ3要素（東京都サイバーセキュリティ対策）", url: "https://cybersecurity-taisaku.metro.tokyo.lg.jp/glossary/yogokaisetu5/" },
+          { label: "情報セキュリティポータル（IPA公式）", url: "https://www.ipa.go.jp/security/index.html" }
+        ]
+      },
+      {
+        cat: "セキュリティ",
+        pages: "p.166",
+        modId: "m12",
+        title: "マルウェア（ウイルス・ワーム・トロイの木馬・ランサムウェア等）",
+        summary: "システム障害や情報窃取など不利益をもたらす悪意あるソフトウェアの総称です。ファイルを勝手に暗号化して身代金を要求するランサムウェアなどへの備えが欠かせません。",
+        links: [
+          { label: "マルウェア（ウイルス等）とは？（総務省）", url: "https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/basic/risk/01/" },
+          { label: "マルウェア対策（総務省）", url: "https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/security/business/staff/02/" }
+        ]
+      },
+      {
+        cat: "セキュリティ",
+        pages: "p.29, p.167 - p.168",
+        modId: "m12",
+        title: "認証・認可と暗号化（共通鍵暗号・公開鍵暗号）",
+        summary: "本人特定が「認証」（知識・生体・所有の3要素）、操作権限の付与が「認可」です。暗号鍵と復号鍵が同じ「共通鍵暗号方式」と、公開鍵と秘密鍵を使い分ける「公開鍵暗号方式」があります。",
+        links: [
+          { label: "安全なパスワードの設定・管理（総務省）", url: "https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/security/business/staff/06/" },
+          { label: "用語集：共通鍵・公開鍵など（総務省）", url: "https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/glossary/ja_02/" }
+        ]
+      }
+    ];
+
+    let currentRefCat = "すべて";
+
+    function renderReferences() {
+      const tabsEl = document.getElementById("ref-category-tabs");
+      const gridEl = document.getElementById("ref-cards-grid");
+      const searchEl = document.getElementById("ref-search-input");
+      if (!tabsEl || !gridEl) return;
+
+      const cats = ["すべて", ...new Set(REFERENCE_ITEMS.map((x) => x.cat))];
+      tabsEl.innerHTML = cats.map((cat) => {
+        const cnt = cat === "すべて" ? REFERENCE_ITEMS.length : REFERENCE_ITEMS.filter((x) => x.cat === cat).length;
+        const act = cat === currentRefCat;
+        return `<button type="button" data-ref-cat="${cat}" class="ref-cat-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${act ? "bg-[#0f2942] text-white" : "bg-slate-100 hover:bg-slate-200 text-slate-700"}">${cat} (${cnt})</button>`;
+      }).join("");
+      tabsEl.querySelectorAll(".ref-cat-btn").forEach((b) => {
+        b.addEventListener("click", () => { currentRefCat = b.dataset.refCat; renderReferences(); });
+      });
+
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const items = REFERENCE_ITEMS.filter((item) => {
+        if (currentRefCat !== "すべて" && item.cat !== currentRefCat) return false;
+        if (!q) return true;
+        return (item.title + " " + item.summary + " " + item.pages + " " + item.cat).toLowerCase().includes(q);
+      });
+
+      if (!items.length) {
+        gridEl.innerHTML = `<p class="col-span-full text-xs text-slate-500 py-6 text-center">該当する参考項目が見つかりませんでした。</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = items.map((item) => {
+        const mIdx = MODULES.findIndex((m) => m.id === item.modId);
+        const mCode = mIdx >= 0 ? MODULES[mIdx].code : "";
+        const linkBtns = item.links.map((lk) => `
+          <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-[#1677a8] hover:text-[#0f2942] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-lg transition">
+            <span>🔗 ${lk.label}</span><span class="text-[10px]">↗</span>
+          </a>`).join("");
+        return `
+          <article class="bg-slate-50/70 border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold bg-orange-100 text-orange-900 px-2 py-0.5 rounded">スライド ${item.pages}</span>
+                  <span class="text-[11px] font-bold bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded">${item.cat}</span>
+                </div>
+                ${mIdx >= 0 ? `<button type="button" data-jump-mod="${mIdx}" class="ref-jump-mod text-[11px] font-bold text-slate-600 hover:text-sky-800 underline cursor-pointer">${mCode} を見る ▶</button>` : ""}
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.title}</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">${item.summary}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-200/70">${linkBtns}</div>
+          </article>`;
+      }).join("");
+
+      gridEl.querySelectorAll(".ref-jump-mod").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentModuleIdx = Number(btn.dataset.jumpMod);
+          studentState.currentModule = MODULES[currentModuleIdx].id;
+          saveLocalState();
+          showStudentView();
+          renderActiveModule();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function showReferencesView() {
+      hideAllViews();
+      document.getElementById("references-view").classList.remove("hidden");
+      renderReferences();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showPrologueView() {
@@ -3482,6 +3809,10 @@
         const btn = e.target && e.target.closest ? e.target.closest(".btn-open-dataset-tab") : null;
         if (btn && btn.dataset.openDataset) showDatasetView(btn.dataset.openDataset);
       });
+      document.getElementById("btn-open-references").addEventListener("click", showReferencesView);
+      document.getElementById("btn-open-references-side").addEventListener("click", showReferencesView);
+      document.getElementById("btn-close-references").addEventListener("click", showStudentView);
+      document.getElementById("ref-search-input").addEventListener("input", renderReferences);
       document.getElementById("btn-open-case-note").addEventListener("click", showCaseNote);
       document.getElementById("btn-close-case-note").addEventListener("click", showStudentView);
       document.getElementById("btn-copy-case-note").addEventListener("click", async () => {

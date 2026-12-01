@@ -895,16 +895,16 @@
         title: "データチェックリストと4大グラフ（ヒストグラム・クロス集計・箱ひげ・散布図）",
         goal: "データの偏り（常連客アンケート等）や異常値を点検し、ヒストグラム・クロス集計表・箱ひげ図（四分位数）・散布図（相関係数 r）を正しく使い分けられる。",
         preQuiz: {
-          q: "先輩データサイエンティストから「まずはテーマパークの実データ全体を眺めよう」と声をかけられました。退園時アンケートの満足度が6月に下がった理由を探るため、分析の最初に行う「データ確認・理解」の姿勢として最も適切なものはどれでしょうか？",
+          q: "テーマパークの満足度調査に向けて、現場から2つのデータが届きました。【データA】年間パスポート会員だけを対象に実施した「パーク満足度アンケート」（平均 4.6／5.0 と高評価）、【データB】あるアトラクションの待ち時間ログで、1週間すべての時間帯がちょうど「30分」で揃っている。分析前の「データ確認」として最も適切な判断はどれでしょうか？（p.75-76）",
           options: [
-            "1. 全体の平均点だけを見て、6月にパークの品質が急落したとすぐ結論づける",
-            "2. 件数や回答方法・年代などの内訳に偏りや欠損がないか確認し、グラフやクロス集計で全体の傾向を把握する",
-            "3. 都合の悪い数値や外れ値が見つかったら、理由を確認せずその場で削除して平均を上げ直す",
-            "4. 回答数が極端に少ない日の平均値も、回答数が多い日と同じ重みでそのまま断定材料にする"
+            "1. データAは回答数が十分ならパーク全体の評価として採用し、データBは待ち時間が安定していて優秀な運営ができていると判断する",
+            "2. データAはリピーター寄りの偏り（初回客の声が抜けている点）を疑い、データBは計測システムの不具合や人為的な固定入力を疑う",
+            "3. データAは高評価なので基準値として残し、データBはばらつきがゼロで扱いやすいため、予測モデルの学習データとして優先的に使う",
+            "4. どちらも自社で直接集めた一次情報なので、データの再収集や加工は行わず、そのままグラフ化して報告する"
           ],
           answer: 1,
-          hookTitle: "いきなり結論を出さず、「データ確認」と「可視化による全体把握」から始める",
-          hookText: "データを手に入れたら、まずは件数・期間・偏り・欠損・異常値を点検する<strong>「データ確認」</strong>を行い、次にヒストグラム・クロス集計表・箱ひげ図・散布図などで全体の傾向をつかむ<strong>「データ理解」</strong>へ進むのがデータハンドリングの基本です。このあとのスライド要点と実データ演習で、4つのグラフの使い分けを身につけましょう。"
+          hookTitle: "データが生み出された背景や「不自然な揃い方・対象者の偏り」をまず疑う（p.75-76）",
+          hookText: "たとえ自社で集めた一次情報であっても、<strong>誰から・どう集めたデータか</strong>を確かめずに分析へ進むと誤った結論につながります。年パス会員（常連客）だけのアンケートは満足度が高く偏り、1回しか来園していない客の声が反映されません。また、すべての時間帯が同じ「30分」で揃っているログは、<strong>計測システムの不具合や人為的な加工</strong>を疑う必要があります（p.75-76）。こうした問題が見つかったらデータの集め直し・除去・加工を行い、その上で4つのグラフで全体の傾向をつかみましょう。"
         },
         slidePoints: [
           {
@@ -2261,12 +2261,13 @@
                 </div>`).join("")}
             </div>
             <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-2">
-              <div class="font-extrabold text-slate-900">🔍 ミニ確認：外部ベンダーに「AIによる待ち時間予測モデルの探索的検証」を委託する場合、適した開発手法と契約形態は？（p.57-58）</div>
+              <div class="font-extrabold text-slate-900">🔍 ミニ確認（3-6 コンプライアンス p.62）：テーマパークの多言語公式アプリに、EU域内および米国カリフォルニア州からの来園者データも蓄積されている。それぞれ対応が必要になる法規制の正しい組み合わせは？</div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" id="m5-btn-agile" class="px-3 py-1.5 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold">① アジャイル開発 × 準委任契約</button>
-                <button type="button" id="m5-btn-wf" class="px-3 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">② ウォーターフォール × 請負契約</button>
+                <button type="button" id="m5-btn-comp-ok" class="px-3 py-1.5 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold cursor-pointer">① EU：GDPR ／ カリフォルニア州：CCPA</button>
+                <button type="button" id="m5-btn-comp-rev" class="px-3 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">② EU：CCPA ／ カリフォルニア州：GDPR</button>
+                <button type="button" id="m5-btn-comp-jp" class="px-3 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">③ 日本企業なので日本の改正個人情報保護法だけ守ればよい</button>
               </div>
-              <p id="m5-contract-feedback" class="text-xs font-bold"></p>
+              <p id="m5-compliance-feedback" class="text-xs font-bold"></p>
             </div>
           </div>
           ${renderLabSaveBox(m, "", "")}
@@ -2280,27 +2281,31 @@
             expEl.textContent = (isRight ? "【そのとおり】 " : "【もう一度考えましょう】 ") + q.exp;
           });
         });
-        document.getElementById("m5-btn-agile").addEventListener("click", () => {
-          document.getElementById("m5-contract-feedback").innerHTML = "<span class='text-emerald-700'>⭕ 正解！AI開発は事前の性能保証が困難で探索的アプローチが望ましいため、アジャイル型の進行と「準委任契約」が多く採用されます（p.57-58）。</span>";
+        document.getElementById("m5-btn-comp-ok").addEventListener("click", () => {
+          document.getElementById("m5-compliance-feedback").innerHTML = "<span class='text-emerald-700'>⭕ 正解！国境をまたいでデータを扱う場合は、日本の改正個人情報保護法（2022年）に加え、EUの「GDPR（EU一般データ保護規則・2018年）」や米国カリフォルニア州の「CCPA（消費者プライバシー法・2020年）」など各国の法規制を押さえる必要があります（p.62）。</span>";
         });
-        document.getElementById("m5-btn-wf").addEventListener("click", () => {
-          document.getElementById("m5-contract-feedback").innerHTML = "<span class='text-rose-700'>💡 従来のシステム開発では請負契約が主流ですが、AIの探索的検証では「アジャイル × 準委任契約」が適しています（p.57-58）。</span>";
+        document.getElementById("m5-btn-comp-rev").addEventListener("click", () => {
+          document.getElementById("m5-compliance-feedback").innerHTML = "<span class='text-rose-700'>💡 逆です！EUが「GDPR（General Data Protection Regulation・2018年）」、米国カリフォルニア州が「CCPA（California Consumer Privacy Act・2020年）」です（p.62）。</span>";
+        });
+        document.getElementById("m5-btn-comp-jp").addEventListener("click", () => {
+          document.getElementById("m5-compliance-feedback").innerHTML = "<span class='text-rose-700'>💡 要注意！データが国境をまたいで活用される場合、日本国内の企業であっても海外の法規制（GDPR・CCPAなど）の対象になり得ます（p.62）。</span>";
         });
         wireLabSaveBox(m, () => "companion は「家族」と「子ども連れ」が重なるので、「子どもと一緒か（はい／いいえ）」と「同行者の関係」に分ける。visit_type は年パスとリピーターが重なるので、来園回数とチケットの種類を別の設問にする。");
         return;
       }
 
-      // ---- M6 Lab: データ確認・理解（4つのグラフを実データで）----
+      // ---- M6 Lab: データ確認（p.74-76）＋ データ理解（4つのグラフ p.78-82）----
       if (m.labType === "m6_four_charts") {
         box.innerHTML = `
           <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-extrabold text-slate-900">📊 演習：4つのグラフで全体を眺める（ヒストグラム・クロス集計・箱ひげ図・散布図） (p.78-82)</h4>
+              <h4 class="text-sm font-extrabold text-slate-900">🔍 演習：データ確認チェックリスト (p.74-76) ＆ 4つのグラフで全体を見る (p.78-82)</h4>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-tab="hist" class="m6-tab-btn px-3 py-1 rounded-lg bg-[#0f2942] text-white text-xs font-bold">① ヒストグラム (p.78)</button>
-                <button type="button" data-tab="cross" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold">② クロス集計表 (p.79)</button>
-                <button type="button" data-tab="box" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold">③ 箱ひげ図 (p.80)</button>
-                <button type="button" data-tab="corr" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold">④ 散布図と相関係数 r (p.81-82)</button>
+                <button type="button" data-tab="check" class="m6-tab-btn px-3 py-1 rounded-lg bg-[#0f2942] text-white text-xs font-bold cursor-pointer">① データ確認 (p.74-76)</button>
+                <button type="button" data-tab="hist" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">② ヒストグラム (p.78)</button>
+                <button type="button" data-tab="cross" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">③ クロス集計表 (p.79)</button>
+                <button type="button" data-tab="box" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">④ 箱ひげ図 (p.80)</button>
+                <button type="button" data-tab="corr" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">⑤ 散布図と相関係数 r (p.81-82)</button>
               </div>
             </div>
             <div id="m6-chart-stage" class="bg-white border border-slate-200 rounded-xl p-4"></div>
@@ -2325,7 +2330,229 @@
         };
 
         const renderM6Tab = (tabName, binSize = 10) => {
-          if (tabName === "hist") {
+          if (tabName === "check") {
+            const dsKey = box.dataset.checkDs || "survey_raw";
+            const dsBtns = [
+              { id: "survey_raw", label: "📋 survey_raw.csv（アンケート生データ）" },
+              { id: "wait_times_raw", label: "🎢 wait_times_raw.csv（待ち時間生データ）" },
+              { id: "daily_ops", label: "📅 daily_ops.csv（日別運営記録）" }
+            ];
+            let cardsHtml = "";
+            let volumeHtml = "";
+            let sampleHtml = "";
+            let pointMsg = "";
+
+            if (dsKey === "survey_raw") {
+              const raw = PARK.survey_raw;
+              const cols = Object.keys(raw[0] || {});
+              const dupCnt = raw.length - new Set(raw.map((r) => r.response_id)).size;
+              const dates = raw.map((r) => r.date).sort();
+              const missSat = raw.filter((r) => r.overall_sat === null);
+              const piiRe = /\d{3}-\d{4}-\d{4}|会員番号|@/;
+              const piiRows = raw.filter((r) => piiRe.test(r.free_text || ""));
+              const mStats = MONTHS.map((ym) => {
+                const sub = raw.filter((r) => r.date.startsWith(ym));
+                const paper = sub.filter((r) => r.channel === "paper").length;
+                const app = sub.filter((r) => r.channel === "app").length;
+                return { ym, total: sub.length, paper, app };
+              });
+              const maxM = Math.max(1, ...mStats.map((x) => x.total));
+              cardsHtml = `
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-sky-950">① データ項目（p.74）</div>
+                  <div class="text-slate-700">全 <strong>${cols.length} 列</strong>（response_id, date, channel, age_group, overall_sat 等）</div>
+                  <div class="text-emerald-700 font-bold">✓ response_id の重複：${dupCnt} 件</div>
+                  <div class="text-amber-800">⚠️ email / free_text は分析前に個人情報チェックが必要</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-amber-950">② データ量（p.74）</div>
+                  <div class="text-slate-700">総件数：<strong>${raw.length.toLocaleString()} 件</strong></div>
+                  <div class="text-slate-700">期間：${dates[0]} 〜 ${dates[dates.length - 1]}</div>
+                  <div class="text-rose-700 font-bold">⚠️ 2026年6月は件数が急減（1日あたり約15件）</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-rose-950">③ データ質（p.74-76）</div>
+                  <div class="text-rose-800 font-bold">⚠️ 偏り：2026年6月はアプリ回答のみ（紙 0件）</div>
+                  <div class="text-slate-700">総合満足度の欠損：<strong>${missSat.length} 件</strong>（${ParkData.fmt((missSat.length / raw.length) * 100)}%）</div>
+                  <div class="text-slate-700">自由記述に個人情報混入：<strong>${piiRows.length} 件</strong></div>
+                </div>`;
+              volumeHtml = `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                  <div class="font-extrabold text-slate-800">📏 2026年 月別件数と回答方法の内訳（データ量と偏りの確認）</div>
+                  <div class="space-y-1.5">
+                    ${mStats.map((s) => `
+                      <div class="grid grid-cols-12 items-center gap-2 text-[11px]">
+                        <span class="col-span-2 font-mono font-bold text-slate-700">${s.ym}</span>
+                        <div class="col-span-6 bg-white border border-slate-200 h-4 rounded overflow-hidden flex">
+                          <div class="bg-sky-600 h-full" style="width:${((s.paper / maxM) * 100).toFixed(1)}%" title="紙: ${s.paper}件"></div>
+                          <div class="bg-amber-500 h-full" style="width:${((s.app / maxM) * 100).toFixed(1)}%" title="アプリ: ${s.app}件"></div>
+                        </div>
+                        <span class="col-span-4 text-slate-700">計 <strong>${s.total.toLocaleString()}</strong>件（<span class="text-sky-700 font-bold">紙${s.paper}</span> / <span class="text-amber-700 font-bold">アプリ${s.app}</span>）</span>
+                      </div>`).join("")}
+                  </div>
+                </div>`;
+              const samples = [
+                ...missSat.slice(0, 2).map((r) => ({ r, tag: "満足度欠損", cls: "bg-amber-50" })),
+                ...piiRows.slice(0, 1).map((r) => ({ r, tag: "個人情報混入", cls: "bg-rose-50" })),
+                ...raw.filter((r) => r.date.startsWith("2026-06")).slice(0, 1).map((r) => ({ r, tag: "6月アプリのみ", cls: "bg-sky-50" }))
+              ];
+              sampleHtml = `
+                <div class="space-y-1.5">
+                  <div class="font-extrabold text-slate-800">👀 実データで見つかった「確認すべき行」の例</div>
+                  <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                    <table class="w-full text-[11px] text-left border-collapse">
+                      <thead class="bg-slate-800 text-white">
+                        <tr><th class="p-1.5">着眼点</th><th class="p-1.5">id</th><th class="p-1.5">date</th><th class="p-1.5">channel</th><th class="p-1.5">age_group</th><th class="p-1.5">overall_sat</th><th class="p-1.5">free_text</th></tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200">
+                        ${samples.map(({ r, tag, cls }) => `
+                          <tr class="${cls}">
+                            <td class="p-1.5 font-extrabold whitespace-nowrap">${tag}</td>
+                            <td class="p-1.5 font-mono">${r.response_id}</td>
+                            <td class="p-1.5 whitespace-nowrap">${r.date}</td>
+                            <td class="p-1.5 font-bold">${r.channel}</td>
+                            <td class="p-1.5 whitespace-nowrap">${r.age_group}</td>
+                            <td class="p-1.5 font-bold">${r.overall_sat === null ? '<span class="text-rose-700">欠損(null)</span>' : r.overall_sat}</td>
+                            <td class="p-1.5">${r.free_text || "-"}</td>
+                          </tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>`;
+              pointMsg = "グラフを描く前に「データ量・データ質」を確認すると、<strong>6月だけ紙アンケートがゼロになり件数・回答層が大きく偏っている</strong>ことや、<strong>満足度の欠損</strong>に気づけます。";
+            } else if (dsKey === "wait_times_raw") {
+              const raw = PARK.wait_times_raw;
+              const cols = Object.keys(raw[0] || {});
+              const dupCnt = raw.length - new Set(raw.map((r) => r.record_id)).size;
+              const dates = raw.map((r) => r.date).sort();
+              const outliers = raw.filter((r) => r.wait_time_min !== null && r.wait_time_min >= 180);
+              const downtimes = raw.filter((r) => r.downtime_flag === 1);
+              const tempMiss = raw.filter((r) => r.temperature_c === null);
+              const waitMiss = raw.filter((r) => r.wait_time_min === null);
+              cardsHtml = `
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-sky-950">① データ項目（p.74）</div>
+                  <div class="text-slate-700">全 <strong>${cols.length} 列</strong>（日付・施設・時刻・公式待ち・一般列・運休等）</div>
+                  <div class="text-emerald-700 font-bold">✓ record_id の重複：${dupCnt} 件</div>
+                  <div class="text-slate-600">1行 ＝ 日付 × 8施設 × 5時間帯</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-emerald-950">② データ量（p.74）</div>
+                  <div class="text-slate-700">総件数：<strong>${raw.length.toLocaleString()} 件</strong>（90日×8施設×5枠）</div>
+                  <div class="text-slate-700">期間：${dates[0]} 〜 ${dates[dates.length - 1]}</div>
+                  <div class="text-emerald-700 font-bold">✓ 想定通りの件数・期間が揃っている</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-rose-950">③ データ質（p.74-76）</div>
+                  <div class="text-rose-800 font-bold">⚠️ 異常値（180分以上）：${outliers.length} 件（最大 240分）</div>
+                  <div class="text-slate-700">運休（downtime=1）：<strong>${downtimes.length} 件</strong>（待ち時間欠損 ${waitMiss.length}件）</div>
+                  <div class="text-slate-700">気温（temperature_c）欠損：<strong>${tempMiss.length} 件</strong></div>
+                </div>`;
+              const samples = [
+                ...outliers.slice(0, 2).map((r) => ({ r, tag: "異常値(記録ミス)", cls: "bg-rose-100 font-bold" })),
+                ...downtimes.slice(0, 1).map((r) => ({ r, tag: "運休による欠損", cls: "bg-slate-100" })),
+                ...tempMiss.slice(0, 1).map((r) => ({ r, tag: "気温欠損", cls: "bg-amber-50" }))
+              ];
+              sampleHtml = `
+                <div class="space-y-1.5">
+                  <div class="font-extrabold text-slate-800">👀 実データで見つかった「異常値・欠損行」の例</div>
+                  <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                    <table class="w-full text-[11px] text-left border-collapse">
+                      <thead class="bg-slate-800 text-white">
+                        <tr><th class="p-1.5">着眼点</th><th class="p-1.5">date</th><th class="p-1.5">時刻</th><th class="p-1.5">attraction</th><th class="p-1.5">公式待ち</th><th class="p-1.5">気温</th><th class="p-1.5">運休</th></tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200">
+                        ${samples.map(({ r, tag, cls }) => `
+                          <tr class="${cls}">
+                            <td class="p-1.5 font-extrabold whitespace-nowrap">${tag}</td>
+                            <td class="p-1.5 whitespace-nowrap">${r.date}</td>
+                            <td class="p-1.5">${r.hour}:00</td>
+                            <td class="p-1.5 whitespace-nowrap">${r.attraction}</td>
+                            <td class="p-1.5">${r.wait_time_min === null ? '<span class="text-slate-500">欠損</span>' : r.wait_time_min + "分"}</td>
+                            <td class="p-1.5">${r.temperature_c === null ? '<span class="text-amber-700 font-bold">欠損</span>' : r.temperature_c + "℃"}</td>
+                            <td class="p-1.5">${r.downtime_flag ? "運休(1)" : "通常(0)"}</td>
+                          </tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>`;
+              pointMsg = "待ち時間データには<strong>240分の記録ミス</strong>や<strong>運休・気温欠損</strong>が混ざっています。そのまま平均を出すと結果が歪むため、確認のうえで除外・加工（Module 7）を行います。";
+            } else {
+              const raw = PARK.daily_ops;
+              const cols = Object.keys(raw[0] || {});
+              const dupCnt = raw.length - new Set(raw.map((r) => r.date)).size;
+              const y25 = raw.filter((r) => r.year === 2025).length;
+              const y26 = raw.filter((r) => r.year === 2026).length;
+              const prioStart = raw.find((r) => r.year === 2026 && r.priority_pass_sold > 0);
+              const appOnlyStart = raw.find((r) => r.year === 2026 && r.survey_channel === "app");
+              cardsHtml = `
+                <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-sky-950">① データ項目（p.74）</div>
+                  <div class="text-slate-700">全 <strong>${cols.length} 列</strong>（天気・気温・来園者数・優先パス・調査方式等）</div>
+                  <div class="text-emerald-700 font-bold">✓ 日付（date）の重複：${dupCnt} 件</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-emerald-950">② データ量（p.74）</div>
+                  <div class="text-slate-700">総件数：<strong>${raw.length} 日</strong>（2025年 ${y25}日 ／ 2026年 ${y26}日）</div>
+                  <div class="text-emerald-700 font-bold">✓ 前年同期間との比較が可能</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">
+                  <div class="font-extrabold text-amber-950">③ データ質・背景（p.75）</div>
+                  <div class="text-amber-900 font-bold">⚠️ 運用ルールの変更日が記録されている</div>
+                  <div class="text-slate-700">優先パス導入：<strong>${prioStart ? prioStart.date : "-"}</strong>〜</div>
+                  <div class="text-slate-700">アプリ単独調査へ切替：<strong>${appOnlyStart ? appOnlyStart.date : "-"}</strong>〜</div>
+                </div>`;
+              const samples = [
+                raw.find((r) => r.date === "2026-04-01"),
+                prioStart,
+                appOnlyStart
+              ].filter(Boolean);
+              sampleHtml = `
+                <div class="space-y-1.5">
+                  <div class="font-extrabold text-slate-800">👀 運用背景の変化が分かる行（2026年 4月・5月・6月の節目）</div>
+                  <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                    <table class="w-full text-[11px] text-left border-collapse">
+                      <thead class="bg-slate-800 text-white">
+                        <tr><th class="p-1.5">date</th><th class="p-1.5">weather</th><th class="p-1.5">park_visitors</th><th class="p-1.5">priority_pass_sold</th><th class="p-1.5">survey_channel</th></tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200">
+                        ${samples.map((r) => `
+                          <tr class="even:bg-slate-50">
+                            <td class="p-1.5 font-bold whitespace-nowrap">${r.date}</td>
+                            <td class="p-1.5">${r.weather}</td>
+                            <td class="p-1.5">${r.park_visitors.toLocaleString()}人</td>
+                            <td class="p-1.5 font-bold ${r.priority_pass_sold > 0 ? "text-amber-700" : ""}">${r.priority_pass_sold.toLocaleString()}枚</td>
+                            <td class="p-1.5 font-bold ${r.survey_channel === "app" ? "text-rose-700" : ""}">${r.survey_channel}</td>
+                          </tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>`;
+              pointMsg = "数値だけでなく<strong>データが生み出された背景（運用変更のタイミング）</strong>を確認しておくことが、p.75「データが示す意味」の重要ポイントです。";
+            }
+
+            stageEl.innerHTML = `
+              <div class="space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <strong class="text-xs sm:text-sm text-slate-900">データ確認チェックリスト（スライド p.74〜76）：グラフを描く前に実データを点検する</strong>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${dsBtns.map((b) => `<button type="button" data-check-ds="${b.id}" class="m6-check-ds-btn px-2.5 py-1 rounded-lg font-bold cursor-pointer ${dsKey === b.id ? "bg-sky-700 text-white" : "bg-slate-100 hover:bg-slate-200 text-slate-700"}">${b.label}</button>`).join("")}
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${cardsHtml}</div>
+                ${volumeHtml}
+                ${sampleHtml}
+                <div class="bg-sky-50 border-l-4 border-[#1677a8] rounded-r-lg p-3 text-slate-800 leading-relaxed">
+                  <strong>💡 データ確認のポイント（p.76）：</strong> ${pointMsg} 確認ができたら、上のタブ <strong>②〜⑤（4つのグラフ）</strong>へ進んで傾向を可視化しましょう。
+                </div>
+              </div>`;
+            stageEl.querySelectorAll(".m6-check-ds-btn").forEach((b) => {
+              b.addEventListener("click", () => {
+                box.dataset.checkDs = b.dataset.checkDs;
+                renderM6Tab("check");
+              });
+            });
+          } else if (tabName === "hist") {
             const bins = [];
             for (let b = 0; b < 100; b += binSize) {
               bins.push({ label: `${b}〜${b + binSize - 1}分`, cnt: waitOk.filter((d) => d.wait_time_min >= b && d.wait_time_min < b + binSize).length });
@@ -2443,7 +2670,7 @@
             renderM6Tab(btn.dataset.tab);
           });
         });
-        renderM6Tab("hist", 10);
+        renderM6Tab("check");
         wireLabSaveBox(m, () => {
           const s = (ym, f) => ParkData.mean(survey.filter((r) => r.ym === ym && f(r)).map((r) => r.overall_sat));
           return `6月は回答方法がアプリだけになり、満足度は5月の紙${ParkData.fmt(s("2026-05", (r) => r.channel === "paper"), 2)}→6月のアプリ${ParkData.fmt(s("2026-06", () => true), 2)}。年代別に見ると下がり幅は小さい。公式の待ち時間は横ばいだが、一般列は伸びている。雨の日の満足度の低さは2025年も同じ。`;

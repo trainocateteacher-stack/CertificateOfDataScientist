@@ -354,29 +354,23 @@
         <div id="case-note-body" class="space-y-4 text-sm"></div>
       </div>
 
-      <div id="instructor-dashboard-view" class="hidden space-y-6">
-        <div class="bg-slate-900 text-white rounded-xl p-5 shadow-lg border border-amber-400/40">
+      <div id="instructor-dashboard-view" class="hidden space-y-5">
+        <div class="bg-slate-900 text-white rounded-xl p-4 sm:p-5 shadow-lg border border-amber-400/40">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded">INSTRUCTOR ONLY (Password: teacher)</span>
-              <h2 class="text-xl font-extrabold mt-1">👨‍🏫 講師専用 リアルタイム受講者モニタリング画面</h2>
-              <p class="text-xs text-slate-300 mt-0.5">誰が・どの4択（Pre/Post）に何番を選んだか・演習で何を入力したかをリアルタイム集計します。</p>
+              <span class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded">INSTRUCTOR DASHBOARD</span>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">👨‍🏫 講師用 ライブ回答モニター</h2>
+              <p class="text-xs text-slate-300 mt-0.5">選択肢の集計と受講者一覧を並べて表示し、誰が何を選んだかをリアルタイムで確認できます。</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="btn-inst-refresh" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-2 rounded-lg">
-                🔄 最新データを同期
+              <button type="button" id="btn-inst-refresh" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
+                🔄 最新に更新
               </button>
-              <button type="button" id="btn-inst-seed-demo" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-lg">
-                🧪 デモ受講者5名を投入
+              <button type="button" id="btn-inst-seed-demo" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
+                🧪 デモ5名投入
               </button>
-              <button type="button" id="btn-inst-export-csv" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">
-                📥 全回答CSV出力
-              </button>
-              <button type="button" id="btn-inst-clear-all" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-3 py-2 rounded-lg">
-                🗑️ 履歴初期化
-              </button>
-              <button type="button" id="btn-inst-close" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg">
-                ✕ 受講者画面へ戻る
+              <button type="button" id="btn-inst-close" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg cursor-pointer">
+                ✕ 講義画面へ戻る
               </button>
             </div>
           </div>
@@ -386,25 +380,66 @@
         </div>
 
         <!-- Instructor Tabs -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-            <button type="button" id="tab-inst-matrix" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-extrabold">
-              👥 1. 受講者別 回答マトリクス (Pre/Post選択番号・正誤)
+            <button type="button" id="tab-inst-live" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-extrabold cursor-pointer">
+              🎯 1. ライブ回答チェック（受講者一覧 × 選択内訳）
             </button>
-            <button type="button" id="tab-inst-dist" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold">
-              📊 2. 問題別 選択肢の分布 (ライブ解説用)
+            <button type="button" id="tab-inst-matrix" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold cursor-pointer">
+              📋 2. 全12単元 進捗マトリクス
             </button>
-            <button type="button" id="tab-inst-labs" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold">
-              📝 3. 演習・記述回答ボード (空・雨・傘 / SQL等)
-            </button>
-            <button type="button" id="tab-inst-import" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold">
-              📥 4. 受講者回答コード一括取込
+            <button type="button" id="tab-inst-import" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold cursor-pointer">
+              📥 3. 回答取込・CSV出力・管理
             </button>
           </div>
 
-          <!-- Tab Content 1: Student Matrix -->
-          <div id="inst-panel-matrix" class="space-y-4">
-            <p class="text-xs text-slate-500">各セルの左側が<strong>導入4択(Pre)</strong>、右側が<strong>類似4択(Post)</strong>の選択番号（①〜④）と正誤です。受講者名をクリックすると記述回答の全詳細を表示します。</p>
+          <!-- Tab Content 1: Live Check (Option Distribution + Student List Side-by-Side) -->
+          <div id="inst-panel-live" class="space-y-4">
+            <!-- Module & Stage Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-inst-prev-mod" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-extrabold cursor-pointer" title="前のモジュール">◀</button>
+                <select id="inst-live-module-select" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-xs sm:text-sm font-extrabold text-slate-900 max-w-xs sm:max-w-md"></select>
+                <button type="button" id="btn-inst-next-mod" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-extrabold cursor-pointer" title="次のモジュール">▶</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-extrabold">
+                  <button type="button" id="btn-inst-stage-pre" class="px-3 py-1 rounded-md bg-amber-500 text-slate-950 cursor-pointer">STEP 1 導入</button>
+                  <button type="button" id="btn-inst-stage-post" class="px-3 py-1 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer">STEP 5 確認</button>
+                </div>
+                <label class="text-xs font-bold flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" id="inst-live-show-answer" checked class="rounded accent-emerald-600">
+                  <span>正解を表示</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Grid: Left = Option Distribution (clickable filter), Right = Student List Table -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div id="inst-live-dist-col" class="lg:col-span-5 space-y-3"></div>
+              <div class="lg:col-span-7 space-y-2.5">
+                <div id="inst-live-filter-bar" class="flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[32rem]">
+                  <table class="w-full text-xs text-left border-collapse">
+                    <thead class="bg-slate-800 text-white sticky top-0">
+                      <tr>
+                        <th class="p-2.5 whitespace-nowrap">受講者</th>
+                        <th class="p-2.5">STEP 1（導入）</th>
+                        <th class="p-2.5">STEP 4（演習メモ）</th>
+                        <th class="p-2.5">STEP 5（確認）</th>
+                      </tr>
+                    </thead>
+                    <tbody id="inst-live-tbody" class="divide-y divide-slate-200"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div id="inst-student-detail-box" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2"></div>
+          </div>
+
+          <!-- Tab Content 2: Full 12-Module Matrix -->
+          <div id="inst-panel-matrix" class="hidden space-y-4">
+            <p class="text-xs text-slate-500">全12単元の進捗一覧です。各セルの左側が<strong>導入(Pre)</strong>、右側が<strong>確認(Post)</strong>の選択番号（①〜④）と正誤です。受講者名をクリックすると全記述回答を表示します。</p>
             <div class="overflow-x-auto border border-slate-200 rounded-lg">
               <table class="w-full text-xs text-left border-collapse">
                 <thead class="bg-slate-800 text-white">
@@ -413,35 +448,27 @@
                 <tbody id="inst-matrix-tbody" class="divide-y divide-slate-200"></tbody>
               </table>
             </div>
-            <div id="inst-student-detail-box" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2"></div>
+            <div id="inst-matrix-detail-box" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2"></div>
           </div>
 
-          <!-- Tab Content 2: Question Option Distribution -->
-          <div id="inst-panel-dist" class="hidden space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-xs font-bold text-slate-700">集計表示するモジュールを選択:
-                <select id="inst-dist-module-select" class="ml-2 border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-bold"></select>
-              </label>
-              <label class="text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="inst-dist-show-answer" checked class="rounded">
-                <span>正解マークを表示する（画面共有時はOFFにするとネタバレ防止になります）</span>
-              </label>
+          <!-- Tab Content 3: Import & Admin -->
+          <div id="inst-panel-import" class="hidden space-y-5">
+            <div class="space-y-2">
+              <h3 class="text-xs font-extrabold text-slate-800">📥 受講者回答コードの手動取込</h3>
+              <p class="text-xs text-slate-600">Zoom/Teamsチャット等で共有された「回答コード（JSON文字列）」を貼り付けて合算できます。</p>
+              <textarea id="inst-import-textarea" rows="4" class="w-full border border-slate-300 rounded-lg p-3 text-xs font-mono" placeholder="受講者の回答コードをここに貼り付け（複数行可）"></textarea>
+              <div class="flex items-center gap-3">
+                <button type="button" id="btn-inst-do-import" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">回答コードを取り込む</button>
+                <span id="inst-import-msg" class="text-xs font-bold text-emerald-700"></span>
+              </div>
             </div>
-            <div id="inst-dist-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          </div>
-
-          <!-- Tab Content 3: Written Lab Submissions -->
-          <div id="inst-panel-labs" class="hidden space-y-3">
-            <div id="inst-labs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          </div>
-
-          <!-- Tab Content 4: Manual Code Import -->
-          <div id="inst-panel-import" class="hidden space-y-3">
-            <p class="text-xs text-slate-600">Cloudflare Pages Functions が有効な場合は自動同期されますが、Zoom/Teamsチャット等で受講者から共有された「回答コード（JSON文字列）」をここに貼り付けて手動合算することも可能です。</p>
-            <textarea id="inst-import-textarea" rows="4" class="w-full border border-slate-300 rounded-lg p-3 text-xs font-mono" placeholder="受講者の回答コードをここに貼り付け（複数行可）"></textarea>
-            <div class="flex items-center gap-3">
-              <button type="button" id="btn-inst-do-import" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2 rounded-lg">回答コードを取り込む</button>
-              <span id="inst-import-msg" class="text-xs font-bold text-emerald-700"></span>
+            <div class="border-t border-slate-200 pt-4 flex flex-wrap items-center gap-2.5">
+              <button type="button" id="btn-inst-export-csv" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">
+                📥 全回答CSV出力
+              </button>
+              <button type="button" id="btn-inst-clear-all" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">
+                🗑️ クラス履歴を初期化
+              </button>
             </div>
           </div>
         </div>
@@ -519,8 +546,9 @@
     </div>
   </div>
 
-  <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500 mt-8">
-    MACO029G ビジネスパーソンのためのデータリテラシー入門 ～データサイエンティスト検定対応～ (MAC0029G-T1-03準拠)
+  <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500 mt-8 flex flex-wrap items-center justify-center gap-3">
+    <span>MACO029G ビジネスパーソンのためのデータリテラシー入門 ～データサイエンティスト検定対応～ (MAC0029G-T1-03準拠)</span>
+    <button type="button" id="btn-footer-teacher" class="text-[11px] text-slate-400 hover:text-slate-700 underline cursor-pointer">講師用</button>
   </footer>
 
   <script src="assets/data.js?v=4"></script>
@@ -2915,6 +2943,36 @@
       renderInstructorDashboard();
     }
 
+    let instLiveStage = "pre"; // "pre" | "post"
+    let instLiveChoiceFilter = null; // null | 0 | 1 | 2 | 3 | "unanswered"
+
+    function showStudentDetailDrawer(targetId, stuName) {
+      const stu = classRecords[stuName];
+      const detailBox = document.getElementById(targetId);
+      if (!stu || !detailBox) return;
+      detailBox.classList.remove("hidden");
+      const labsHtml = MODULES.map((m) => {
+        const pre = stu.preAnswers && stu.preAnswers[m.id];
+        const post = stu.postAnswers && stu.postAnswers[m.id];
+        const txt = (stu.labResponses && stu.labResponses[m.id]) || "（未記入）";
+        return `<div class="bg-white p-2.5 rounded border border-slate-200 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <strong>${m.code}: ${m.title}</strong>
+            <span class="text-[11px] text-slate-500 shrink-0">Pre: ${formatChoiceLabel(pre, true)} / Post: ${formatChoiceLabel(post, true)}</span>
+          </div>
+          <div class="text-slate-700">${txt}</div>
+        </div>`;
+      }).join("");
+      detailBox.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-extrabold text-slate-900">👤 ${stu.name} さんの全単元 回答・演習詳細</h4>
+          <button type="button" class="btn-close-stu-detail text-xs text-slate-500 hover:text-slate-800 font-bold cursor-pointer">閉じる ✕</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${labsHtml}</div>
+      `;
+      detailBox.querySelector(".btn-close-stu-detail").addEventListener("click", () => detailBox.classList.add("hidden"));
+    }
+
     function renderInstructorDashboard() {
       const students = Object.values(classRecords).filter((r) => r && r.name);
 
@@ -2937,21 +2995,29 @@
             <strong class="text-xl text-white">${students.length} 名</strong>
           </div>
           <div class="bg-slate-800 border border-slate-700 p-3 rounded-xl">
-            <span class="text-xs text-slate-400 block">クラス平均 導入4択 (Pre)</span>
+            <span class="text-xs text-slate-400 block">クラス平均 STEP 1 (Pre)</span>
             <strong class="text-xl text-sky-300">${avgPre} %</strong>
           </div>
           <div class="bg-slate-800 border border-slate-700 p-3 rounded-xl">
-            <span class="text-xs text-slate-400 block">クラス平均 類似4択 (Post)</span>
+            <span class="text-xs text-slate-400 block">クラス平均 STEP 5 (Post)</span>
             <strong class="text-xl text-emerald-300">${avgPost} %</strong>
           </div>
           <div class="bg-slate-800 border border-slate-700 p-3 rounded-xl">
-            <span class="text-xs text-slate-400 block">講義・演習による理解度向上</span>
-            <strong class="text-xl text-amber-300">${diff >= 0 ? "+" : ""}${diff} pt UP!</strong>
+            <span class="text-xs text-slate-400 block">講義・演習による伸び</span>
+            <strong class="text-xl text-amber-300">${diff >= 0 ? "+" : ""}${diff} pt</strong>
           </div>
         `;
       }
 
-      // Tab 1: Student Answer Matrix
+      // Populate Module Selector for Tab 1 (Live Check)
+      const liveSel = document.getElementById("inst-live-module-select");
+      if (liveSel && !liveSel.options.length) {
+        liveSel.innerHTML = MODULES.map((m, i) => `<option value="${i}">${m.code}: ${m.title} (${m.slides})</option>`).join("");
+        liveSel.value = String(currentModuleIdx);
+      }
+      renderInstructorLiveView(students);
+
+      // Tab 2: Full 12-Module Matrix
       const thead = document.getElementById("inst-matrix-thead");
       const tbody = document.getElementById("inst-matrix-tbody");
       if (thead && tbody) {
@@ -2962,7 +3028,7 @@
         `;
 
         if (!students.length) {
-          tbody.innerHTML = `<tr><td colspan="14" class="p-6 text-center text-slate-500">まだ受講者の回答データがありません。右上の「🧪 デモ受講者5名を投入」を押すと一覧表示のサンプルを確認できます。</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="14" class="p-6 text-center text-slate-500">まだ受講者の回答データがありません。右上の「🧪 デモ5名投入」を押すとサンプル表示を確認できます。</td></tr>`;
         } else {
           tbody.innerHTML = students
             .map((stu) => {
@@ -2990,116 +3056,171 @@
             .join("");
 
           tbody.querySelectorAll(".inst-stu-row").forEach((row) => {
-            row.addEventListener("click", () => {
-              const stu = classRecords[row.dataset.stuname];
-              if (!stu) return;
-              const detailBox = document.getElementById("inst-student-detail-box");
-              detailBox.classList.remove("hidden");
-              const labsHtml = MODULES.map((m) => {
-                const txt = (stu.labResponses && stu.labResponses[m.id]) || "（未記入）";
-                return `<div class="bg-white p-2.5 rounded border border-slate-200 text-xs"><strong>${m.code} (${m.title}):</strong> ${txt}</div>`;
-              }).join("");
-              detailBox.innerHTML = `
-                <div class="flex items-center justify-between">
-                  <h4 class="text-sm font-extrabold text-slate-900">👤 ${stu.name} さんの演習・記述回答詳細</h4>
-                  <button type="button" id="btn-close-stu-detail" class="text-xs text-slate-500 font-bold">閉じる ✕</button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${labsHtml}</div>
-              `;
-              document.getElementById("btn-close-stu-detail").addEventListener("click", () => detailBox.classList.add("hidden"));
-            });
+            row.addEventListener("click", () => showStudentDetailDrawer("inst-matrix-detail-box", row.dataset.stuname));
           });
         }
       }
-
-      // Tab 2: Option Distribution
-      const distSelect = document.getElementById("inst-dist-module-select");
-      if (distSelect && !distSelect.options.length) {
-        distSelect.innerHTML = MODULES.map((m, i) => `<option value="${i}">${m.code}: ${m.title} (${m.slides})</option>`).join("");
-      }
-      renderInstructorDistCards(students);
-
-      // Tab 3: Written Lab Submissions
-      const labsList = document.getElementById("inst-labs-list");
-      if (labsList) {
-        const cards = [];
-        students.forEach((stu) => {
-          Object.entries(stu.labResponses || {}).forEach(([mId, text]) => {
-            if (!text) return;
-            const mObj = MODULES.find((x) => x.id === mId);
-            cards.push(`
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="font-extrabold text-sky-900">👤 ${stu.name}</span>
-                  <span class="bg-white border px-2 py-0.5 rounded text-[11px] font-bold">${mObj ? mObj.code : mId}</span>
-                </div>
-                <p class="text-slate-800 leading-relaxed pt-1">${text}</p>
-              </div>
-            `);
-          });
-        });
-        labsList.innerHTML = cards.length ? cards.join("") : `<p class="text-xs text-slate-500">まだ記述回答がありません。</p>`;
-      }
     }
 
-    function renderInstructorDistCards(students) {
-      const selEl = document.getElementById("inst-dist-module-select");
-      const showAnsEl = document.getElementById("inst-dist-show-answer");
-      const cardsEl = document.getElementById("inst-dist-cards");
-      if (!selEl || !cardsEl) return;
+    function renderInstructorLiveView(students) {
+      const selEl = document.getElementById("inst-live-module-select");
+      const showAnsEl = document.getElementById("inst-live-show-answer");
+      const distCol = document.getElementById("inst-live-dist-col");
+      const filterBar = document.getElementById("inst-live-filter-bar");
+      const tbody = document.getElementById("inst-live-tbody");
+      if (!selEl || !distCol || !tbody) return;
 
-      const m = MODULES[Number(selEl.value || 0)];
+      const mIdx = Number(selEl.value || 0);
+      const m = MODULES[mIdx] || MODULES[0];
+      const isPre = instLiveStage === "pre";
+      const quizObj = isPre ? m.preQuiz : m.postQuiz;
       const showAns = showAnsEl ? showAnsEl.checked : true;
 
-      const buildDistCard = (stageLabel, quizObj, isPre) => {
-        const counts = [0, 0, 0, 0];
-        const namesByOpt = [[], [], [], []];
-        let respondents = 0;
-        students.forEach((stu) => {
-          const map = isPre ? stu.preAnswers : stu.postAnswers;
-          const ans = map && map[m.id];
-          const picked = getSelectedChoices(ans).filter((c) => c >= 0 && c < 4);
-          if (picked.length) {
-            respondents++;
-            picked.forEach((c) => {
-              counts[c]++;
-              namesByOpt[c].push(stu.name);
-            });
-          }
-        });
-        const total = Math.max(1, quizObj.multi ? respondents : counts.reduce((a, b) => a + b, 0));
+      // Update stage buttons style
+      const btnPre = document.getElementById("btn-inst-stage-pre");
+      const btnPost = document.getElementById("btn-inst-stage-post");
+      if (btnPre && btnPost) {
+        btnPre.className = isPre ? "px-3 py-1 rounded-md bg-amber-500 text-slate-950 cursor-pointer" : "px-3 py-1 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer";
+        btnPost.className = !isPre ? "px-3 py-1 rounded-md bg-emerald-600 text-white cursor-pointer" : "px-3 py-1 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer";
+      }
 
-        const rows = quizObj.options
-          .map((opt, idx) => {
-            const cnt = counts[idx];
-            const pct = Math.round((cnt / total) * 100);
-            const isCorrect = isCorrectOption(quizObj, idx);
-            const barColor = showAns && isCorrect ? "bg-emerald-600" : "bg-sky-600";
-            return `
-              <div class="space-y-1 p-2 rounded border ${showAns && isCorrect ? "bg-emerald-50/70 border-emerald-300" : "bg-white border-slate-200"}">
-                <div class="flex justify-between text-xs font-bold">
-                  <span>${opt} ${showAns && isCorrect ? "⭕【正解】" : ""}</span>
-                  <span class="shrink-0 ml-2">${cnt}名 (${pct}%)</span>
-                </div>
-                <div class="w-full bg-slate-100 h-3 rounded overflow-hidden">
-                  <div class="${barColor} h-full" style="width:${pct}%"></div>
-                </div>
-                <div class="text-[11px] text-slate-500">選択者: ${namesByOpt[idx].length ? namesByOpt[idx].join("、") : "なし"}</div>
-              </div>
-            `;
-          })
-          .join("");
+      // Aggregate choices for selected stage
+      const counts = [0, 0, 0, 0];
+      let respondents = 0;
+      let unansweredCount = 0;
+      students.forEach((stu) => {
+        const map = isPre ? stu.preAnswers : stu.postAnswers;
+        const ans = map && map[m.id];
+        const picked = getSelectedChoices(ans).filter((c) => c >= 0 && c < 4);
+        if (picked.length) {
+          respondents++;
+          picked.forEach((c) => { counts[c]++; });
+        } else {
+          unansweredCount++;
+        }
+      });
+      const denom = Math.max(1, quizObj.multi ? respondents : counts.reduce((a, b) => a + b, 0));
 
+      // Left column: clickable option distribution
+      const optCards = quizObj.options.map((opt, idx) => {
+        const cnt = counts[idx];
+        const pct = Math.round((cnt / denom) * 100);
+        const isCorrect = isCorrectOption(quizObj, idx);
+        const isPickedFilter = instLiveChoiceFilter === idx;
+        const barColor = showAns && isCorrect ? "bg-emerald-600" : "bg-[#1677a8]";
+        const ringCls = isPickedFilter
+          ? "border-2 border-sky-600 bg-sky-50 ring-2 ring-sky-200"
+          : showAns && isCorrect
+          ? "border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-50"
+          : "border border-slate-200 bg-white hover:bg-slate-50";
         return `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
-            <span class="text-xs font-extrabold px-2.5 py-1 rounded ${isPre ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-900"}">${stageLabel}</span>
-            <p class="text-xs font-bold text-slate-900">${quizObj.q}</p>
-            <div class="space-y-2">${rows}</div>
+          <button type="button" data-opt-filter="${idx}" class="inst-opt-filter-btn w-full text-left p-2.5 rounded-lg transition cursor-pointer space-y-1.5 ${ringCls}">
+            <div class="flex items-start justify-between gap-2 text-xs font-bold text-slate-900">
+              <span class="leading-snug">${opt} ${showAns && isCorrect ? "<span class='text-emerald-700'>⭕正解</span>" : ""}</span>
+              <span class="shrink-0 font-extrabold text-slate-800">${cnt}名 (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="${barColor} h-full transition-all" style="width:${pct}%"></div>
+            </div>
+          </button>`;
+      }).join("");
+
+      const unansActive = instLiveChoiceFilter === "unanswered";
+      distCol.innerHTML = `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded ${isPre ? "bg-amber-100 text-amber-900" : "bg-emerald-100 text-emerald-900"}">${isPre ? "STEP 1：導入クイズ" : "STEP 5：確認クイズ"}</span>
+            <span class="text-[11px] font-bold text-slate-500">回答済 ${respondents} / ${students.length} 名</span>
           </div>
+          <p class="text-xs font-bold text-slate-900 leading-relaxed">${quizObj.q}</p>
+          <p class="text-[11px] text-slate-500">👆 選択肢をクリックすると、右の受講者一覧をその回答者だけに絞り込めます</p>
+          <div class="space-y-2">${optCards}</div>
+          <button type="button" data-opt-filter="unanswered" class="inst-opt-filter-btn w-full text-left px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-between cursor-pointer ${unansActive ? "bg-amber-100 border-2 border-amber-500 text-amber-950" : "bg-white border border-slate-200 hover:bg-slate-100 text-slate-600"}">
+            <span>⏳ 未回答の受講者</span>
+            <span>${unansweredCount}名</span>
+          </button>
+        </div>`;
+
+      distCol.querySelectorAll(".inst-opt-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const raw = btn.dataset.optFilter;
+          const nextVal = raw === "unanswered" ? "unanswered" : Number(raw);
+          instLiveChoiceFilter = instLiveChoiceFilter === nextVal ? null : nextVal;
+          renderInstructorLiveView(students);
+        });
+      });
+
+      // Filter students for right-hand table
+      const filtered = students.filter((stu) => {
+        if (instLiveChoiceFilter === null) return true;
+        const map = isPre ? stu.preAnswers : stu.postAnswers;
+        const ans = map && map[m.id];
+        const picked = getSelectedChoices(ans);
+        if (instLiveChoiceFilter === "unanswered") return picked.length === 0;
+        return picked.includes(instLiveChoiceFilter);
+      });
+
+      // Filter status bar
+      if (filterBar) {
+        const filterLabel = instLiveChoiceFilter === null
+          ? `👥 受講者一覧（全員 ${students.length} 名）`
+          : instLiveChoiceFilter === "unanswered"
+          ? `🔍 絞り込み中：${isPre ? "STEP 1" : "STEP 5"} が未回答（${filtered.length} 名）`
+          : `🔍 絞り込み中：${isPre ? "STEP 1" : "STEP 5"} で選択肢 ${["①", "②", "③", "④"][instLiveChoiceFilter]} を選んだ受講者（${filtered.length} 名）`;
+        filterBar.innerHTML = `
+          <span class="font-extrabold text-slate-800">${filterLabel}</span>
+          ${instLiveChoiceFilter !== null ? `<button type="button" id="btn-inst-clear-filter" class="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold cursor-pointer">絞り込みを解除</button>` : `<span class="text-[11px] text-slate-500">受講者名クリックで全単元を表示</span>`}
         `;
+        const clrBtn = document.getElementById("btn-inst-clear-filter");
+        if (clrBtn) clrBtn.addEventListener("click", () => { instLiveChoiceFilter = null; renderInstructorLiveView(students); });
+      }
+
+      // Right column: Student list table with exact choices
+      const renderChoiceCell = (ans, qObj) => {
+        const picked = getSelectedChoices(ans);
+        if (!picked.length) return `<span class="text-slate-400">未回答</span>`;
+        const badgeCls = !showAns
+          ? "bg-sky-100 text-sky-900"
+          : ans.correct
+          ? "bg-emerald-100 text-emerald-900"
+          : "bg-rose-100 text-rose-900";
+        const mark = showAns ? (ans.correct ? " ⭕" : " ❌") : "";
+        const snippets = picked.map((idx) => {
+          const raw = (qObj.options[idx] || "").replace(/^\d+\.\s*/, "");
+          return raw.length > 18 ? raw.slice(0, 18) + "…" : raw;
+        }).join(" / ");
+        return `
+          <div class="space-y-0.5">
+            <span class="inline-block px-1.5 py-0.5 rounded font-extrabold ${badgeCls}">${formatChoiceLabel(ans, true)}${mark}</span>
+            <div class="text-[11px] text-slate-600 leading-tight">${snippets}</div>
+          </div>`;
       };
 
-      cardsEl.innerHTML = buildDistCard("STEP 1：導入4択クイズ (Pre)", m.preQuiz, true) + buildDistCard("STEP 5：仕上げ類似4択クイズ (Post)", m.postQuiz, false);
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500">${students.length ? "該当する受講者はいません。" : "まだ受講者の回答データがありません。右上の「🧪 デモ5名投入」を押すと動作を確認できます。"}</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map((stu) => {
+          const pre = stu.preAnswers && stu.preAnswers[m.id];
+          const post = stu.postAnswers && stu.postAnswers[m.id];
+          const lab = (stu.labResponses && stu.labResponses[m.id]) || "";
+          const labHtml = lab
+            ? `<div class="text-[11px] text-slate-800 max-w-[14rem] line-clamp-2" title="${lab.replace(/"/g, "&quot;")}">${lab.replace(/</g, "&lt;")}</div>`
+            : `<span class="text-slate-300">-</span>`;
+          return `
+            <tr class="hover:bg-sky-50/70 inst-live-stu-row" data-stuname="${stu.name}">
+              <td class="p-2.5 whitespace-nowrap">
+                <button type="button" class="text-left font-extrabold text-sky-900 hover:underline cursor-pointer">${stu.name}</button>
+                <div class="text-[10px] text-slate-400">${stu.dept ? stu.dept + " / " : ""}${stu.updatedAt || "-"}</div>
+              </td>
+              <td class="p-2.5 ${isPre ? "bg-amber-50/40" : ""}">${renderChoiceCell(pre, m.preQuiz)}</td>
+              <td class="p-2.5">${labHtml}</td>
+              <td class="p-2.5 ${!isPre ? "bg-emerald-50/40" : ""}">${renderChoiceCell(post, m.postQuiz)}</td>
+            </tr>`;
+        }).join("");
+        tbody.querySelectorAll(".inst-live-stu-row").forEach((row) => {
+          row.addEventListener("click", () => showStudentDetailDrawer("inst-student-detail-box", row.dataset.stuname));
+        });
+      }
     }
 
     // =========================================================================
@@ -3149,6 +3270,11 @@
     function showInstructorView() {
       hideAllViews();
       document.getElementById("instructor-dashboard-view").classList.remove("hidden");
+      const liveSel = document.getElementById("inst-live-module-select");
+      if (liveSel && liveSel.options.length) {
+        liveSel.value = String(currentModuleIdx);
+        instLiveChoiceFilter = null;
+      }
       renderInstructorDashboard();
     }
 
@@ -3173,45 +3299,53 @@
 
     function switchInstTab(activeTabId) {
       const tabs = [
+        { btn: "tab-inst-live", panel: "inst-panel-live" },
         { btn: "tab-inst-matrix", panel: "inst-panel-matrix" },
-        { btn: "tab-inst-dist", panel: "inst-panel-dist" },
-        { btn: "tab-inst-labs", panel: "inst-panel-labs" },
         { btn: "tab-inst-import", panel: "inst-panel-import" }
       ];
       tabs.forEach((t) => {
         const b = document.getElementById(t.btn);
         const p = document.getElementById(t.panel);
         const isAct = t.btn === activeTabId;
-        if (b) b.className = isAct ? "px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-extrabold" : "px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold";
+        if (b) b.className = isAct ? "px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-extrabold cursor-pointer" : "px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold cursor-pointer";
         if (p) p.classList.toggle("hidden", !isAct);
       });
     }
 
     function initEvents() {
-      // 1. Secret 5-Click on Main Title (#app-main-title) -> Opens Teacher Password Modal
+      // 1. Teacher Login Trigger (5-click on title OR footer link OR ?teacher=1)
+      const openTeacherAuthModal = () => {
+        if (isInstructorUnlocked) {
+          fetchCloudRecords().then(() => showInstructorView());
+          return;
+        }
+        const modal = document.getElementById("teacher-auth-modal");
+        const pwdInput = document.getElementById("teacher-password-input");
+        const errEl = document.getElementById("teacher-auth-error");
+        if (errEl) errEl.classList.add("hidden");
+        if (pwdInput) pwdInput.value = "";
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          if (pwdInput) pwdInput.focus();
+        }
+      };
       const titleEl = document.getElementById("app-main-title");
       if (titleEl) {
         titleEl.addEventListener("click", () => {
           titleClickCount++;
           if (titleClickTimer) clearTimeout(titleClickTimer);
-          titleClickTimer = setTimeout(() => {
-            titleClickCount = 0;
-          }, 2500);
-
+          titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 2500);
           if (titleClickCount >= 5) {
             titleClickCount = 0;
-            const modal = document.getElementById("teacher-auth-modal");
-            const pwdInput = document.getElementById("teacher-password-input");
-            const errEl = document.getElementById("teacher-auth-error");
-            if (errEl) errEl.classList.add("hidden");
-            if (pwdInput) pwdInput.value = "";
-            if (modal) {
-              modal.classList.remove("hidden");
-              modal.classList.add("flex");
-              if (pwdInput) pwdInput.focus();
-            }
+            openTeacherAuthModal();
           }
         });
+      }
+      const footerTeacherBtn = document.getElementById("btn-footer-teacher");
+      if (footerTeacherBtn) footerTeacherBtn.addEventListener("click", openTeacherAuthModal);
+      if (new URLSearchParams(location.search).get("teacher") === "1") {
+        setTimeout(openTeacherAuthModal, 150);
       }
 
       // Teacher Password Modal handlers (Password: "teacher")
@@ -3382,16 +3516,44 @@
       });
 
       // 6. Instructor Dashboard Controls
+      document.getElementById("tab-inst-live").addEventListener("click", () => switchInstTab("tab-inst-live"));
       document.getElementById("tab-inst-matrix").addEventListener("click", () => switchInstTab("tab-inst-matrix"));
-      document.getElementById("tab-inst-dist").addEventListener("click", () => switchInstTab("tab-inst-dist"));
-      document.getElementById("tab-inst-labs").addEventListener("click", () => switchInstTab("tab-inst-labs"));
       document.getElementById("tab-inst-import").addEventListener("click", () => switchInstTab("tab-inst-import"));
 
-      document.getElementById("inst-dist-module-select").addEventListener("change", () => {
-        renderInstructorDistCards(Object.values(classRecords).filter((r) => r && r.name));
+      const getStudents = () => Object.values(classRecords).filter((r) => r && r.name);
+      const liveModSel = document.getElementById("inst-live-module-select");
+      liveModSel.addEventListener("change", () => {
+        instLiveChoiceFilter = null;
+        renderInstructorLiveView(getStudents());
       });
-      document.getElementById("inst-dist-show-answer").addEventListener("change", () => {
-        renderInstructorDistCards(Object.values(classRecords).filter((r) => r && r.name));
+      document.getElementById("btn-inst-prev-mod").addEventListener("click", () => {
+        const cur = Number(liveModSel.value || 0);
+        if (cur > 0) {
+          liveModSel.value = String(cur - 1);
+          instLiveChoiceFilter = null;
+          renderInstructorLiveView(getStudents());
+        }
+      });
+      document.getElementById("btn-inst-next-mod").addEventListener("click", () => {
+        const cur = Number(liveModSel.value || 0);
+        if (cur < MODULES.length - 1) {
+          liveModSel.value = String(cur + 1);
+          instLiveChoiceFilter = null;
+          renderInstructorLiveView(getStudents());
+        }
+      });
+      document.getElementById("btn-inst-stage-pre").addEventListener("click", () => {
+        instLiveStage = "pre";
+        instLiveChoiceFilter = null;
+        renderInstructorLiveView(getStudents());
+      });
+      document.getElementById("btn-inst-stage-post").addEventListener("click", () => {
+        instLiveStage = "post";
+        instLiveChoiceFilter = null;
+        renderInstructorLiveView(getStudents());
+      });
+      document.getElementById("inst-live-show-answer").addEventListener("change", () => {
+        renderInstructorLiveView(getStudents());
       });
 
       document.getElementById("btn-inst-refresh").addEventListener("click", async () => {

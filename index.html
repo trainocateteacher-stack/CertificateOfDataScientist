@@ -821,7 +821,7 @@
           }
         ],
         caseMemo: { from: "運営部長", text: "なるほど、思い込みやデータの扱いには気をつけないとな。それで、いざ本格的にデータ分析を進めるとなると、どういう手順で何から手をつければいいんだ？ まず最初に決めておくべきことを整理してくれ。" },
-        record: null,
+        record: { tag: "雨", prompt: "WHYの並び立てで挙げた理由の候補と、それぞれを確かめるデータを書いてください", placeholder: "例：候補1 待ち時間が延びた（部長の見立て）→ wait_times ／ 候補2 … → …" },
         labType: "m4_kpi_and_sru",
         postQuiz: {
           q: "【類似4択リベンジ】論理的思考のアプローチである「スコーピング」「5フォース分析」「空・雨・傘」に関する記述として、最も適切なものはどれか？（p.48-50）",
@@ -1016,7 +1016,7 @@
             body: "・<strong>離散型確率分布（p.99-101）</strong>：ベルヌーイ分布（結果が2通り）、二項分布（ベルヌーイ試行を$n$回）、ポアソン分布。<br>・<strong>連続型確率分布（p.99, p.102）</strong>：<strong>正規分布</strong>（平均$\mu \pm 1\sigma$に<strong>68.2%</strong>、$\pm 2\sigma$に<strong>95.4%</strong>、$\pm 3\sigma$に<strong>99.8%</strong>が収まる）、指数分布、カイ二乗分布。<br>・<strong>不偏分散と標準誤差（p.105-106）</strong>：標本分散は母分散より小さくなる傾向があるため <strong>$n-1$ で割る不偏分散</strong>を使う。<strong>サンプルサイズ $n$ が大きくなると標準誤差 $\sigma_X = \sigma/\sqrt{n}$ は小さくなる</strong>。"
           }
         ],
-        caseMemo: { from: "先輩データサイエンティスト", text: "6月からアプリ回答だけになって、1日の回答数が4月・5月の約38件から『約15件』に激減しているんだ。回答数が少ないと平均点は日ごとに大きくブレるよね。6月の満足度低下（3.89 → 3.58）は『たまたまの誤差（ブレ）』じゃなくて本当に下がったと言えるか、統計で確かめてほしい。" },
+        caseMemo: { from: "先輩データサイエンティスト", text: "待ち時間は、公式発表はほぼ横ばいで、延びていたのは一般列だったね。次は満足度のほうだ。6月からアプリ回答だけになって、1日の回答数が4月・5月の約38件から『約15件』に激減しているんだ。回答数が少ないと平均点は日ごとに大きくブレるよね。6月の満足度低下（3.89 → 3.58）は『たまたまの誤差（ブレ）』じゃなくて本当に下がったと言えるか、統計で確かめてほしい。" },
         record: { tag: "雨", prompt: "6月の低下が誤差の範囲を超えているかどうかと、その根拠を書いてください", placeholder: "例：1日の回答数は約… 標準誤差は…" },
         labType: "m8_bayes_and_sampling",
         postQuiz: {
@@ -1114,7 +1114,7 @@
             body: "・<strong>拡張性（Scalability）と可用性（Availability）（p.143）</strong>：<br><strong>ホットスタンバイ</strong>（本番機と常時同期・即座切替・高コスト/高可用性）＞ <strong>ウォームスタンバイ</strong>（OSのみ起動）＞ <strong>コールドスタンバイ</strong>（予備機停止・低コスト/切替遅い）。<br>・<strong>バックアップ3方式（p.144）</strong>：<strong>フルバックアップ</strong>（全体・時間長いが復旧簡便）、<strong>差分バックアップ</strong>（フル以降の更新分）、<strong>増分バックアップ</strong>（前回以降の更新分・時間短いが復旧複雑）。<br>・<strong>Web API（p.146）</strong>：軽量な検索等に向く <strong>REST</strong> と、厳密な入出力チェックに向く <strong>SOAP</strong>。"
           }
         ],
-        caseMemo: { from: "運営部長", text: "提言が通ったら、毎週見られるようにしたい。" },
+        caseMemo: { from: "運営部長", text: "ここまでで見えてきた候補を、毎週見られるようにしたい。最終報告の前に、何を追いかけるか決めておこう。" },
         record: { tag: "傘", prompt: "毎週見るダッシュボードに載せる KPI を書いてください（平均だけにしない）", placeholder: "例：一般列の待ち時間の… ／ パス非購入者の満足度…" },
         labType: "m10_infra_simulator",
         postQuiz: {
@@ -2130,6 +2130,10 @@
           return { okDd, okKpi, okF5, okWhy, okSru };
         };
 
+        // 記録欄は描き直しの外に置く（タブを切り替えても入力が消えないように）
+        box.innerHTML = `<div id="m4-main"></div>${renderLabSaveBox(m, "", "")}`;
+        wireLabSaveBox(m, () => "候補1 待ち時間が延びた（部長の見立て）→ 待ち時間の記録（wait_times）で、公式発表と一般列を月ごとに比べる。候補2 回答方法や回答者の顔ぶれが変わった → アンケート（survey）で、回答方法・年代ごとに比べる。候補3 雨の日が多かった → 日別運営記録（daily_ops）の天気とアンケートを日付でつなぐ。");
+        const m4Main = document.getElementById("m4-main");
         const renderM4 = () => {
           const done = checkDone();
           const tabBtn = (id, label, isOk) => `
@@ -2322,7 +2326,7 @@
               </div>`;
           }
 
-          box.innerHTML = `
+          m4Main.innerHTML = `
             <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h4 class="text-sm font-extrabold text-slate-900">📐 演習：スライド p.42〜50 の5つの図をテーマパーク案件に当てはめる</h4>

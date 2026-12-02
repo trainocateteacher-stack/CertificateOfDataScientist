@@ -14,7 +14,6 @@
 
 ## ページ構成
 - `index.html` : 章別ポータル
-- `workbook.html` : Excel風データ操作
 - `quiz.html` : 章別確認問題
 - `sql.html` : SQL Lab
 - `python.html` : Python補助演習
@@ -30,6 +29,8 @@
 | `theme_park_training_data.xlsx` | 上の5つの表、データ辞書、演習ガイド |
 
 ## SQL
+「🛠 データ操作」の SQL Lab（`sql.html`）の上部に、表・列・絞り込み・集計を選ぶと SQL ができる「SQL ビルダー」（`assets/sqlbuilder.js`）があります。実行、コピー、SQL 欄への転送ができます。
+
 `sql.html` とトップページ Module 11 では、[sql.js](https://github.com/sql-js/sql.js)（SQLite を WebAssembly でブラウザ上に動かすライブラリ、MIT ライセンス）を使って、入力した SQL をそのまま実行します。
 sql.js 1.14.2 の本体は `assets/vendor/sql.js-1.14.2/` に同梱しているため、外部の CDN には接続しません。
 テーブル：`wait_times`（= wait_times_clean）、`survey`（= survey_clean）、`daily_ops`、`students`・`club`（テキスト p.153）。

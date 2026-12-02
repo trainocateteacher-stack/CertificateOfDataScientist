@@ -104,9 +104,9 @@
         <!-- Share / Export Code Button for Student -->
         <button type="button" id="btn-open-references" class="bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-300/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">📚 参考</button>
         <button type="button" id="btn-open-case-note" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">📒 案件ノート</button>
-        <button type="button" id="btn-open-sync-modal" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm cursor-pointer">
-          📤 回答提出・同期
-        </button>
+        <button type="button" id="btn-dataset-overview" class="bg-sky-500/20 hover:bg-sky-500/30 border border-sky-300/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer" title="3つのデータ（待ち時間・アンケート・日別運営記録）の中身を見る">📊 データ一覧</button>
+        <button type="button" id="btn-open-omake" class="bg-pink-500/20 hover:bg-pink-500/30 border border-pink-300/40 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer" title="SQL Lab・Python の自習用ツール（時間があるとき）">🛠 データ操作</button>
+        <button type="button" id="btn-back-to-exercise" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm cursor-pointer" title="いま開いているモジュールの演習（STEP 4）へ戻る">↩ 演習に戻る</button>
 
         <!-- Instructor Mode Button (Hidden until unlocked via 5 clicks on title + password 'teacher') -->
         <button type="button" id="btn-instructor-toggle" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-lg shadow">
@@ -127,9 +127,6 @@
             <h2 class="text-sm font-extrabold text-slate-800">🕘 本日の時間割 (9:40-17:00)</h2>
             <p class="text-[11px] text-slate-500">毎時10分休憩 / 11:50-12:50 昼休憩</p>
           </div>
-          <button type="button" id="btn-dataset-overview" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold px-2.5 py-1 rounded border border-sky-200">
-            📊 データ一覧
-          </button>
         </div>
 
         <button type="button" id="btn-open-prologue" class="w-full mb-2 p-2.5 rounded-xl bg-gradient-to-r from-[#0f2942] to-[#166088] hover:opacity-95 text-white text-left flex items-center justify-between gap-2 shadow-xs cursor-pointer">
@@ -262,6 +259,10 @@
           <button type="button" data-ds="daily_ops" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">📅 daily_ops.csv（日別運営記録）</button>
           <button type="button" data-ds="ride_events_sample" class="exp-tab-btn px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold cursor-pointer">🧾 ＋α 集計前・搭乗ログ抜粋（ride_events_sample.csv）</button>
         </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+          <button type="button" id="btn-xlsx-download" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold cursor-pointer">⬇ Excelでダウンロード（全データ・タブ別）</button>
+          <span id="xlsx-status" class="text-slate-700">データごとに1シートの Excel ファイル（.xlsx）を作ります。Excel で開いて、並べ替え・フィルタ・ピボットを試せます。</span>
+        </div>
         <div id="exp-granularity-note" class="text-xs bg-slate-50 border-l-4 border-[#1677a8] px-3 py-2 rounded-r-lg text-slate-700"></div>
         <!-- フィルターバー（wait_times_raw用） -->
         <div id="exp-filters-wait" class="flex flex-wrap gap-2 items-center bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
@@ -367,6 +368,28 @@
             <tbody id="exp-tbody" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
+        <div class="border-t-2 border-slate-200 pt-3 text-xs text-slate-700 flex flex-wrap items-center gap-2">
+          <span>SQL でデータを取り出してみたい人は、</span>
+          <button type="button" id="btn-ds-to-sql" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold cursor-pointer">🛠 データ操作の SQL Lab（クリックでつくれます）へ</button>
+        </div>
+      </div>
+
+      <!-- データ操作（SQL Lab・Python） -->
+      <div id="omake-view" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <span class="step-badge bg-pink-100 text-pink-900">データ操作（自習・時間があるときに）</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-1">🛠 データ操作（SQL・Python）</h2>
+            <p class="text-xs text-slate-600">講義の本筋ではありません。手を動かして試したい人向けです。</p>
+          </div>
+          <button type="button" id="btn-close-omake" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">✕ 講義モジュールに戻る</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-omake="sql" class="omake-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">🗄️ SQL Lab（第5章）</button>
+          <button type="button" data-omake="python" class="omake-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer">🐍 Python補助・標本体験（第4・5章）</button>
+        </div>
+        <iframe id="omake-frame" title="データ操作" class="w-full rounded-lg border border-slate-200 bg-white" style="height:78vh"></iframe>
+        <div class="text-[11px] text-slate-500"><a id="omake-newtab" href="#" target="_blank" rel="noopener" class="underline text-sky-700">別のタブで広く開く</a></div>
       </div>
 
       <!-- View 3: Hidden Instructor Real-Time Monitoring Dashboard -->
@@ -568,27 +591,6 @@
       <div class="flex justify-end gap-2">
         <button type="button" id="btn-cancel-teacher-login" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">キャンセル</button>
         <button type="button" id="btn-submit-teacher-login" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">ロック解除</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 3: Student Answer Sync / Export Code Modal -->
-  <div id="student-sync-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-extrabold text-slate-900">📤 回答データのクラウド同期・提出コード</h2>
-        <button type="button" id="btn-close-sync-modal" class="text-slate-400 hover:text-slate-700 text-sm font-bold">✕</button>
-      </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        回答を選択・保存するたびに自動記録されています。講師から「回答コードの提出」を求められた場合は、下のボタンでコピーしてチャット等に貼り付けてください。
-      </p>
-      <textarea id="student-export-code" rows="4" readonly class="w-full border border-slate-300 rounded-lg p-2.5 text-[11px] font-mono bg-slate-50"></textarea>
-      <div class="flex items-center justify-between gap-2">
-        <span id="sync-copy-status" class="text-xs font-bold text-emerald-700"></span>
-        <div class="flex gap-2">
-          <button type="button" id="btn-copy-sync-code" class="bg-[#1677a8] hover:bg-[#125e85] text-white text-xs font-bold px-4 py-2 rounded-lg">📋 回答コードをコピー</button>
-          <button type="button" id="btn-sync-now" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-lg">☁️ サーバーへ再送信</button>
-        </div>
       </div>
     </div>
   </div>
@@ -1086,7 +1088,7 @@
           }
         ],
         caseMemo: { from: "情報システム課", text: "不満を持ちそうなお客様を予測できませんか？使えそうな列は全部入れておきました。" },
-        record: { tag: null, prompt: "予測に使ってはいけない列とその理由を書いてください", placeholder: "例：complaint_flag は…" },
+        record: { tag: null, prompt: "予測に使う列・使わない列と、その理由を書いてください", placeholder: "例：response_id は連番で意味がないので使わない。wait_sat は…" },
         labType: "m9_math_and_ml",
         postQuiz: {
           q: "【類似4択リベンジ】線形代数・微積分・機械学習・生成AI（LLM）に関する記述として、最も適切なものはどれか？（p.108-127）",
@@ -2127,7 +2129,7 @@
         ];
         // p.49 WHYの並び立て：候補ごとに確かめるデータを決める
         const dataSources = [
-          { val: "", label: "-- どのデータで確かめる？ --" },
+          { val: "", label: "-- あとで確かめるデータは？（見当でOK） --" },
           { val: "wait", label: "待ち時間の記録（wait_times）" },
           { val: "survey", label: "退園時アンケート（survey）" },
           { val: "ops", label: "日別運営記録（daily_ops）" }
@@ -2317,7 +2319,16 @@
           } else if (state.tab === "why") {
             const optsHtml = (cur) => dataSources.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
             bodyHtml = `
-              <p class="text-xs text-slate-600">スライド p.49 の<strong>WHYの並び立て</strong>です。「なぜ満足度が下がったのか」の候補を並べ、それぞれを<strong>どのデータで確かめるか</strong>を決めます。部長の見立ても、候補の一つとして扱います。</p>
+              <p class="text-xs text-slate-600">スライド p.49 の<strong>WHYの並び立て</strong>です。<strong>データはまだ見ません。</strong>「なぜ満足度が下がったのか」の理由の候補（<strong>仮説</strong>）を、思いつくままに挙げてみましょう。</p>
+              <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs space-y-1.5">
+                <div class="font-extrabold text-sky-900">📝 進め方（3ステップ）</div>
+                <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+                  <li><strong>候補1</strong>は部長の見立てです。まず「なるほど、そう考えたのか」と受け止めます（正しいかどうかは、まだ決めません）。</li>
+                  <li><strong>候補2・3</strong>は、ほかに考えられる理由を自由に書きます。当たっていなくても構いません。</li>
+                  <li>それぞれ、<strong>あとで調べるとしたら、どのデータが使えそうか</strong>を、見当で選びます。間違えても大丈夫です。午後に実際のデータを見て確かめます。</li>
+                </ol>
+                <div class="text-[11px] text-slate-600">💡 思いつかないときの切り口：<strong>誰が</strong>（客層・初めてか常連か）／<strong>いつ</strong>（曜日・時期・時間帯）／<strong>どんな条件で</strong>（混雑・天候・イベント）／<strong>何に</strong>（待ち時間・料金・サービス）</div>
+              </div>
               <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs space-y-2.5">
                 <div class="bg-[#0f2942] text-white rounded-lg px-3 py-2 font-extrabold">❓ なぜ 2026年4〜6月に、退園時アンケートの総合満足度が下がったのか？</div>
                 ${state.why.map((w, i) => `
@@ -2325,10 +2336,10 @@
                     <span class="md:col-span-1 font-extrabold text-slate-500">候補${i + 1}</span>
                     ${w.fixed
                       ? `<div class="md:col-span-7 bg-amber-50 border border-amber-200 rounded px-2 py-1.5 font-bold text-slate-800">${esc(w.text)}</div>`
-                      : `<input type="text" data-why="${i}" class="m4-why-text md:col-span-7 border border-slate-300 rounded px-2 py-1.5" placeholder="自分で考えた理由の候補" value="${esc(w.text)}">`}
+                      : `<input type="text" data-why="${i}" class="m4-why-text md:col-span-7 border border-slate-300 rounded px-2 py-1.5" placeholder="例：混雑した日に不満が増えた（思いつきでOK）" value="${esc(w.text)}">`}
                     <select data-whysrc="${i}" class="m4-why-src md:col-span-4 border border-slate-300 rounded px-2 py-1.5 font-bold bg-white">${optsHtml(w.src)}</select>
                   </div>`).join("")}
-                ${done.okWhy ? `<div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 font-bold text-sky-900">👓 先輩：候補を1つに決めつけず並べておけば、午後に1つずつデータで確かめられる。どの候補が残るかは、まだ分からないぞ。</div>` : `<p class="text-[11px] text-slate-500">候補2・3を自分で書き、3つすべてに確かめるデータを選ぶと完了です。</p>`}
+                ${done.okWhy ? `<div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 font-bold text-sky-900">👓 先輩：候補を1つに決めつけず並べておけば、午後に1つずつデータで確かめられる。どの候補が残るかは、まだ分からないぞ。</div>` : `<p class="text-[11px] text-slate-500">候補2・3を自分で書き、3つすべてに「あとで確かめるデータ」を選ぶと完了です（見当でOK）。</p>`}
               </div>`;
           } else {
             const optsHtml = (cur) => sruOptions.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
@@ -2469,16 +2480,25 @@
       if (m.labType === "m6_four_charts") {
         box.innerHTML = `
           <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-extrabold text-slate-900">🔍 演習：データ確認チェックリスト (p.74-76) ＆ 4つのグラフで全体を見る (p.78-82)</h4>
-              <div class="flex flex-wrap gap-1.5">
+            <h4 class="text-sm font-extrabold text-slate-900">🔍 演習：データ確認チェックリスト (p.74-76) ＆ 4つのグラフで全体を見る (p.78-82)</h4>
+            <div class="bg-white border border-sky-200 rounded-xl p-3.5 text-xs space-y-2">
+              <div class="font-extrabold text-sky-900">🧭 この演習のねらいと進め方</div>
+              <p class="text-slate-700 leading-relaxed">いよいよ<strong>実データ</strong>を使います。M4 で挙げた「満足度が下がった理由の候補」を、データで<strong>1つずつ確かめて</strong>いきます。まだ結論は出さなくて構いません。「<strong>いつ・誰の・どんな条件で</strong>下がったのか」を探す目で見ましょう。</p>
+              <ol class="list-decimal pl-5 space-y-1 text-slate-700">
+                <li><strong>① データ確認</strong>：グラフを描く前に、データそのものに偏りや欠けがないかを点検します（3つのデータを切り替えて見ます）。</li>
+                <li><strong>②〜⑤ 4つのグラフ</strong>：②ヒストグラム＝1つの量の分布の形／③クロス集計表＝2つの切り口の掛け合わせ（<strong>今回の主役</strong>）／④箱ひげ図＝ばらつき／⑤散布図＝2つの量の関係。</li>
+                <li>各タブの上に「やってみよう」があります。順に試してください。</li>
+                <li>気づいたことは、下の記録欄に<strong>「どの表・グラフで、何が見えたか」</strong>を1〜2行で書きます（書き方の例も下にあります）。</li>
+              </ol>
+              <div class="text-[11px] text-slate-500">💡 迷ったら、③クロス集計表の「月 × 回答方法」から見てみましょう。</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-tab="check" class="m6-tab-btn px-3 py-1 rounded-lg bg-[#0f2942] text-white text-xs font-bold cursor-pointer">① データ確認 (p.74-76)</button>
                 <button type="button" data-tab="hist" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">② ヒストグラム (p.78)</button>
                 <button type="button" data-tab="cross" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">③ クロス集計表 (p.79)</button>
                 <button type="button" data-tab="box" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">④ 箱ひげ図 (p.80)</button>
                 <button type="button" data-tab="corr" class="m6-tab-btn px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">⑤ 散布図と相関係数 r (p.81-82)</button>
               </div>
-            </div>
             <div id="m6-chart-stage" class="bg-white border border-slate-200 rounded-xl p-4"></div>
           </div>
           ${renderLabSaveBox(m, "", "")}
@@ -2491,6 +2511,11 @@
         const meanCell = (rows, col) => ({ v: ParkData.mean(rows.map((r) => r[col])), n: rows.length });
         const AGES = ["10代以下", "20代", "30代", "40代", "50代", "60代以上"];
         const MONTHS = ["2026-04", "2026-05", "2026-06"];
+        // クロス集計表のセル内の棒（Excelのデータバー）：0からの長さで、色は共通
+        const barCell = (label, v, max) => {
+          const w = Math.max(0, Math.min(100, (v / max) * 100));
+          return `<div class="relative px-2 py-1.5"><div class="absolute left-0 top-1 bottom-1 bg-sky-200 rounded-r" style="width:${w.toFixed(1)}%"></div><span class="relative font-bold text-slate-800">${label}</span></div>`;
+        };
         const CROSS = {
           weather_category: { title: "天気 × 分類：平均待ち時間（公式発表、分）", rows: ["sunny", "cloudy", "rainy"], cols: ["thrill", "family", "kids", "indoor", "show"], data: waitOk, rk: "weather", ck: "category", val: "wait_time_min", d: 1 },
           month_channel: { title: "月 × 回答方法：総合満足度（2026年）", rows: MONTHS, cols: ["paper", "app"], data: survey, rk: "ym", ck: "channel", val: "overall_sat", d: 2 },
@@ -2499,6 +2524,19 @@
           month_pass: { title: "月 × 優先パス購入：待ち時間の満足度（2026年）", rows: MONTHS, cols: [0, 1], data: survey, rk: "ym", ck: "priority_pass", val: "wait_sat", d: 2 },
           year_weather: { title: "年 × 天気：総合満足度（前年との比較）", rows: ["2025", "2026"], cols: ["sunny", "cloudy", "rainy"], data: survey, rk: "year", ck: "weather", val: "overall_sat", d: 2 },
         };
+
+        const M6_GUIDE = {
+          check: ["3つのデータを順に切り替えて、①項目 ②量 ③質のカードを読む", "「⚠️」が付いたところは、どんな分析結果に影響しそうか考える", "グラフを描く前に気づけたことを、頭の中でメモしておく（③クロス集計でその理由が見えてきます）"],
+          hist: ["区間幅を 5分 → 10分 → 20分 と切り替えて、山の形の見え方を比べる", "山は1つか、いくつあるか。左右どちらに裾が長いか", "「平均だけ見ていたら分からないこと」は何か考える"],
+          cross: ["表の選び方：まず「月 × 回答方法」を見る。4月→5月→6月で、行ごとの数字と（件数）はどう変わったか", "次に「月 × 年代」。同じ年代同士で比べても、同じ変化が出るか", "「月 × 待ち時間の種類」で、公式発表と一般列の動きを比べる。最後に「月 × 優先パス」「年 × 天気」を見る", "M4 の候補（待ち時間が長くなった／自分で考えた候補）のどれに、表が味方しているか考える"],
+          box: ["上の小さな例で、箱・中央値・ひげの意味をつかむ", "アトラクション別の図で、箱の幅（ばらつき）が広い所と狭い所を探す", "中央値（赤い線）の位置が、アトラクションでどれだけ違うか比べる"],
+          corr: ["r の目安：絶対値が 0.7 以上＝強い／0.4〜0.7＝中くらい／0.2 以下＝ほぼ関係なし", "3つの組み合わせを順に切り替え、点の並び方と r を見比べる", "最後の「待ち時間 × 満足度」で、部長の見立て（右下がり）になっているか確かめる", "相関があっても原因とは限りません。M2 の疑似相関を思い出しましょう"]
+        };
+        const m6GuideHtml = (tab) => `
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 mb-3 text-xs">
+            <div class="font-extrabold text-amber-900 mb-1">🎯 やってみよう</div>
+            <ol class="list-decimal pl-5 space-y-0.5 text-slate-700">${M6_GUIDE[tab].map((t) => `<li>${t}</li>`).join("")}</ol>
+          </div>`;
 
         const renderM6Tab = (tabName, binSize = 10) => {
           if (tabName === "check") {
@@ -2751,17 +2789,20 @@
             let table;
             if (c.custom) {
               const m26 = PARK.wait_times_clean.filter((r) => r.downtime_flag === 0);
-              const rows = MONTHS.map((ym) => {
+              const vals = MONTHS.map((ym) => {
                 const s = m26.filter((r) => r.date.startsWith(ym));
-                return `<tr><th class="p-2 border bg-slate-100">${ym}</th><td class="p-2 border">${ParkData.fmt(ParkData.mean(s.map((r) => r.wait_time_min)))} 分</td><td class="p-2 border">${ParkData.fmt(ParkData.mean(s.map((r) => r.wait_standby_min)))} 分</td></tr>`;
-              }).join("");
+                return [ParkData.mean(s.map((r) => r.wait_time_min)), ParkData.mean(s.map((r) => r.wait_standby_min))];
+              });
+              const mx = Math.max(...vals.flat());
+              const rows = MONTHS.map((ym, i) => `<tr><th class="p-2 border bg-slate-100">${ym}</th>${vals[i].map((v) => `<td class="p-0 border">${barCell(`${ParkData.fmt(v)} 分`, v, mx)}</td>`).join("")}</tr>`).join("");
               table = `<thead><tr class="bg-slate-800 text-white"><th class="p-2 border">月</th><th class="p-2 border">公式発表（wait_time_min）</th><th class="p-2 border">一般列（wait_standby_min）</th></tr></thead><tbody>${rows}</tbody>`;
             } else {
               const head = `<tr class="bg-slate-800 text-white"><th class="p-2 border">${c.rk} ＼ ${c.ck}</th>${c.cols.map((x) => `<th class="p-2 border">${x}</th>`).join("")}</tr>`;
-              const body = c.rows.map((rv) => `<tr><th class="p-2 border bg-slate-100">${rv}</th>${c.cols.map((cv) => {
-                const cell = meanCell(c.data.filter((r) => String(r[c.rk]) === String(rv) && String(r[c.ck]) === String(cv)), c.val);
-                return cell.n ? `<td class="p-2 border">${ParkData.fmt(cell.v, c.d)} <span class="text-[11px] text-slate-500">(${cell.n.toLocaleString()}件)</span></td>` : `<td class="p-2 border text-slate-400">-</td>`;
-              }).join("")}</tr>`).join("");
+              const cells = c.rows.map((rv) => c.cols.map((cv) => meanCell(c.data.filter((r) => String(r[c.rk]) === String(rv) && String(r[c.ck]) === String(cv)), c.val)));
+              const mx = c.val === "wait_time_min" ? Math.max(...cells.flat().filter((x) => x.n).map((x) => x.v)) : 5;
+              const body = c.rows.map((rv, ri) => `<tr><th class="p-2 border bg-slate-100">${rv}</th>${cells[ri].map((cell) => (cell.n
+                ? `<td class="p-0 border">${barCell(`${ParkData.fmt(cell.v, c.d)} <span class="text-[11px] text-slate-500">(${cell.n.toLocaleString()}件)</span>`, cell.v, mx)}</td>`
+                : `<td class="p-2 border text-slate-400">-</td>`)).join("")}</tr>`).join("");
               table = `<thead>${head}</thead><tbody>${body}</tbody>`;
             }
             stageEl.innerHTML = `
@@ -2772,7 +2813,7 @@
                 </select>
               </div>
               <p class="text-xs text-slate-600 mb-1">M4 の WHYの並び立てで挙げた候補を、表を切り替えて1つずつ確かめましょう。行と列に何を置けば、その候補を確かめられるでしょうか？</p>
-              <p class="text-xs text-slate-600 mb-2">件数（かっこ内）が少ないマスの平均は、ぶれやすいことに注意しましょう。「-」は該当する記録が1件もないマスです。</p>
+              <p class="text-xs text-slate-600 mb-2">セルの青い棒は、値の大きさを<strong>0からの長さ</strong>で表しています（満足度は5点満点が右端）。件数（かっこ内）が少ないマスの平均は、ぶれやすいことに注意しましょう。「-」は該当する記録が1件もないマスです。</p>
               <div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-slate-300">${table}</table></div>`;
             document.getElementById("m6-cross-select").addEventListener("change", (e) => { box.dataset.cross = e.target.value; renderM6Tab("cross"); });
           } else if (tabName === "box") {
@@ -2840,6 +2881,7 @@
               ${p.ask ? `<div class="text-xs text-slate-700 bg-amber-50 border border-amber-200 p-2.5 rounded mt-2">🤔 ${p.ask}</div>` : ""}`;
             stageEl.querySelectorAll(".m6-pair-btn").forEach((b) => b.addEventListener("click", () => { box.dataset.pair = b.dataset.pair; renderM6Tab("corr"); }));
           }
+          stageEl.insertAdjacentHTML("afterbegin", m6GuideHtml(tabName));
         };
 
         box.querySelectorAll(".m6-tab-btn").forEach((btn) => {
@@ -3204,11 +3246,20 @@
           } else if (state.tab === "boss") {
             const base = waitByMonth[0];
             const sig = (v, mu, sd) => { const z = (v - mu) / sd; return `${z >= 0 ? "+" : ""}${ParkData.fmt(v - mu, 1)}分（${z >= 0 ? "+" : ""}${ParkData.fmt(z, 2)}σ）`; };
-            const rows = waitByMonth.map((w) => `<tr class="even:bg-slate-50">
-                <td class="p-1.5 font-bold">${Number(w.ym.slice(5))}月</td>
-                <td class="p-1.5">${ParkData.fmt(w.offMu, 1)}分 <span class="text-slate-500">（σ ${ParkData.fmt(w.offSd, 1)}）</span></td>
-                <td class="p-1.5">${ParkData.fmt(w.stbMu, 1)}分 <span class="text-slate-500">（σ ${ParkData.fmt(w.stbSd, 1)}）</span></td>
-                ${state.sigmaShown ? `<td class="p-1.5 bg-sky-50">${sig(w.offMu, base.offMu, base.offSd)}</td><td class="p-1.5 bg-sky-50">${sig(w.stbMu, base.stbMu, base.stbSd)}</td>` : ""}
+            // 見やすさのための色付け：平均はセル内の棒（0からの長さ。公式=青、一般列=橙）、差の列はσの大きさで色の濃さを変える（正=橙、負=青）
+            const mx = Math.max(...waitByMonth.flatMap((w) => [w.offMu, w.stbMu]));
+            const barTd = (v, sd, color) => `<td class="p-0"><div class="relative px-2 py-2"><div class="absolute left-0 top-1.5 bottom-1.5 ${color} rounded-r" style="width:${((v / mx) * 100).toFixed(1)}%"></div><span class="relative font-bold text-slate-900">${ParkData.fmt(v, 1)}分</span> <span class="relative text-slate-600">（σ ${ParkData.fmt(sd, 1)}）</span></div></td>`;
+            const diffTd = (v, mu, sd) => {
+              const z = (v - mu) / sd;
+              const a = Math.min(Math.abs(z) / 2, 1) * 0.55;
+              const bg = z >= 0 ? `rgba(251,146,60,${a.toFixed(2)})` : `rgba(56,189,248,${a.toFixed(2)})`;
+              return `<td class="p-2 font-bold text-slate-900" style="background:${bg}">${sig(v, mu, sd)}</td>`;
+            };
+            const rows = waitByMonth.map((w, wi) => `<tr class="border-t border-slate-200">
+                <td class="p-2 font-extrabold bg-slate-100 text-slate-800 whitespace-nowrap">${Number(w.ym.slice(5))}月${wi === 0 ? ' <span class="text-[10px] font-bold text-slate-500">（基準）</span>' : ""}</td>
+                ${barTd(w.offMu, w.offSd, "bg-sky-200")}
+                ${barTd(w.stbMu, w.stbSd, "bg-amber-200")}
+                ${state.sigmaShown ? `${diffTd(w.offMu, base.offMu, base.offSd)}${diffTd(w.stbMu, base.stbMu, base.stbSd)}` : ""}
               </tr>`).join("");
             bodyHtml = `
               <div class="space-y-3 text-xs">
@@ -3221,12 +3272,13 @@
                   <div class="overflow-x-auto border border-slate-200 rounded-lg">
                     <table class="w-full text-[11px] text-left border-collapse">
                       <thead class="bg-slate-800 text-white"><tr>
-                        <th class="p-1.5">月</th><th class="p-1.5">公式発表の平均（wait_time_min）</th><th class="p-1.5">一般列の平均（wait_standby_min）</th>
-                        ${state.sigmaShown ? `<th class="p-1.5">公式：4月との差</th><th class="p-1.5">一般列：4月との差</th>` : ""}
+                        <th class="p-2">月</th><th class="p-2 bg-sky-700">公式発表の平均（wait_time_min）</th><th class="p-2 bg-amber-600">一般列の平均（wait_standby_min）</th>
+                        ${state.sigmaShown ? `<th class="p-2 bg-sky-700">公式：4月との差</th><th class="p-2 bg-amber-600">一般列：4月との差</th>` : ""}
                       </tr></thead>
-                      <tbody class="divide-y divide-slate-200">${rows}</tbody>
+                      <tbody>${rows}</tbody>
                     </table>
                   </div>
+                  <div class="text-[11px] text-slate-500">棒は 0 からの長さです。${state.sigmaShown ? "差の列は、橙が4月より延びた、青が4月より短い。色が濃いほど、ふだんのばらつき（σ）に対して大きい変化です。" : ""}</div>
                   <div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 leading-relaxed">
                     <strong>🤔 考えてみよう</strong>
                     <ol class="list-decimal pl-4 space-y-0.5">
@@ -3523,6 +3575,7 @@
         const m8State = {
           tab: "sim",
           step: 1,
+          sample5: Array.from({ length: 5 }, () => pop[Math.floor(Math.random() * pop.length)]),
           means15: Array.from({ length: 20 }, () => draw(15)),
           meansMon: Array.from({ length: 20 }, () => draw(junN))
         };
@@ -3643,6 +3696,66 @@
               </div>
             </div>`;
 
+          // 不偏分散と平均を、5人の手計算 → 4月全体 の順に出す
+          const f2 = (v) => (Number.isFinite(v) ? v.toFixed(2) : "-");
+          const s5 = m8State.sample5, n5 = s5.length, mean5 = s5.reduce((x, y) => x + y, 0) / n5;
+          const dev5 = s5.map((v) => v - mean5), sq5 = dev5.map((d) => d * d), ss5 = sq5.reduce((x, y) => x + y, 0);
+          const nA = pop.length, ssA = pop.reduce((acc, v) => acc + (v - mu) ** 2, 0);
+          const uvarA = ssA / (nA - 1), usdA = Math.sqrt(uvarA);
+          const junVals = junRows.map((r) => r.overall_sat);
+          const junUvar = junVals.reduce((acc, v) => acc + (v - junMean) ** 2, 0) / (junN - 1);
+          const seDirect = usdA / Math.sqrt(junN);
+          const diffAJ = junMean - mu;
+          const ratioAJ = diffAJ / seDirect;
+          const welchT = diffAJ / Math.sqrt(uvarA / nA + junUvar / junN);
+          const calcHtml = `
+            <div class="bg-white border border-violet-200 rounded-xl p-4 space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <strong class="text-sm text-slate-900">📐 まず、数字を出してみよう：平均と不偏分散（p.105）</strong>
+                <button type="button" id="m8-btn-sample5" class="bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold px-3 py-1 rounded-lg cursor-pointer">🎲 5人を引き直す</button>
+              </div>
+              <div class="text-slate-600 leading-relaxed">仮説検定で使う「標準誤差」は、<strong>平均</strong>と<strong>不偏分散</strong>から作ります。まず 5人の手計算で流れをつかみ、そのあと 4月全体の数字を見ます。</div>
+              <div class="bg-violet-50 border border-violet-200 rounded-lg p-3 space-y-2">
+                <div class="font-extrabold text-violet-950">① 4月のアンケートから5人を選んだ（n = ${n5}）</div>
+                <div class="overflow-x-auto"><table class="text-xs border-collapse">
+                  <tr class="bg-violet-100"><th class="p-1.5 border border-violet-200">人</th>${s5.map((_, i) => `<th class="p-1.5 border border-violet-200">${i + 1}</th>`).join("")}<th class="p-1.5 border border-violet-200">合計</th></tr>
+                  <tr><th class="p-1.5 border border-violet-200 bg-white text-left">満足度 x</th>${s5.map((v) => `<td class="p-1.5 border border-violet-200 text-center font-bold">${v}</td>`).join("")}<td class="p-1.5 border border-violet-200 text-center font-bold">${s5.reduce((x, y) => x + y, 0)}</td></tr>
+                  <tr><th class="p-1.5 border border-violet-200 bg-white text-left">偏差 x − 平均</th>${dev5.map((d) => `<td class="p-1.5 border border-violet-200 text-center">${f2(d)}</td>`).join("")}<td class="p-1.5 border border-violet-200 text-center">0.00</td></tr>
+                  <tr><th class="p-1.5 border border-violet-200 bg-white text-left">偏差の2乗</th>${sq5.map((d) => `<td class="p-1.5 border border-violet-200 text-center">${f2(d)}</td>`).join("")}<td class="p-1.5 border border-violet-200 text-center font-bold bg-amber-100">${f2(ss5)}</td></tr>
+                </table></div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div class="bg-white border border-violet-200 rounded p-2"><span class="block text-[11px] text-slate-500 font-bold">平均</span><strong class="text-base">${f2(mean5)}</strong> <span class="text-slate-500">（合計 ÷ ${n5}）</span></div>
+                  <div class="bg-white border border-slate-200 rounded p-2"><span class="block text-[11px] text-slate-500 font-bold">標本分散（÷ n）</span><strong class="text-base">${f2(ss5 / n5)}</strong> <span class="text-slate-500">（${f2(ss5)} ÷ ${n5}）</span></div>
+                  <div class="bg-white border-2 border-violet-400 rounded p-2"><span class="block text-[11px] text-violet-800 font-bold">不偏分散（÷ n−1）</span><strong class="text-base text-violet-900">${f2(ss5 / (n5 - 1))}</strong> <span class="text-slate-500">（${f2(ss5)} ÷ ${n5 - 1}）</span></div>
+                </div>
+                <div class="text-[11px] text-slate-600">標本から母集団のばらつきを当てるとき、n で割ると小さめに出やすいので、<strong>n−1 で割った不偏分散</strong>を使います。標準偏差は、不偏分散の平方根（${f2(Math.sqrt(ss5 / (n5 - 1)))}）です。</div>
+              </div>
+              <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 space-y-2">
+                <div class="font-extrabold text-sky-950">② 4月全体（${nA.toLocaleString()}人）の数字</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="bg-white border border-sky-200 rounded p-2 text-center"><span class="block text-[11px] text-slate-500 font-bold">平均</span><strong class="text-base">${f2(mu)}</strong></div>
+                  <div class="bg-white border-2 border-violet-400 rounded p-2 text-center"><span class="block text-[11px] text-violet-800 font-bold">不偏分散</span><strong class="text-base text-violet-900">${(uvarA).toFixed(3)}</strong></div>
+                  <div class="bg-white border border-sky-200 rounded p-2 text-center"><span class="block text-[11px] text-slate-500 font-bold">標準偏差（√不偏分散）</span><strong class="text-base">${usdA.toFixed(3)}</strong></div>
+                  <div class="bg-white border border-sky-200 rounded p-2 text-center"><span class="block text-[11px] text-slate-500 font-bold">÷n の標準偏差（参考）</span><strong class="text-base">${sigma.toFixed(3)}</strong></div>
+                </div>
+                <div class="text-[11px] text-slate-700 leading-relaxed">人数が ${nA.toLocaleString()} 人と多いと、n で割っても n−1 で割っても、ほとんど同じです（差が出るのは、5人のような少ない人数のとき）。以降のステップでは、この標準偏差を使って<strong>標準誤差 = 標準偏差 ÷ √n</strong> を出します（n = 15 なら ${(usdA / Math.sqrt(15)).toFixed(2)}、n = ${junN} なら ${(usdA / Math.sqrt(junN)).toFixed(2)}）。</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-300 rounded-lg p-3 space-y-2">
+                <div class="font-extrabold text-emerald-950">③ 実務ではこれで終わり：4月と6月を直接くらべる</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="bg-white border border-emerald-200 rounded p-2 text-center"><span class="block text-[11px] text-slate-500 font-bold">4月の平均 ➔ 6月の平均</span><strong class="text-base">${f2(mu)} ➔ ${f2(junMean)}</strong></div>
+                  <div class="bg-white border border-emerald-200 rounded p-2 text-center"><span class="block text-[11px] text-slate-500 font-bold">差</span><strong class="text-base">${diffAJ >= 0 ? "+" : ""}${f2(diffAJ)}</strong></div>
+                  <div class="bg-white border border-emerald-200 rounded p-2 text-center"><span class="block text-[11px] text-slate-500 font-bold">標準誤差（${f2(usdA)} ÷ √${junN}）</span><strong class="text-base">${seDirect.toFixed(3)}</strong></div>
+                  <div class="bg-white border-2 border-emerald-500 rounded p-2 text-center"><span class="block text-[11px] text-emerald-800 font-bold">差は標準誤差の何倍？</span><strong class="text-base text-emerald-900">${ratioAJ.toFixed(1)} 倍</strong></div>
+                </div>
+                <div class="text-[11px] text-slate-700 leading-relaxed">差が標準誤差の <strong>約2倍</strong>（95%範囲の外）を超えていれば、「たまたまの誤差」とは言いにくい、と判定します。実際は <strong>${Math.abs(ratioAJ).toFixed(1)} 倍</strong>。引き直しの実験をしなくても、<strong>この計算1回で結論が出ます</strong>。</div>
+                <details class="bg-white border border-emerald-200 rounded p-2 text-[11px] text-slate-700">
+                  <summary class="font-bold cursor-pointer">t検定とは何が違う？</summary>
+                  <div class="mt-1 leading-relaxed">考え方は同じです。ただし、<strong>実務では母集団の標準偏差は分からない</strong>ので、本来は <strong>t検定</strong>を使います。t検定は、4月と6月それぞれの標本から求めた<strong>不偏分散</strong>を使い、判定の物差しを <strong>t分布</strong>（正規分布より裾が重い形）にします。2群の平均の差なら <code>t = (6月の平均 − 4月の平均) ÷ √(4月の不偏分散÷n₄ + 6月の不偏分散÷n₆)</code>（ウェルチのt検定）です。<br>この画面は、DS検定で扱う「標準誤差」と「正規分布の約95%」の考え方に合わせた<strong>簡易版</strong>です。4月の標準偏差を、母集団の値の代わりに使っています。今回のデータで t検定をすると <strong>t ＝ ${welchT.toFixed(1)}</strong> で、簡易版と同じ結論になります。人数が数百人と多いと、t分布は正規分布とほぼ同じになるためです。人数が少ないとき（数人〜数十人）は、簡易版では足りず、t検定が必要です。</div>
+                </details>
+              </div>
+            </div>`;
+
           const dayExample = Number((mu - 0.2).toFixed(2));
           const lo15 = (mu - 2 * se15).toFixed(2), hi15 = (mu + 2 * se15).toFixed(2);
           const loMon = (mu - 2 * seMon).toFixed(2), hiMon = (mu + 2 * seMon).toFixed(2);
@@ -3710,6 +3823,11 @@
                   ${stepBtn(3, "Step 3：回答層の落とし穴")}
                 </div>
               </div>
+              ${calcHtml}
+              <div class="bg-slate-800 text-white rounded-xl p-3 text-xs leading-relaxed">
+                <div class="font-extrabold text-sm">🔬 ここからは「仕組みを見てみよう」（実務では不要）</div>
+                実際の分析は、上の ③ の計算で終わりです。ここでは、<strong>なぜ「標準誤差の約2倍」で判定してよいのか</strong>を、人数を絞ってくじ引きを繰り返すことで確かめます。
+              </div>
               ${whyNormalHtml}
               ${step1Html}
               ${step2Html}
@@ -3718,6 +3836,11 @@
 
           panel.querySelectorAll(".m8-step-btn").forEach((b) => {
             b.addEventListener("click", () => { m8State.step = Number(b.dataset.m8step); renderM8Sim(); });
+          });
+          const s5Btn = document.getElementById("m8-btn-sample5");
+          if (s5Btn) s5Btn.addEventListener("click", () => {
+            m8State.sample5 = Array.from({ length: 5 }, () => pop[Math.floor(Math.random() * pop.length)]);
+            renderM8Sim();
           });
           const redrawBtn = document.getElementById("m8-btn-redraw");
           if (redrawBtn) {
@@ -3778,8 +3901,8 @@
               <h4 class="text-sm font-extrabold text-slate-900">🎲 演習：6月の低下は誤差？ステップ検証 ＆ 数学実演例題・類似4択 (p.94-106)</h4>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-m8tab="sim" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① 6月の低下は誤差？ ステップ検証 (p.102-106)</button>
-                <button type="button" data-m8tab="dist" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② 「また来たい？」で見る確率分布 (p.99-106)</button>
-                <button type="button" data-m8tab="drill" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">③ 👨‍🏫 数学・実演例題 ＆ 類似4択 (p.94-106)</button>
+                <button type="button" data-m8tab="dist" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② ⏱ 時間があれば：「また来たい？」で見る確率分布 (p.99-106)</button>
+                <button type="button" data-m8tab="drill" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">③ ⏱ 時間があれば：👨‍🏫 数学・実演例題 ＆ 類似4択 (p.94-106)</button>
               </div>
             </div>
 
@@ -3881,43 +4004,18 @@
           ["優先パスを買っていない（2026年5月以降）", rule((r) => r.date >= "2026-05-01" && r.priority_pass === 0)],
           ["苦情記録あり（complaint_flag=1）", rule((r) => r.complaint_flag === 1)],
         ];
-        const leakHtml = `
-          <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs mt-3 space-y-1">
-            <strong>③ 不満（総合満足度2以下）を見つける「ルール」の成績</strong>
-            ${leakRows.map(([l, s]) => `<div>${l}：適合率 ${ParkData.fmt(s.precision * 100)}% ／ 再現率 ${ParkData.fmt(s.recall * 100)}%</div>`).join("")}
-            <div class="text-slate-500">適合率＝「不満」と判定した人のうち本当に不満だった割合。再現率＝本当に不満だった人のうち見つけられた割合。</div>
-            <div class="text-slate-700 font-bold">一番成績の良い列は、来園中の「予測したいその時点」で手に入るでしょうか？ データ辞書の説明を確かめましょう。</div>
-          </div>`;
         box.innerHTML = `
           <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-extrabold text-slate-900">🤖 演習：微分・機械学習・リーク確認 ＆ 数学実演例題・類似4択 (p.108-127)</h4>
+              <h4 class="text-sm font-extrabold text-slate-900">🤖 演習：機械学習の使い分け ＆ 予測に使う列を選ぶ ＆ 数学実演例題・類似4択 (p.108-127)</h4>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-m9tab="sim" class="m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① 微分スライダー・機械学習＆リーク確認 (p.113-127)</button>
-                <button type="button" data-m9tab="drill" class="m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② 👨‍🏫 数学・実演例題 ＆ 類似4択 (p.108-118)</button>
+                <button type="button" data-m9tab="sim" class="m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① 学習の使い分け・予測に使う列 (p.120-127)</button>
+                <button type="button" data-m9tab="drill" class="m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② ⏱ 時間があれば：👨‍🏫 数学・実演例題 ＆ 類似4択 (p.108-118)</button>
               </div>
             </div>
 
-            <div id="m9-panel-sim" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="bg-white border border-sky-200 rounded-xl p-4 space-y-3">
-                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">① 微分＝接線の傾きとAIの誤差最小化スライダー (p.113, p.116)</h4>
-                <p class="text-xs text-slate-600">スライド p.113 の関数 $f(x) = 2x^2 + 2$（導関数 $f'(x) = 4x$）でパラメータ $x$ を動かし、傾き $f'(x) = 0$（誤差最小の底）を探しましょう。</p>
-                <label class="text-xs font-bold block">パラメータ $x$: <strong id="m9-x-val" class="text-sky-700">1.0</strong></label>
-                <input id="m9-x-slider" type="range" min="-2" max="2" step="0.5" value="1" class="w-full">
-                <div id="m9-deriv-box" class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs"></div>
-              </div>
-
-              <div class="bg-white border border-purple-200 rounded-xl p-4 space-y-3">
-                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">② テーマパークAI 機械学習分類マップ (p.120-127)</h4>
-                <div class="space-y-1.5 text-xs bg-purple-50/50 p-3 rounded-lg border border-purple-100">
-                  <div>🔹 <strong>教師あり学習（回帰 p.122）</strong>：明日の来園者数や待ち時間（数値）を予測する</div>
-                  <div>🔹 <strong>教師あり学習（分類 p.122）</strong>：SNS口コミが「ポジティブかネガティブか」を判定する</div>
-                  <div>🔹 <strong>教師なし学習（クラスタリング p.124）</strong>：購買履歴から来園者を「絶叫派・グルメ派・ファミリー派」に自動グループ分けする</div>
-                  <div>🔹 <strong>強化学習（p.125-126）</strong>：自律清掃ロボットが試行錯誤で最適巡回ルートを学習する</div>
-                  <div>🔹 <strong>生成AI / LLM（p.127）</strong>：多言語対応のパーク案内チャットボットで自然な回答文を生成する</div>
-                </div>
-                ${leakHtml}
-              </div>
+            <div id="m9-panel-sim" class="space-y-4">
+              <div class="bg-white border border-sky-200 rounded-xl p-4 space-y-4" id="m9-leak-card"></div>
             </div>
 
             <div id="m9-panel-drill" class="hidden space-y-3"></div>
@@ -3926,6 +4024,14 @@
         `;
 
         renderMathDrillPairs(document.getElementById("m9-panel-drill"), "m9", m9Pairs);
+        document.getElementById("m9-panel-drill").insertAdjacentHTML("afterbegin", `<div class="bg-white border border-sky-200 rounded-xl p-4 space-y-3">
+                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">① 微分＝接線の傾きとAIの誤差最小化スライダー (p.113, p.116)</h4>
+                <p class="text-xs text-slate-600">スライド p.113 の関数 $f(x) = 2x^2 + 2$（導関数 $f'(x) = 4x$）でパラメータ $x$ を動かし、傾き $f'(x) = 0$（誤差最小の底）を探しましょう。</p>
+                <label class="text-xs font-bold block">パラメータ $x$: <strong id="m9-x-val" class="text-sky-700">1.0</strong></label>
+                <input id="m9-x-slider" type="range" min="-2" max="2" step="0.5" value="1" class="w-full">
+                <div id="m9-deriv-box" class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs"></div>
+              </div>`);
+
         box.querySelectorAll(".m9-tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const isSim = btn.dataset.m9tab === "sim";
@@ -3938,6 +4044,120 @@
             });
           });
         });
+
+        // ---- ① 機械学習の使い分け（事例）＋ ② 教師あり学習：答えの予測に使う列を選ぶ ----
+        const CASES = [
+          { t: "過去の天気・気温・来園者数と、実際の待ち時間のペアから、明日の待ち時間を予測したい。", ans: "sup", why: "正解（実際の待ち時間）のペアで学ぶので「教師あり学習」。予測したいのが数値なので、その中の「回帰」です。" },
+          { t: "購入履歴だけをもとに、来園者を「似た者どうし」のグループに自動で分けたい。正解のグループは決まっていない。", ans: "unsup", why: "正解がなく、データの構造（似ているもの）を見つけるので「教師なし学習」（クラスタリング）です。" },
+          { t: "清掃ロボットが、ごみの量を「ごほうび」として受け取りながら、試行錯誤して、巡回ルートを学ぶ。", ans: "rl", why: "試行錯誤と「ごほうび」で行動を学ぶので「強化学習」です。" },
+          { t: "過去のSNSの口コミ（ポジティブかネガティブか、人が付けた正解つき）から、新しい口コミを判定したい。", ans: "sup", why: "正解（ラベル）つきのデータで学び、カテゴリを当てるので「教師あり学習」の「分類」です。" },
+          { t: "ゲートの人の流れのデータから、「いつもと違う動き」を見つけたい。「異常」の正解データはない。", ans: "unsup", why: "正解なしで、データの中の「ふつうと違うもの」を見つけるので「教師なし学習」です。" },
+          { t: "園内アプリのおすすめ表示を、クリックされたかどうか（ごほうび）を手がかりに、少しずつ良くし続けたい。", ans: "rl", why: "反応（ごほうび）を受け取りながら、行動を改善し続けるので「強化学習」です。" },
+        ];
+        const caseState = {};
+        // 相関係数マトリックスの材料（教材用に、極端な列も足してある）
+        const sv9 = PARK.survey_clean.filter((r) => r.overall_sat !== null);
+        const AGE_NUM = { "10代以下": 1, "20代": 2, "30代": 3, "40代": 4, "50代": 5, "60代以上": 6 };
+        let seed9 = 12345;
+        const rnd9 = () => { seed9 = (seed9 * 1664525 + 1013904223) % 4294967296; return seed9 / 4294967296; };
+        const COLS = [
+          { id: "response_id", short: "連番ID", jp: "response_id（回答の連番ID）", f: (r) => r.response_id, note: "extreme", kind: "ng",
+            why: "回答に振っただけの連番で、お客様の特徴ではありません。たまたま相関が出ても、予測の根拠になりません。" },
+          { id: "priority_pass", short: "優先パス", jp: "priority_pass（優先パスを買ったか 0/1）", f: (r) => r.priority_pass, kind: "ok",
+            why: "相関はごく弱いですが、体験が変わる理由（待たずに乗れる）が説明できる列です。「弱い＝使えない」とは限りません。" },
+          { id: "age_num", short: "年代", jp: "age_group（年代を1〜6に数値化）", f: (r) => AGE_NUM[r.age_group], kind: "ok",
+            why: "相関は弱めですが、顔ぶれの違いを表す列として、使う候補になります。" },
+          { id: "wait_sat", short: "待ち満足", jp: "wait_sat（待ち時間への満足度）", f: (r) => r.wait_sat, kind: "ok",
+            why: "意外と相関は弱めです（待ち時間への不満が、総合満足の差にはあまり結びついていません）。理由が説明できる列ですが、同じアンケートで聞く設問なので、本番で手に入るかも確かめます。" },
+          { id: "food_sat", short: "飲食満足", jp: "food_sat（飲食への満足度）", f: (r) => r.food_sat, kind: "ok",
+            why: "実際のデータの中では、相関がやや目立つ列です。ほかの列と似た動きかどうか、マトリックスで確かめましょう。" },
+          { id: "would_return", short: "再来意向", jp: "would_return（また来たいか 0/1）", f: (r) => r.would_return, kind: "warn",
+            why: "実際の列の中では、答えとの相関が一番大きい列です。ただし、満足した「結果」として答えている可能性があります。原因と結果が逆になっていないか、疑ってください。" },
+          { id: "complaint_flag", short: "苦情", jp: "complaint_flag（苦情窓口に来たか 0/1）", f: (r) => r.complaint_flag, kind: "warn",
+            why: "不満の「結果」として付く記録で、逆向きの相関があります。答えに近すぎる列は、予測に使えないことがあります。" },
+          { id: "overall_x10", short: "満足×10", jp: "overall_x10（総合満足度を10倍した列）", f: (r) => r.overall_sat * 10, note: "extreme", kind: "ng",
+            why: "答えをそのまま10倍しただけの列です。相関は1.0ですが、答えが分かっていないと作れず、予測の役に立ちません。" },
+          { id: "noise", short: "乱数", jp: "noise（ランダムな数値）", f: () => rnd9(), note: "extreme", kind: "ng",
+            why: "でたらめな数値です。相関がほぼ0なのは、答えと関係がないからです。入れても精度は上がりません。" },
+          { id: "park_name", short: "園名", jp: "park_name（全員「テーマパークA」）", f: () => 1, note: "extreme", kind: "ng",
+            why: "全員が同じ値で、お客様を区別できません。相関も計算できず、情報がありません。" },
+        ];
+        const TARGET = { id: "overall_sat", short: "【答え】総合満足", jp: "overall_sat（総合満足度）", f: (r) => r.overall_sat };
+        const ALLC = [...COLS, TARGET];
+        const series9 = {};
+        ALLC.forEach((c) => { series9[c.id] = sv9.map(c.f); });
+        const corr = (a, b) => (a === b ? 1 : ParkData.pearson(series9[a], series9[b]));
+        const corrMat = {};
+        ALLC.forEach((a) => { corrMat[a.id] = {}; ALLC.forEach((b) => { corrMat[a.id][b.id] = corr(a.id, b.id); }); });
+        const rCell = (r) => {
+          if (r === null || !Number.isFinite(r)) return `<td class="p-1 border border-slate-200 text-center text-slate-400">—</td>`;
+          const a = Math.min(Math.abs(r), 1) * 0.75;
+          const bg = r >= 0 ? `rgba(2,132,199,${a.toFixed(2)})` : `rgba(225,29,72,${a.toFixed(2)})`;
+          return `<td class="p-1 border border-slate-200 text-center font-bold ${Math.abs(r) > 0.55 ? "text-white" : "text-slate-800"}" style="background:${bg}">${r.toFixed(2)}</td>`;
+        };
+        const strength = (r) => (r === null || !Number.isFinite(r) ? "計算できない" : Math.abs(r) >= 0.7 ? "強い" : Math.abs(r) >= 0.4 ? "やや強い" : Math.abs(r) >= 0.2 ? "弱め" : Math.abs(r) >= 0.1 ? "かなり弱い" : "ほぼなし");
+        const colPick = {};
+        const renderM9Card = () => {
+          const card = document.getElementById("m9-leak-card");
+          if (!card) return;
+          const doneC = CASES.filter((c, i) => caseState[i]).length;
+          const rightC = CASES.filter((c, i) => caseState[i] === c.ans).length;
+          const picked = COLS.filter((c) => colPick[c.id]);
+          const rT = (c) => corrMat[c.id].overall_sat;
+          const bothSat = colPick.wait_sat && colPick.food_sat;
+          const rWF = corrMat.wait_sat.food_sat;
+          card.innerHTML = `
+            <div class="space-y-3">
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">① まず、どの学習を使う？（事例で選ぶ）(p.120-127)</h4>
+              <div class="text-xs text-slate-600">教師あり（正解つきで学ぶ。数値を当てる「回帰」と、カテゴリを当てる「分類」）／教師なし（正解なしで、データの構造を見つける）／強化学習（試行錯誤とごほうびで学ぶ）。</div>
+              <div class="space-y-2">
+                ${CASES.map((c, i) => {
+                  const pick = caseState[i];
+                  const ok = pick === c.ans;
+                  const btn = (v, l) => `<button type="button" data-m9case="${i}" data-pick="${v}" class="m9-case-btn px-2.5 py-1 rounded font-bold border ${pick === v ? (ok ? "bg-emerald-600 text-white border-emerald-600" : "bg-rose-600 text-white border-rose-600") : "bg-white border-slate-300 text-slate-800 hover:bg-slate-50"}">${l}</button>`;
+                  return `<div class="border rounded-lg p-2.5 text-xs space-y-1.5 ${pick ? (ok ? "border-emerald-300 bg-emerald-50/60" : "border-rose-300 bg-rose-50/60") : "border-slate-200 bg-white"}">
+                    <div class="leading-relaxed"><strong>事例${i + 1}：</strong>${c.t}</div>
+                    <div class="flex flex-wrap gap-1.5">${btn("sup", "教師あり学習")}${btn("unsup", "教師なし学習")}${btn("rl", "強化学習")}</div>
+                    ${pick ? `<div class="font-bold ${ok ? "text-emerald-900" : "text-rose-900"}">${ok ? "⭕ その通りです" : "💡 もう一度考えてみましょう"}：<span class="font-normal">${ok ? c.why : "「正解（答え）つきのデータがあるか」「ごほうびを受け取って行動を直すか」で考えてみましょう。"}</span></div>` : ""}
+                  </div>`;
+                }).join("")}
+              </div>
+              <div class="text-xs font-bold ${rightC === CASES.length ? "text-emerald-800" : "text-slate-600"}">${rightC === CASES.length ? "🎯 全部そろいました。次は、教師あり学習で「答え」を予測するときに使う列を選びます。" : `進み具合：${doneC} / ${CASES.length} 事例（⭕ ${rightC}）`}</div>
+            </div>
+            <div class="space-y-3 border-t-2 border-slate-200 pt-3">
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">② 教師あり学習：「総合満足度」を予測するのに使う列を選ぶ</h4>
+              <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs leading-relaxed space-y-1">
+                <div><strong>情報システム課：</strong>「アンケートの<strong>総合満足度（答え）</strong>を予測するモデルを作りたい。使えそうな列を全部並べました」</div>
+                <div>下の表は、各列と答えとの<strong>相関係数マトリックス</strong>です（青＝同じ向きに動く、赤＝逆に動く、濃いほど強い、「—」は計算できない）。左のチェックで、<strong>予測に使う列</strong>を選んでください。</div>
+                <div class="text-[11px] text-slate-600">※ 唯一の正解はありません。「相関が高い＝使える」とは限らない点に注意して、考えてみましょう。</div>
+              </div>
+              <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                <table class="text-[11px] border-collapse w-full">
+                  <thead><tr class="bg-slate-800 text-white"><th class="p-1.5 text-left whitespace-nowrap">使う？／列</th>${ALLC.map((c) => `<th class="p-1 border border-slate-600 whitespace-nowrap ${c.id === "overall_sat" ? "bg-amber-600" : ""}">${c.short}</th>`).join("")}</tr></thead>
+                  <tbody>
+                    ${COLS.map((r) => `<tr class="${colPick[r.id] ? "outline outline-2 outline-sky-500" : ""}">
+                      <th class="p-1.5 text-left bg-slate-50 border border-slate-200 font-normal"><label class="flex items-start gap-1.5 cursor-pointer"><input type="checkbox" data-m9col="${r.id}" ${colPick[r.id] ? "checked" : ""} class="mt-0.5"><span><strong class="text-slate-900">${r.short}</strong><br><span class="text-slate-500 text-[10px]">${r.jp}</span></span></label></th>
+                      ${ALLC.map((c) => rCell(corrMat[r.id][c.id])).join("")}
+                    </tr>`).join("")}
+                    <tr><th class="p-1.5 text-left bg-amber-50 border border-slate-200 font-normal"><strong class="text-amber-900">【答え】総合満足</strong><br><span class="text-slate-500 text-[10px]">${TARGET.jp}</span></th>${ALLC.map((c) => rCell(corrMat.overall_sat[c.id])).join("")}</tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="space-y-1.5">
+                ${picked.length ? picked.map((c) => {
+                  const tone = c.kind === "ok" ? "border-emerald-300 bg-emerald-50/60 text-emerald-900" : c.kind === "warn" ? "border-amber-300 bg-amber-50/70 text-amber-900" : "border-rose-300 bg-rose-50/60 text-rose-900";
+                  const label = c.kind === "ok" ? "使えそう" : c.kind === "warn" ? "注意" : "使えない";
+                  const r = rT(c);
+                  return `<div class="border rounded-lg p-2 text-xs ${tone}"><strong>${c.short}</strong>（答えとの相関 ${r === null || !Number.isFinite(r) ? "—" : r.toFixed(2)}＝${strength(r)}）：<strong>${label}</strong> <span class="font-normal text-slate-700">${c.why}</span></div>`;
+                }).join("") : `<div class="text-xs text-slate-500">列にチェックを入れると、その列についてのコメントが出ます。</div>`}
+                ${bothSat ? `<div class="border rounded-lg p-2 text-xs border-amber-300 bg-amber-50/70 text-amber-900"><strong>待ち満足 と 飲食満足を両方選びました：</strong>2つの列どうしの相関は ${rWF === null ? "—" : rWF.toFixed(2)} です。${Math.abs(rWF) > 0.5 ? "似た動きの列を重ねて入れると、同じ情報を二重に使うことになります。" : "相関は小さく、別々の情報を持っています（重複は少ない）。"}</div>` : ""}
+              </div>
+              <div class="text-[11px] text-slate-600">考え方の例：①意味のない列（連番ID・乱数・全員同じ）は外す　②答えのコピーのような列は外す　③強く関連する列は、「原因と結果が逆」「同じ情報の重複」でないか確かめて使う　④相関が弱くても、理由が説明できる列は候補にする。下の記録欄に、<strong>使う列・使わない列とその理由</strong>を書きましょう。</div>
+            </div>`;
+          card.querySelectorAll(".m9-case-btn").forEach((b) => b.addEventListener("click", () => { caseState[b.dataset.m9case] = b.dataset.pick; renderM9Card(); }));
+          card.querySelectorAll("[data-m9col]").forEach((c) => c.addEventListener("change", () => { colPick[c.dataset.m9col] = c.checked; renderM9Card(); }));
+        };
+        renderM9Card();
 
         const updateDeriv = () => {
           const x = Number(document.getElementById("m9-x-slider").value);
@@ -3955,50 +4175,134 @@
         };
         document.getElementById("m9-x-slider").addEventListener("input", updateDeriv);
         updateDeriv();
-        wireLabSaveBox(m, () => "complaint_flag は回答のあとに苦情窓口で付く記録なので、来園中に不満を予測する時点では手に入らない（リーク）。使えるのは来園中に分かる列（優先パスの有無、天気、待ち時間など）だけにする。");
+        wireLabSaveBox(m, () => "使わない列：response_id（連番で意味がない）、overall_x10（答えのコピー）、noise（乱数）、park_name（全員同じ値）。慎重に扱う列：would_return・complaint_flag（満足の結果として付く、答えに近い列）。使う候補：food_sat・年代・wait_sat・priority_pass（相関は弱めでも、理由を説明できる。似た動きの列が重なっていないか、マトリックスで確かめる）。相関が高い＝使える、とは限らない。");
         return;
       }
 
       // ---- M10 Lab: Data Lake -> DWH -> BI & Backup / Standby Simulator ----
       if (m.labType === "m10_infra_simulator") {
+        // ---- 毎週ダッシュボードに載せる KPI を選ぶ（週ごとの実データで確かめる）----
+        const DAY0 = Date.UTC(2026, 3, 1);
+        const NW = 13;
+        const wkOf = (d) => { const [y, mo, da] = d.split("-").map(Number); return Math.floor((Date.UTC(y, mo - 1, da) - DAY0) / 86400000 / 7); };
+        const split = (rows) => { const a = Array.from({ length: NW }, () => []); rows.forEach((r) => { const w = wkOf(r.date); if (w >= 0 && w < NW) a[w].push(r); }); return a; };
+        const stdRows = split(PARK.wait_times_clean.filter((r) => r.date.startsWith("2026") && r.downtime_flag === 0 && r.wait_standby_min !== null));
+        const svAll = PARK.survey_clean.filter((r) => r.date.startsWith("2026") && r.overall_sat !== null);
+        const svRows = split(svAll);
+        const opsRows = split(PARK.daily_ops.filter((d) => d.year === 2026));
+        const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+        const AGES = ["10代以下", "20代", "30代", "40代", "50代", "60代以上"];
+        const apr = svAll.filter((r) => r.date.startsWith("2026-04"));
+        const share = AGES.map((a) => apr.filter((r) => r.age_group === a).length / apr.length);
+        const segOf = (rows) => {
+          let num = 0, den = 0;
+          AGES.forEach((a, i) => { const v = rows.filter((r) => r.age_group === a).map((r) => r.overall_sat); if (v.length) { num += share[i] * mean(v); den += share[i]; } });
+          return den ? num / den : null;
+        };
+        const KPIS = [
+          { id: "k_std_med", name: "一般列の待ち時間（中央値）", unit: "分", d: 1, ans: "ok", series: stdRows.map((r) => (r.length ? ParkData.median(r.map((x) => x.wait_standby_min)) : null)),
+            why: "公式発表の待ち時間はほぼ横ばいでも、実際に並ぶ一般列は延びています。外れ値に強い中央値で追います。" },
+          { id: "k_std60", name: "一般列で60分を超えた割合", unit: "%", d: 1, ans: "ok", series: stdRows.map((r) => (r.length ? (r.filter((x) => x.wait_standby_min > 60).length / r.length) * 100 : null)),
+            why: "平均では隠れる「長く待たされた人」を見つけられます。" },
+          { id: "k_nopass", name: "優先パスを買っていない人の待ち時間満足度", unit: "点", d: 2, ans: "ok", series: svRows.map((r) => { const v = r.filter((x) => x.priority_pass === 0 && x.wait_sat !== null).map((x) => x.wait_sat); return v.length ? mean(v) : null; }),
+            why: "優先パスの導入（5月）後、買っていない人だけ待ち時間への満足度が下がっています。全体の平均に埋もれる層を、単独で追います。" },
+          { id: "k_seg", name: "年代構成をそろえた満足度", unit: "点", d: 2, ans: "ok", series: svRows.map((r) => segOf(r)),
+            why: "6月は回答者の年代の顔ぶれが変わっています。年代ごとの平均を4月の構成比で重みづけすると、回答者が変わった影響を減らせます。" },
+          { id: "k_n", name: "アンケートの回答件数", unit: "件", d: 0, ans: "ok", series: svRows.map((r) => r.length || null),
+            why: "件数が急に減ると平均がぶれやすくなります（6月は約3分の1）。数字の信頼度を示すために、件数も一緒に載せます。" },
+          { id: "k_avg", name: "総合満足度の平均（全体）", unit: "点", d: 2, ans: "ng", series: svRows.map((r) => (r.length ? mean(r.map((x) => x.overall_sat)) : null)),
+            why: "平均だけでは、回答者の顔ぶれの変化や、一部の層の悪化が隠れます。載せるなら、ほかの指標と並べる「参考」にとどめます。" },
+          { id: "k_complaint", name: "苦情の件数", unit: "件", d: 0, ans: "ng", series: svRows.map((r) => r.filter((x) => x.complaint_flag === 1).length),
+            why: "苦情は、不満になった「あと」に付く記録（M9 のリーク）です。気づくのが遅く、早めに手を打つ用途には向きません。" },
+          { id: "k_visitors", name: "来園者数", unit: "人", d: 0, ans: "ng", series: opsRows.map((r) => (r.length ? mean(r.map((x) => x.park_visitors)) : null)),
+            why: "来園者数は背景として大切ですが、運営が直接動かせる指標ではなく、満足度を改善する手がかりにもなりにくいです。" },
+        ];
+        const spark = (vals, d) => {
+          const v = vals.filter((x) => x !== null && Number.isFinite(x));
+          if (v.length < 2) return "";
+          const lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
+          const pts = vals.map((x, i) => (x === null ? null : `${(6 + (i / (NW - 1)) * 168).toFixed(1)},${(30 - ((x - lo) / span) * 24).toFixed(1)}`)).filter(Boolean);
+          const first = v[0], last = v[v.length - 1];
+          const px = (6 + (4 / (NW - 1)) * 168).toFixed(1);
+          return `<svg viewBox="0 0 180 36" class="w-full h-9 bg-white rounded border border-slate-200"><line x1="${px}" y1="2" x2="${px}" y2="34" stroke="#f59e0b" stroke-dasharray="2 2"/><polyline fill="none" stroke="#0284c7" stroke-width="2" points="${pts.join(" ")}"/></svg>
+            <div class="flex justify-between text-[10px] text-slate-500"><span>4月1週目 ${ParkData.fmt(first, d)}</span><span>6月最終週 ${ParkData.fmt(last, d)}</span></div>`;
+        };
+        const kpiState = {};
+        const renderKpi = () => {
+          const el = document.getElementById("m10-kpi-card");
+          if (!el) return;
+          const done = KPIS.filter((k) => kpiState[k.id]).length;
+          const right = KPIS.filter((k) => kpiState[k.id] === k.ans).length;
+          el.innerHTML = `
+            <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs leading-relaxed space-y-1">
+              <div><strong>運営部長からの依頼：</strong>「見えてきた候補を、毎週見られるようにしたい。何を追いかけるか決めておこう」</div>
+              <div>毎週のダッシュボード（BI）で追いかける<strong>KPI</strong>を選びます。<strong>平均だけにしない</strong>のがポイントです。各カードのグラフは、2026年4月〜6月の<strong>週ごとの実データ</strong>です（点線＝優先パス導入の週）。</div>
+              <div class="bg-white border border-sky-200 rounded p-2 text-[11px] text-slate-700 space-y-0.5">
+                <div><strong>KPIとは？</strong>目標に近づいているかを測る、<strong>重要な数字</strong>のことです。1つだけだと見落としが出るので<strong>複数</strong>（目安は3〜5個）持ちますが、<strong>ダッシュボードの数字を全部KPIにはしません</strong>。多すぎると、どれを見ればいいか分からなくなります。</div>
+                <div>・<strong>KPI</strong>：毎週見て、動いたら手を打つ数字　・<strong>補助</strong>：KPIの信頼度や理由を支える数字（例：回答件数）　・<strong>参考</strong>：背景として見るだけの数字（例：来園者数）</div>
+                <div>目安：<strong>「この数字が動いたら、誰かが何か動くか？」</strong></div>
+              </div>
+              <div class="text-[11px] text-slate-600">判断の目安：①これを見れば、<strong>早めに手を打てる</strong>か　②平均に<strong>隠れる層・状態</strong>を見られるか　③数字の<strong>信頼度</strong>が分かるか</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${KPIS.map((k) => {
+                const pick = kpiState[k.id];
+                const ok = pick === k.ans;
+                return `<div class="border rounded-lg p-2.5 text-xs space-y-1.5 ${pick ? (ok ? "border-emerald-300 bg-emerald-50/60" : "border-rose-300 bg-rose-50/60") : "border-slate-200 bg-white"}">
+                  <div class="font-extrabold text-slate-900">${k.name} <span class="font-normal text-slate-500">（${k.unit}／週）</span></div>
+                  ${spark(k.series, k.d)}
+                  <div class="flex gap-1.5">
+                    <button type="button" data-m10kpi="${k.id}" data-pick="ok" class="m10-kpi-btn px-2.5 py-1 rounded font-bold border ${pick === "ok" ? "bg-emerald-600 text-white border-emerald-600" : "bg-white border-slate-300 text-slate-800 hover:bg-slate-50"}">KPI・補助として載せる</button>
+                    <button type="button" data-m10kpi="${k.id}" data-pick="ng" class="m10-kpi-btn px-2.5 py-1 rounded font-bold border ${pick === "ng" ? "bg-slate-700 text-white border-slate-700" : "bg-white border-slate-300 text-slate-800 hover:bg-slate-50"}">KPIにしない（参考まで）</button>
+                  </div>
+                  ${pick ? `<div class="${ok ? "text-emerald-900" : "text-rose-900"} font-bold">${ok ? "⭕ その通りです" : "💡 もう一度考えてみましょう"}${ok ? `：<span class="font-normal">${k.why}</span>` : `：<span class="font-normal">目安の①〜③に当てはめて考えてみましょう。</span>`}</div>` : ""}
+                </div>`;
+              }).join("")}
+            </div>
+            <div class="text-xs font-bold ${right === KPIS.length ? "text-emerald-800" : "text-slate-600"}">${right === KPIS.length ? "🎯 そろいました。KPIは「一般列の待ち時間（中央値と60分超の割合）」「優先パス非購入者の満足度」「年代をそろえた満足度」の4つ。「回答件数」は数字の信頼度を支える補助として添えます。平均・苦情・来園者数は、KPIにせず参考にとどめます。下の記録欄に書きましょう。" : `進み具合：${done} / ${KPIS.length} 指標を判断（⭕ ${right}）`}</div>`;
+          el.querySelectorAll(".m10-kpi-btn").forEach((b) => b.addEventListener("click", () => { kpiState[b.dataset.m10kpi] = b.dataset.pick; renderKpi(); }));
+        };
         box.innerHTML = `
           <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
-            <h4 class="text-sm font-extrabold text-slate-900">🏗️ 演習：テーマパーク分析基盤 ＆ スタンバイ・バックアップ設計シミュレーター (p.137-144)</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div class="bg-white p-3 rounded-lg border border-slate-200">
-                <strong class="text-sky-900 block mb-1">① データレイク (p.138)</strong>
-                <p class="text-slate-600">入園ゲートの生ログ、POS生データ、防犯カメラ画像（非構造化データ）をそのままオブジェクトストレージへ一元集約。</p>
-              </div>
-              <div class="bg-white p-3 rounded-lg border border-slate-200">
-                <strong class="text-sky-900 block mb-1">② DWH (p.139)</strong>
-                <p class="text-slate-600">分析用に構造化テーブル（<code>wait_times</code>・<code>survey</code>等）へ整形・格納し、SQLクエリで時間帯別・天候別に高速集計。</p>
-              </div>
-              <div class="bg-white p-3 rounded-lg border border-slate-200">
-                <strong class="text-sky-900 block mb-1">③ BIツール (p.140)</strong>
-                <p class="text-slate-600">DWHの集計結果をヒストグラムやダッシュボードで可視化し、パーク運営スタッフ全員にリアルタイム共有。</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-slate-900">📊 演習：毎週追いかける KPI を選ぶ ＆ データの流れ (p.137-140)</h4>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-m10tab="kpi" class="m10-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① ダッシュボードの KPI</button>
+                <button type="button" data-m10tab="infra" class="m10-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② ⏱ 時間があれば：データの流れ（レイク・DWH・BI）(p.137-140)</button>
               </div>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-2">
-              <div class="font-bold text-slate-900">⚡ 障害対策・バックアップ方式の比較切替 (p.143-144)：</div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-mode="hot" class="m10-sim-btn px-3 py-1 rounded bg-[#0f2942] text-white font-bold">ホットスタンバイ (p.143)</button>
-                <button type="button" data-mode="cold" class="m10-sim-btn px-3 py-1 rounded bg-slate-100 font-bold">コールドスタンバイ (p.143)</button>
-                <button type="button" data-mode="diff" class="m10-sim-btn px-3 py-1 rounded bg-slate-100 font-bold">差分 vs 増分バックアップ (p.144)</button>
-              </div>
-              <div id="m10-sim-out" class="p-2.5 bg-sky-50 rounded font-bold text-sky-950">
-                ホットスタンバイ：本番機と常時同期する予備機を用意し、障害発生時に即座に切り替えます（可用性：高 ／ コスト：高）。チケット発券システムなど止まってはいけない処理に最適です。
+            <div id="m10-kpi-card" class="space-y-3"></div>
+            <div id="m10-infra-panel" class="hidden space-y-3">
+              <p class="text-xs text-slate-600">ダッシュボードの数字は、データレイク ➔ DWH ➔ BI の流れで届きます。</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <strong class="text-sky-900 block mb-1">① データレイク (p.138)</strong>
+                  <p class="text-slate-600">入園ゲートの生ログ、POS生データ、防犯カメラ画像（非構造化データ）をそのままオブジェクトストレージへ一元集約。</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <strong class="text-sky-900 block mb-1">② DWH (p.139)</strong>
+                  <p class="text-slate-600">分析用に構造化テーブル（<code>wait_times</code>・<code>survey</code>等）へ整形・格納し、SQLクエリで時間帯別・天候別に高速集計。</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <strong class="text-sky-900 block mb-1">③ BIツール (p.140)</strong>
+                  <p class="text-slate-600">DWHの集計結果をグラフやダッシュボードで可視化し、運営スタッフ全員に共有。「① ダッシュボードの KPI」は、この画面に載せる指標を決める演習です。</p>
+                </div>
               </div>
             </div>
           </div>
-          ${renderLabSaveBox(m, "データレイク・DWH・BIの役割の違い、またはRDBとNoSQLの使い分けメモ", "例：生データの保管がデータレイク、SQLでの分析用蓄積がDWH、グラフ可視化・共有がBIツール。")}
+          ${renderLabSaveBox(m, "", "")}
         `;
-        box.querySelectorAll(".m10-sim-btn").forEach((btn) => {
+        renderKpi();
+        box.querySelectorAll(".m10-tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const mMode = btn.dataset.mode;
-            const out = document.getElementById("m10-sim-out");
-            if (mMode === "hot") out.textContent = "ホットスタンバイ（p.143）：本番機と常時同期する予備機を用意し、障害発生時に即座に切り替えます（可用性：高 ／ コスト：高）。";
-            else if (mMode === "cold") out.textContent = "コールドスタンバイ（p.143）：普段は停止している予備機を用意し、障害発生時に起動して切り替えます（可用性：低 ／ コスト：低）。";
-            else out.textContent = "バックアップ比較（p.144）：「フル」は全体保存で時間長・復旧簡便。「差分」はフル以降の更新分、「増分」は前回バックアップ以降の更新分のみ保存するためバックアップ時間は最短ですが復旧手順は複雑になります。";
+            const isKpi = btn.dataset.m10tab === "kpi";
+            document.getElementById("m10-kpi-card").classList.toggle("hidden", !isKpi);
+            document.getElementById("m10-infra-panel").classList.toggle("hidden", isKpi);
+            box.querySelectorAll(".m10-tab-btn").forEach((b) => {
+              b.className = b === btn
+                ? "m10-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer"
+                : "m10-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer";
+            });
           });
         });
         wireLabSaveBox(m, () => "毎週見る KPI：一般列の待ち時間（中央値と60分超の割合）、優先パスを買っていない人の満足度、回答方法・年代別の満足度。平均だけでなく、グループ別と前年同週も並べる。");
@@ -4018,13 +4322,84 @@
           ["p.157 UPDATE", "UPDATE club SET club_name = 'Soccer' WHERE club_id = 50;", "emerald"],
           ["p.157 DELETE", "DELETE FROM club WHERE club_id = 50;", "rose"],
         ];
+        // ---- ① 次回アンケート：回答者をどう選ぶ？（5つのサンプリングを試す）----
+        const AGES6 = ["10代以下", "20代", "30代", "40代", "50代", "60代以上"];
+        const popRows = PARK.survey_clean.filter((r) => r.date.startsWith("2026-04"));
+        const junRowsAll = PARK.survey_clean.filter((r) => r.date.startsWith("2026-06"));
+        const NS = 100;
+        const shareOf = (rows) => AGES6.map((a) => (rows.length ? rows.filter((r) => r.age_group === a).length / rows.length : 0));
+        const popShare = shareOf(popRows);
+        const shuffle = (arr) => { const c = arr.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
+        const SAMPLERS = {
+          simple: { label: "単純無作為抽出", note: "全員から、くじ引きのように選ぶ。", fit: "偏りが出にくい基本の方法です。ただし、少ない層（人数の少ない年代）が、たまたま抜けることがあります。", run: () => shuffle(popRows).slice(0, NS) },
+          system: { label: "系統抽出", note: "名簿の順に、一定の間隔（k人おき）で選ぶ。", fit: "簡単で、全体にまんべんなく散らばります。名簿の並びに周期性があると、偏ることがあります。", run: () => { const k = Math.floor(popRows.length / NS); const st = Math.floor(Math.random() * k); return Array.from({ length: NS }, (_, i) => popRows[st + i * k]).filter(Boolean); } },
+          strata: { label: "層化抽出", note: "年代などの層に分け、各層から人数の割合どおりに選ぶ。", fit: "全体の顔ぶれ（構成比）を、ほぼそのまま小さな標本に写せます。今回のような「顔ぶれの偏り」を防ぐのに向きます。", run: () => AGES6.flatMap((a, i) => shuffle(popRows.filter((r) => r.age_group === a)).slice(0, Math.round(NS * popShare[i]))) },
+          cluster: { label: "集落抽出", note: "日付などのかたまりを選び、そのかたまりの全員に聞く。", fit: "現場では楽ですが、選んだ日の天気や混み具合に引っ張られ、偏りやすくなります。", run: () => { const days = shuffle([...new Set(popRows.map((r) => r.date))]); const out = []; for (const d of days) { out.push(...popRows.filter((r) => r.date === d)); if (out.length >= NS) break; } return out; } },
+          app: { label: "アプリで答えた人だけ（6月の状況）", note: "答えやすい人だけに聞く（便宜的な抽出）。", fit: "6月に実際に起きていたことです。簡単ですが、アプリを使う人の層に偏り、4月と比べられなくなります。", run: () => shuffle(junRowsAll).slice(0, NS) },
+        };
+        const sampState = { method: "simple", rows: null };
+        const drawSample = () => { sampState.rows = SAMPLERS[sampState.method].run(); };
+        const renderSampling = () => {
+          const el = document.getElementById("m11-panel-sample");
+          if (!el) return;
+          if (!sampState.rows) drawSample();
+          const rows = sampState.rows;
+          const ss = shareOf(rows);
+          const gap = AGES6.map((_, i) => Math.abs(ss[i] - popShare[i]) * 100);
+          const maxGap = Math.max(...gap);
+          const sm = SAMPLERS[sampState.method];
+          el.innerHTML = `
+            <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs leading-relaxed space-y-1">
+              <div><strong>マーケティング課：</strong>「次回のアンケート、どうやって回答者を選べばいいですか？」</div>
+              <div>5つの選び方を試して、<strong>選んだ人たちの年代の顔ぶれ</strong>が、本来の顔ぶれ（4月の回答者 ${popRows.length.toLocaleString()}人）にどれだけ近いかを見ます。ボタンで方法を切り替え、「引き直す」で何度か試してください（毎回、少し変わります）。</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${Object.entries(SAMPLERS).map(([k, v]) => `<button type="button" data-m11method="${k}" class="m11-method-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${k === sampState.method ? "bg-[#0f2942] text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}">${v.label}</button>`).join("")}
+              <button type="button" id="m11-redraw" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-sky-600 hover:bg-sky-500 text-white cursor-pointer">🎲 引き直す</button>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
+              <div><strong>${sm.label}</strong>：${sm.note}</div>
+              <div class="text-slate-600">${sm.fit}</div>
+              <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600"><span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-3 bg-slate-300 rounded-sm"></span>本来の顔ぶれ（4月）</span><span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-500 rounded-sm"></span>選んだ ${rows.length} 人</span></div>
+              <div class="space-y-1.5">
+                ${AGES6.map((a, i) => `<div class="grid grid-cols-12 items-center gap-2">
+                  <span class="col-span-2 font-bold text-slate-700">${a}</span>
+                  <div class="col-span-7 space-y-0.5">
+                    <div class="h-2.5 bg-slate-100 rounded overflow-hidden"><div class="h-full bg-slate-300" style="width:${(popShare[i] * 100 * 2).toFixed(1)}%"></div></div>
+                    <div class="h-2.5 bg-slate-100 rounded overflow-hidden"><div class="h-full bg-sky-500" style="width:${(ss[i] * 100 * 2).toFixed(1)}%"></div></div>
+                  </div>
+                  <span class="col-span-3 text-slate-700"><span class="text-slate-500">${ParkData.fmt(popShare[i] * 100, 0)}%</span> ➔ <strong>${ParkData.fmt(ss[i] * 100, 0)}%</strong></span>
+                </div>`).join("")}
+              </div>
+              <div class="font-bold ${maxGap <= 4 ? "text-emerald-800" : maxGap <= 8 ? "text-amber-800" : "text-rose-800"}">本来の顔ぶれからの最大のずれ：${ParkData.fmt(maxGap, 0)} ポイント${maxGap <= 4 ? "（ほぼ同じ顔ぶれ）" : maxGap <= 8 ? "（少しずれている）" : "（大きくずれている）"}</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs leading-relaxed">
+              <strong>🤔 考えてみよう</strong>
+              <ol class="list-decimal pl-5 space-y-0.5">
+                <li>「アプリで答えた人だけ」では、どの年代が大きく減りましたか？ それで、4月と6月の満足度を比べてよいでしょうか？</li>
+                <li>「単純無作為」を何度か引き直すと、ずれはどう動きますか？ 「層化抽出」はどうですか？</li>
+                <li>次回のアンケートは、どの方法で、何を層（グループ）にして選びますか？（下の記録欄に書きます）</li>
+              </ol>
+            </div>`;
+          el.querySelectorAll(".m11-method-btn").forEach((b) => b.addEventListener("click", () => { sampState.method = b.dataset.m11method; drawSample(); renderSampling(); }));
+          document.getElementById("m11-redraw").addEventListener("click", () => { drawSample(); renderSampling(); });
+        };
+
         box.innerHTML = `
           <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-extrabold text-slate-900">💻 演習：SQL で集計し直す（スライド p.152-157）</h4>
-              <span class="text-xs font-bold text-sky-800">ブラウザの中で本物の SQLite が動いています。自由に書き換えて実行できます</span>
+              <h4 class="text-sm font-extrabold text-slate-900">🎯 演習：次回アンケートの回答者をどう選ぶ？（5つのサンプリング）＆ SQL (p.152-157)</h4>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-m11tab="sample" class="m11-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① 回答者の選び方（サンプリング）</button>
+                <button type="button" data-m11tab="sql" class="m11-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② ⏱ 時間があれば：SQLを書いてみよう（課題4問）(p.152-157)</button>
+              </div>
             </div>
+            <div id="m11-panel-sample" class="space-y-3"></div>
+            <div id="m11-panel-sql" class="hidden space-y-3">
+            <span class="text-xs font-bold text-sky-800">ブラウザの中で本物の SQLite が動いています。自由に書き換えて実行できます</span>
             <p class="text-xs text-slate-600">テーブル：<code>wait_times</code>（待ち時間）・<code>survey</code>（アンケート）・<code>daily_ops</code>（日別運営）・<code>students</code>・<code>club</code>（スライド p.153）。②と③を比べて、次回アンケートの回答者をどう選べばよいか考えましょう。</p>
+            <div id="m11-mission" class="space-y-2"></div>
+            <div class="text-xs font-bold text-slate-700 pt-1">📖 お手本・自由に試す（クリックすると SQL 欄に入ります）</div>
             <div class="flex flex-wrap gap-1.5 text-xs">
               ${M11_PRESETS.map(([label, , color], i) => `<button type="button" data-idx="${i}" class="m11-sql-preset px-2.5 py-1 rounded bg-${color}-50 border border-${color}-300 font-bold text-${color}-900">${label}</button>`).join("")}
             </div>
@@ -4038,9 +4413,23 @@
             <div class="overflow-x-auto max-h-60 border border-slate-200 rounded-lg bg-white">
               <table id="m11-sql-table" class="w-full text-xs text-left border-collapse [&_th]:bg-slate-800 [&_th]:text-white [&_th]:p-2 [&_th]:sticky [&_th]:top-0 [&_td]:p-2 [&_td]:border-b [&_td]:border-slate-200"></table>
             </div>
+            </div>
           </div>
           ${renderLabSaveBox(m, "", "")}
         `;
+        renderSampling();
+        box.querySelectorAll(".m11-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const isSample = btn.dataset.m11tab === "sample";
+            document.getElementById("m11-panel-sample").classList.toggle("hidden", !isSample);
+            document.getElementById("m11-panel-sql").classList.toggle("hidden", isSample);
+            box.querySelectorAll(".m11-tab-btn").forEach((b) => {
+              b.className = b === btn
+                ? "m11-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer"
+                : "m11-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer";
+            });
+          });
+        });
 
         const stEl = document.getElementById("m11-sql-status");
         const tblEl = document.getElementById("m11-sql-table");
@@ -4078,6 +4467,67 @@
           sqlCtx.db = ParkSQL.build(sqlCtx.SQL, sqlCtx.park);
           runM11Sql();
         });
+        // ---- 課題：マーケティング課の依頼に SQL で答える（答え合わせつき）----
+        const MISSIONS = [
+          { q: "2026年6月のアンケートは、何件ありますか？", cols: "1列（件数）", tpl: "SELECT COUNT(*)\nFROM survey\nWHERE ___;",
+            hints: ["使う表は <code>survey</code>（1行＝回答1件）です。", "「6月だけ」に絞るのは <code>WHERE</code>。日付の列 <code>date</code> は「2026-06-15」のような文字です。", "「2026-06 で始まる」は <code>date LIKE '2026-06%'</code>、数えるのは <code>COUNT(*)</code> です。"],
+            ans: "SELECT COUNT(*)\nFROM survey\nWHERE date LIKE '2026-06%';", note: "4・5月は月に約1,200件でした。6月はこの数字がどうなっているでしょう？" },
+          { q: "2026年の月ごとに、回答件数と満足度（overall_sat）の平均（小数第2位まで）を出してください。", cols: "列の順：月・件数・平均", tpl: "SELECT substr(date, 1, 7) AS month, ___ AS n, ___ AS avg_sat\nFROM survey\nWHERE date >= '2026-01-01'\nGROUP BY ___;",
+            hints: ["「〜ごとに」は <code>GROUP BY</code>。月は <code>substr(date, 1, 7)</code>（先頭7文字＝「2026-04」）で取り出せます。", "件数は <code>COUNT(*)</code>、平均は <code>AVG(overall_sat)</code>、小数第2位は <code>ROUND(…, 2)</code>。", "<code>GROUP BY</code> には、SELECT に書いた月と同じ式（または <code>month</code>）を書きます。"],
+            ans: "SELECT substr(date, 1, 7) AS month, COUNT(*) AS n, ROUND(AVG(overall_sat), 2) AS avg_sat\nFROM survey\nWHERE date >= '2026-01-01'\nGROUP BY month;", note: "満足度が下がっただけでなく、6月は件数も大きく減っています（M8・M11 の話とつながります）。" },
+          { q: "2026年の天気（daily_ops の weather）ごとに、満足度の平均（小数第2位）と回答件数を出してください。", cols: "列の順：天気・平均・件数", tpl: "SELECT d.weather, ___, ___\nFROM survey s\nJOIN daily_ops d ON ___\nWHERE s.date >= '2026-01-01'\nGROUP BY ___;",
+            hints: ["<code>survey</code> には天気の列がありません。天気は <code>daily_ops</code>（日別運営記録）にあります。", "2つの表は <b>日付</b> でつながります（ER図の daily_ops.date と survey.date）。<code>JOIN daily_ops d ON s.date = d.date</code>。", "あとは天気ごとに <code>GROUP BY d.weather</code>、平均と件数は問2と同じです。"],
+            ans: "SELECT d.weather, ROUND(AVG(s.overall_sat), 2) AS avg_sat, COUNT(*) AS n\nFROM survey s\nJOIN daily_ops d ON s.date = d.date\nWHERE s.date >= '2026-01-01'\nGROUP BY d.weather;", note: "表をつなぐと、「雨の日は満足度が低い？」のような問いが SQL で確かめられます。" },
+          { q: "【チャレンジ】優先パスを買っていない人（priority_pass = 0）の、2026年5月以降の月ごとの待ち時間満足度（wait_sat）の平均（小数第2位）を出してください。", cols: "列の順：月・平均", tpl: "SELECT ...\nFROM survey\nWHERE ...\nGROUP BY ...;",
+            hints: ["問2と同じ形です（月ごと・平均）。違うのは、WHERE の条件が2つあることです。", "<code>WHERE priority_pass = 0 AND date >= '2026-05-01'</code>。条件は <code>AND</code> でつなぎます。", "平均する列は <code>wait_sat</code>（待ち時間への満足度）です。"],
+            ans: "SELECT substr(date, 1, 7) AS month, ROUND(AVG(wait_sat), 2) AS avg_wait_sat\nFROM survey\nWHERE priority_pass = 0 AND date >= '2026-05-01'\nGROUP BY month;", note: "M10 で KPI にした「優先パス非購入者の満足度」を、自分の手で出せました。" },
+        ];
+        const missionOk = {};
+        let refDb = null;
+        const normRes = (r) => (r ? r.values.map((row) => JSON.stringify(row.map((v) => (typeof v === "number" ? Math.round(v * 100) / 100 : v)))).sort().join("|") : "");
+        const renderMission = () => {
+          const el = document.getElementById("m11-mission");
+          if (!el) return;
+          const okN = Object.values(missionOk).filter(Boolean).length;
+          el.innerHTML = `
+            <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs leading-relaxed space-y-1">
+              <div><strong>🎯 課題：マーケティング課の「数字を出して」に SQL で答えよう（4問）</strong>　<span class="font-bold ${okN === 4 ? "text-emerald-700" : "text-slate-600"}">${okN} / 4 正解</span></div>
+              <div>進め方：①「この問題にする」で SQL 欄に書きかけ（___ を埋める形）が入ります　②自分で書き直して ▶実行　③「答え合わせ」。行き詰まったら「ヒント」を1つずつ開き、最後に「答えの SQL」を見られます。<strong>列の順番</strong>は問題の指定どおりに、<strong>行の並び順</strong>は問いません。</div>
+            </div>
+            ${MISSIONS.map((q, i) => `<div class="border rounded-lg p-2.5 text-xs space-y-1.5 ${missionOk[i] === true ? "border-emerald-300 bg-emerald-50/60" : missionOk[i] === false ? "border-rose-300 bg-rose-50/60" : "border-slate-200 bg-white"}">
+              <div class="font-extrabold text-slate-900">問${i + 1}. ${q.q}</div>
+              <div class="text-[11px] text-slate-600">${q.cols}</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-mset="${i}" class="m11-m-set px-2.5 py-1 rounded font-bold bg-violet-600 text-white">この問題にする</button>
+                <button type="button" data-mchk="${i}" class="m11-m-chk px-2.5 py-1 rounded font-bold bg-[#1677a8] text-white">✔ 答え合わせ</button>
+              </div>
+              <details><summary class="cursor-pointer font-bold text-amber-800">💡 ヒント（1つずつ）</summary><ol class="list-decimal pl-5 space-y-0.5 pt-1">${q.hints.map((h) => `<li>${h}</li>`).join("")}</ol></details>
+              <details><summary class="cursor-pointer font-bold text-slate-700">🔓 答えの SQL を見る</summary><pre class="bg-slate-900 text-sky-200 rounded p-2 mt-1 overflow-x-auto font-mono">${q.ans.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre></details>
+              <div id="m11-m-msg-${i}" class="font-bold">${missionMsg[i] || ""}</div>
+            </div>`).join("")}`;
+          el.querySelectorAll(".m11-m-set").forEach((b) => b.addEventListener("click", () => { inputEl.value = MISSIONS[Number(b.dataset.mset)].tpl; inputEl.focus(); }));
+          el.querySelectorAll(".m11-m-chk").forEach((b) => b.addEventListener("click", () => checkMission(Number(b.dataset.mchk))));
+        };
+        const missionMsg = {};
+        const checkMission = (i) => {
+          if (!sqlCtx) return;
+          const q = MISSIONS[i];
+          const show = (t, ok) => { missionMsg[i] = `<span class="${ok ? "text-emerald-800" : "text-rose-700"}">${t}</span>`; renderMission(); };
+          const mine = ParkSQL.run(sqlCtx.db, inputEl.value);
+          if (!mine.ok) { missionOk[i] = false; show(`⚠️ SQL がまだ動きません。${mine.hint}`, false); return; }
+          const myRes = mine.results[mine.results.length - 1];
+          if (!myRes) { missionOk[i] = false; show("結果の表が出る SQL（SELECT）を書いてください。", false); return; }
+          if (!refDb) refDb = ParkSQL.build(sqlCtx.SQL, sqlCtx.park);
+          const ref = ParkSQL.run(refDb, q.ans).results[0];
+          let text, ok = false;
+          if (myRes.columns.length !== ref.columns.length) text = `❌ 列の数が違います（正解は ${ref.columns.length} 列、いまは ${myRes.columns.length} 列）。「${q.cols}」を見直しましょう。`;
+          else if (myRes.values.length !== ref.values.length) text = `❌ 行の数が違います（正解は ${ref.values.length} 行、いまは ${myRes.values.length} 行）。WHERE（絞り込み）や GROUP BY（まとめ方）を見直しましょう。`;
+          else if (normRes(myRes) !== normRes(ref)) text = "❌ 行数は合っていますが、値が違います。数える・平均する列、WHERE の条件、小数の丸め（ROUND）を見直しましょう。";
+          else { ok = true; text = `⭕ 正解です！　${q.note}`; }
+          missionOk[i] = ok;
+          show(text, ok);
+        };
+        renderMission();
         ParkSQL.open(PARK).then((c) => { sqlCtx = c; runM11Sql(); })
           .catch((e) => { stEl.textContent = "⚠️ SQL エンジンを読み込めませんでした：" + e.message; });
         wireLabSaveBox(m, () => "回答方法（紙・アプリ）と年代で層に分け、2026年4月の構成比に合わせて各層から抽出する（層化抽出）。");
@@ -4087,44 +4537,157 @@
       // ---- M12 Lab: Security CIA / Public-Key Crypto & Full Day Score Report ----
       if (m.labType === "m12_security_and_summary") {
         const s = calcStudentScores(studentState);
+        // ---- ① 最終提言を「空・雨・傘」で組み立てる ----
+        const SLOTS = [
+          { id: "sora", badge: "空", title: "空：事実（見たままの数字）", bg: "bg-sky-50", bd: "border-sky-300", tx: "text-sky-900",
+            guide: "数字や見たままの事実だけを選びます。理由づけ・評価・原因は入れません。",
+            opts: [
+              { t: "退園時アンケートの総合満足度は、4月3.89 ➔ 5月3.73 ➔ 6月3.58と下がった（2025年の同時期は3.91 ➔ 3.77 ➔ 3.94で、下がっていない）。", ok: true, why: "数字と出典がそろった事実です。前年との比較もあります。" },
+              { t: "公式発表の待ち時間はほぼ横ばい（4月36.6分 ➔ 6月38.1分）だが、一般列は36.6分 ➔ 43.8分と延びた。", ok: true, why: "公式と一般列を分けて見た事実です（M7）。" },
+              { t: "優先パスを買っていない人の待ち時間満足度は、4月3.65 ➔ 6月3.06と下がった。買った人は4.05。", ok: true, why: "層に分けて見た事実です（M6・M10）。" },
+              { t: "優先パスのせいで、お客様の満足度が下がった。", ok: false, why: "「〜のせい」は原因の断定です。空には事実だけを書き、原因は雨（解釈）に回します。" },
+              { t: "6月の平均は3.58で、お客様は不満だらけだ。", ok: false, why: "「不満だらけ」は評価の言葉で、平均だけでは言えません。空は、数字そのものを書きます。" },
+            ] },
+          { id: "ame", badge: "雨", title: "雨：解釈（なぜそうなったか。仮説）", bg: "bg-indigo-50", bd: "border-indigo-300", tx: "text-indigo-900",
+            guide: "事実から考えられることを選びます。確かめていないことは「可能性がある」と書き、断定しません。",
+            opts: [
+              { t: "優先パスの導入（5月）のあと、一般列で待つ人が増え、買っていない人の待ち時間への不満が強まった可能性がある（因果は、まだ確かめていない）。", ok: true, why: "事実に沿った仮説で、確かめていないことを断っています。" },
+              { t: "6月は回答方法が紙からアプリだけに変わり、回答数も約3分の1になった。満足度の低下の一部は、答える人が変わったせいかもしれない。", ok: true, why: "回答者の偏り（M2・M8）に気づいた解釈です。" },
+              { t: "6月の低下は、標準誤差の約9倍で、「たまたまの誤差」とは言いにくい（M8）。", ok: true, why: "誤差かどうかを数字で確かめた解釈です。" },
+              { t: "公式発表の待ち時間が延びたことが、満足度低下の原因だ。", ok: false, why: "公式発表の待ち時間はほぼ横ばいです。部長の見立てをそのまま当てはめてはいけません。" },
+              { t: "優先パスと満足度に関係があるので、優先パスをやめれば満足度は上がる。", ok: false, why: "「関係がある」ことと「原因である」ことは別です（相関と因果）。" },
+            ] },
+          { id: "kasa", badge: "傘", title: "傘：打ち手（誰が・何を・どう確かめるか）", bg: "bg-amber-50", bd: "border-amber-300", tx: "text-amber-900",
+            guide: "次の一手として動けるものを選びます。いつ・何を・どう確かめるかが決まっているものを選びましょう。",
+            opts: [
+              { t: "次回のアンケートは、紙とアプリの両方で、年代と回答方法ごとに層化抽出し、同じ条件で測り直す（M11）。", ok: true, why: "回答者の偏りを取り除いて、測り直す具体策です。" },
+              { t: "毎週のダッシュボードで、一般列の待ち時間（中央値と60分超の割合）と、優先パス非購入者の満足度を追う（M10）。", ok: true, why: "平均に隠れる層を、毎週の数字で見張ります。" },
+              { t: "一般列の混雑対策（案内・待ち時間表示など）を一部の施設で試し、ほかの施設と比べて効果を確かめる。", ok: true, why: "大きな決定の前に、小さく試して効果を確かめます。" },
+              { t: "優先パスの販売を、ただちにすべて中止する。", ok: false, why: "原因がまだ確かめられていないのに、大きな決定をしています。" },
+              { t: "満足度の平均が上がるまで、調査を続ける。", ok: false, why: "いつ・何を・どう確かめるかが決まっていません。打ち手になっていません。" },
+            ] },
+        ];
+        // ---- ② 公開前のデータ確認（セキュリティ 3要素）----
+        const CHECKS = [
+          { id: "c1", tag: "機密性", t: "アンケートの生データ（email・自由記述の入ったまま）を、報告資料に添付して共有する。", ok: false, why: "個人を特定できる列が入ったままです。メールアドレスは削除し、自由記述は伏せ字にした集計表だけを共有します。" },
+          { id: "c2", tag: "機密性", t: "氏名・メールを除いた「集計表」だけを、報告資料に載せる。", ok: true, why: "個人が特定できない形にしてから公開しています。" },
+          { id: "c3", tag: "機密性", t: "共有リンクの公開範囲を「リンクを知っている全員」にする。", ok: false, why: "見せる相手を限定できていません（認可）。閲覧できる人を、必要な人だけに決めます。" },
+          { id: "c4", tag: "機密性", t: "閲覧には、IDとパスワードに加え、スマホの確認コードを使う。", ok: true, why: "知識（パスワード）と所有（スマホ）を組み合わせた、2要素の認証です。" },
+          { id: "c5", tag: "完全性", t: "集計表の数字を手で書き換えて、資料に貼り付ける。確認はしない。", ok: false, why: "数字が改ざんされたり、ミスに気づけなかったりします。元データから集計し直し、数字を照合します。" },
+          { id: "c6", tag: "可用性", t: "ダッシュボードのデータを定期的にバックアップし、復元の手順も試しておく。", ok: true, why: "止まったときに戻せます。" },
+        ];
+        const m12 = { tab: "final", pick: {}, chk: {} };
+        const composeFinal = () => {
+          const lines = SLOTS.map((sl) => `【${sl.badge}】${sl.opts.filter((o, i) => m12.pick[`${sl.id}_${i}`] && o.ok).map((o) => o.t).join("")}`);
+          return lines.join("\n");
+        };
+        const slotDone = (sl) => {
+          const picked = sl.opts.filter((o, i) => m12.pick[`${sl.id}_${i}`]);
+          return picked.filter((o) => o.ok).length >= 2 && picked.every((o) => o.ok);
+        };
+        const renderM12 = () => {
+          const el = document.getElementById("m12-main");
+          if (!el) return;
+          const tabBtn = (id, label) => `<button type="button" data-m12tab="${id}" class="m12-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${m12.tab === id ? "bg-[#0f2942] text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"}">${label}</button>`;
+          let body = "";
+          if (m12.tab === "final") {
+            const allDone = SLOTS.every(slotDone);
+            body = `
+              <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs leading-relaxed space-y-1">
+                <div><strong>運営部長：</strong>「最終報告を聞こう。調べたことを、『空・雨・傘』で提言にまとめてくれ」</div>
+                <div>空（事実）➔ 雨（解釈）➔ 傘（打ち手）の順に、<strong>ふさわしい文を選んで</strong>提言を組み立てます。それぞれ、<strong>よい文を2つ以上</strong>選び、不適切な文は選ばないでください。選ぶとすぐ、理由が出ます。</div>
+              </div>
+              ${SLOTS.map((sl) => `
+                <div class="${sl.bg} border ${sl.bd} rounded-xl p-3 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-extrabold ${sl.tx} text-sm">${sl.title}</div>
+                    <span class="text-xs font-bold ${slotDone(sl) ? "text-emerald-700" : "text-slate-500"}">${slotDone(sl) ? "✅ そろいました" : "よい文を2つ以上"}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-600">${sl.guide}</div>
+                  ${sl.opts.map((o, i) => {
+                    const on = m12.pick[`${sl.id}_${i}`];
+                    return `<div class="rounded-lg border p-2 text-xs ${on ? (o.ok ? "border-emerald-300 bg-emerald-50" : "border-rose-300 bg-rose-50") : "border-slate-200 bg-white"}">
+                      <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" data-m12pick="${sl.id}_${i}" ${on ? "checked" : ""} class="mt-0.5"><span class="leading-relaxed">${o.t}</span></label>
+                      ${on ? `<div class="mt-1 pl-6 font-bold ${o.ok ? "text-emerald-900" : "text-rose-900"}">${o.ok ? "⭕ " : "💡 "}<span class="font-normal">${o.why}</span></div>` : ""}
+                    </div>`;
+                  }).join("")}
+                </div>`).join("")}
+              ${allDone ? `
+                <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3 space-y-2 text-xs">
+                  <div class="font-extrabold text-emerald-950">🎯 最終提言（案）</div>
+                  <pre class="whitespace-pre-wrap font-sans leading-relaxed text-slate-800 bg-white border border-emerald-200 rounded p-2.5">${composeFinal().replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>
+                  <button type="button" id="m12-btn-fill" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer">この文章を記録欄に入れる（自分の言葉に直して保存しましょう）</button>
+                </div>` : ""}`;
+          } else if (m12.tab === "secure") {
+            const done = CHECKS.filter((c) => m12.chk[c.id]).length;
+            const right = CHECKS.filter((c) => m12.chk[c.id] === (c.ok ? "ok" : "ng")).length;
+            body = `
+              <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs leading-relaxed">
+                <strong>運営部長：</strong>「公開する前に、データの扱いも確認しておいてくれ」。報告資料を共有するときの扱いを、<strong>「そのままやってよい」「やってはいけない」</strong>で判断します。守るのは、情報セキュリティの3要素（<strong>機密性・完全性・可用性</strong>）です。
+              </div>
+              ${CHECKS.map((c) => {
+                const pick = m12.chk[c.id];
+                const good = pick === (c.ok ? "ok" : "ng");
+                return `<div class="border rounded-lg p-2.5 text-xs space-y-1.5 ${pick ? (good ? "border-emerald-300 bg-emerald-50/60" : "border-rose-300 bg-rose-50/60") : "border-slate-200 bg-white"}">
+                  <div class="leading-relaxed"><span class="inline-block bg-slate-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded mr-1">${pick ? c.tag : "3要素のどれ？"}</span>${c.t}</div>
+                  <div class="flex gap-1.5">
+                    <button type="button" data-m12chk="${c.id}" data-pick="ok" class="m12-chk-btn px-2.5 py-1 rounded font-bold border ${pick === "ok" ? "bg-emerald-600 text-white border-emerald-600" : "bg-white border-slate-300 hover:bg-slate-50"}">そのままやってよい</button>
+                    <button type="button" data-m12chk="${c.id}" data-pick="ng" class="m12-chk-btn px-2.5 py-1 rounded font-bold border ${pick === "ng" ? "bg-rose-600 text-white border-rose-600" : "bg-white border-slate-300 hover:bg-slate-50"}">やってはいけない</button>
+                  </div>
+                  ${pick ? `<div class="font-bold ${good ? "text-emerald-900" : "text-rose-900"}">${good ? "⭕ その通りです" : "💡 もう一度考えてみましょう"}：<span class="font-normal">${good ? c.why : "3要素（機密性・完全性・可用性）のどれが損なわれるか、考えてみましょう。"}</span></div>` : ""}
+                </div>`;
+              }).join("")}
+              <div class="text-xs font-bold ${right === CHECKS.length ? "text-emerald-800" : "text-slate-600"}">${right === CHECKS.length ? "🎯 そろいました。公開前の確認は、「個人が特定されない」「見せる相手を限る」「数字を確かめる」「止まっても戻せる」の4つです。" : `進み具合：${done} / ${CHECKS.length} 項目を判断（⭕ ${right}）`}</div>
+              <details class="bg-white border border-slate-200 rounded-lg p-3 text-xs">
+                <summary class="font-bold cursor-pointer">🔐 データを送るときの暗号化：共通鍵と公開鍵の違い (p.168)</summary>
+                <div class="mt-2 space-y-2">
+                  <div class="flex gap-2">
+                    <button type="button" id="m12-btn-sym" class="px-3 py-1 rounded bg-white border font-bold">共通鍵暗号方式</button>
+                    <button type="button" id="m12-btn-pub" class="px-3 py-1 rounded bg-[#0f2942] text-white font-bold">公開鍵暗号方式</button>
+                  </div>
+                  <div id="m12-crypto-box" class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <strong>🔑 公開鍵暗号方式（p.168）：</strong><br>
+                    暗号鍵と復号鍵が<strong>異なる</strong>方式。公開された「暗号鍵（公開鍵）」でデータを暗号化し、受信者だけが持つ「<strong>復号鍵（秘密鍵）</strong>」で復号します。
+                  </div>
+                </div>
+              </details>`;
+          }
+          el.innerHTML = `
+            <div class="flex flex-wrap gap-1.5">
+              ${tabBtn("final", "① 最終提言（空・雨・傘）")}
+              ${tabBtn("secure", "② ⏱ 時間があれば：公開前のデータ確認（セキュリティ）")}
+            </div>
+            <div class="space-y-3">${body}</div>`;
+          el.querySelectorAll(".m12-tab-btn").forEach((b) => b.addEventListener("click", () => { m12.tab = b.dataset.m12tab; renderM12(); }));
+          el.querySelectorAll("[data-m12pick]").forEach((c) => c.addEventListener("change", () => { m12.pick[c.dataset.m12pick] = c.checked; renderM12(); }));
+          el.querySelectorAll(".m12-chk-btn").forEach((b) => b.addEventListener("click", () => { m12.chk[b.dataset.m12chk] = b.dataset.pick; renderM12(); }));
+          const fill = document.getElementById("m12-btn-fill");
+          if (fill) fill.addEventListener("click", () => {
+            const ta = document.getElementById(`lab-input-${m.id}`);
+            if (ta) { ta.value = composeFinal(); ta.rows = 8; ta.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          });
+          const sym = document.getElementById("m12-btn-sym"), pub = document.getElementById("m12-btn-pub");
+          if (sym) sym.addEventListener("click", () => {
+            document.getElementById("m12-crypto-box").innerHTML = "<strong>🔑 共通鍵暗号方式（p.168）：</strong><br>暗号鍵と復号鍵が<strong>同一</strong>である方式。送信者と受信者で1つの共通鍵を用意して暗号化・復号します（処理は高速ですが、鍵を安全に渡す方法が課題です）。";
+          });
+          if (pub) pub.addEventListener("click", () => {
+            document.getElementById("m12-crypto-box").innerHTML = "<strong>🔑 公開鍵暗号方式（p.168）：</strong><br>暗号鍵と復号鍵が<strong>異なる</strong>方式。暗号鍵（公開鍵）を公開し、復号鍵（秘密鍵）を厳重に管理することで、安全にやり取りできます。";
+          });
+        };
         box.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">🔐 ① 共通鍵 vs 公開鍵暗号シミュレーター (p.168)</h4>
-              <p class="text-xs text-slate-600">テーマパークのオンライン決済データを送信する際、「公開鍵暗号方式」ではどの鍵で暗号化し、どの鍵で復号するかボタンを押して確認しましょう。</p>
-              <div class="flex gap-2 text-xs">
-                <button type="button" id="m12-btn-sym" class="px-3 py-1 rounded bg-white border font-bold">共通鍵暗号方式</button>
-                <button type="button" id="m12-btn-pub" class="px-3 py-1 rounded bg-[#0f2942] text-white font-bold">公開鍵暗号方式</button>
-              </div>
-              <div id="m12-crypto-box" class="bg-white p-3 rounded-lg border border-slate-200 text-xs">
-                <strong>🔑 公開鍵暗号方式（p.168）：</strong><br>
-                暗号鍵と復号鍵が<strong>異なる</strong>方式。公開された「暗号鍵（公開鍵）」でデータを暗号化し、受信者（または管理者）だけが持つ「<strong>復号鍵（秘密鍵）</strong>」で復号します。
-              </div>
-            </div>
-
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">🎓 ② あなたの本日のDS検定 成長スコアカード</h4>
-              <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2 text-xs">
-                <div class="flex justify-between"><span>受講者名:</span><strong>${studentState.name || "未設定"} さん</strong></div>
-                <div class="flex justify-between"><span>導入4択 (Pre) 正答率:</span><strong class="text-sky-700">${s.prePct !== null ? s.prePct + "% (" + s.preCorrect + "/" + s.preTotal + ")" : "回答中"}</strong></div>
-                <div class="flex justify-between"><span>仕上げ類似4択 (Post) 正答率:</span><strong class="text-emerald-700 text-sm">${s.postPct !== null ? s.postPct + "% (" + s.postCorrect + "/" + s.postTotal + ")" : "回答中"}</strong></div>
-                <div class="text-[11px] text-slate-500 pt-1">すべてのモジュールでPre/Post問題に回答すると、1日の成長スコアが完成します！</div>
-              </div>
-            </div>
+          <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
+            <h4 class="text-sm font-extrabold text-slate-900">🏁 最終課題：調べたことを「空・雨・傘」の提言にまとめる ＆ 公開前のデータ確認</h4>
+            <div id="m12-main" class="space-y-3"></div>
           </div>
-          ${renderLabSaveBox(m, "1日の講義全体の振り返り・明日から実務で意識したいこと", "例：データを見る際はまず背景と定義、外れ値を確認し、空・雨・傘の論理で提案していきたい。")}
+          ${renderLabSaveBox(m, "", "")}
         `;
-        document.getElementById("m12-btn-sym").addEventListener("click", () => {
-          document.getElementById("m12-crypto-box").innerHTML = "<strong>🔑 共通鍵暗号方式（p.168）：</strong><br>暗号鍵と復号鍵が<strong>同一</strong>である方式。送信者と受信者で1つの共通鍵を用意して暗号化・復号します（処理は高速ですが、鍵の安全な受け渡しが課題になります）。";
-        });
-        document.getElementById("m12-btn-pub").addEventListener("click", () => {
-          document.getElementById("m12-crypto-box").innerHTML = "<strong>🔑 公開鍵暗号方式（p.168）：</strong><br>暗号鍵と復号鍵が<strong>異なる</strong>方式。暗号鍵（公開鍵）を公開し、復号鍵（秘密鍵）を厳重に管理することで安全にやり取りできます。";
-        });
+        renderM12();
         wireLabSaveBox(m, () => {
           const r = studentState.labResponses;
           const pick = (ids) => ids.map((id) => r[id]).filter(Boolean).join(" ／ ") || "（まだ記録がありません）";
           return `【空】${pick(["m2", "m4"])}\n【雨】${pick(["m6", "m8"])}\n【傘】${pick(["m10", "m11"])}`;
         });
+        return;
       }
     }
 
@@ -4598,7 +5161,7 @@
     // =========================================================================
     // 9. VIEW SWITCHING & EVENT LISTENERS
     // =========================================================================
-    const ALL_VIEWS = ["prologue-view", "student-module-view", "dataset-explorer-view", "instructor-dashboard-view", "case-note-view", "references-view"];
+    const ALL_VIEWS = ["prologue-view", "student-module-view", "dataset-explorer-view", "instructor-dashboard-view", "case-note-view", "references-view", "omake-view"];
     function hideAllViews() {
       ALL_VIEWS.forEach((id) => {
         const el = document.getElementById(id);
@@ -4877,6 +5440,86 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    const XLSX_SHEETS = [
+      ["wait_times_raw", "待ち時間（元データ：記録ミス・欠損あり）", "1行＝日付×アトラクション×時間帯"],
+      ["wait_times_clean", "待ち時間（記録ミス・欠損を整えたもの）", "wait_times_raw を整えたもの"],
+      ["survey_raw", "アンケート（元データ：個人情報の混入あり）", "1行＝来園者1名の回答"],
+      ["survey_clean", "アンケート（個人情報などを除いたもの）", "survey_raw を整えたもの"],
+      ["daily_ops", "日別運営記録", "1行＝営業日1日（2025年・2026年）"],
+      ["ride_events_sample", "搭乗イベントログ（抜粋）", "1行＝1人の1回の搭乗"],
+    ];
+    // Excel 1枚目の ER 図（セルで描く）。各表を「列名／キー」の箱にして、結合キーを矢印の行で結ぶ。
+    function buildErSheet() {
+      const T = {
+        daily_ops: ["date|PK（1日に1行）", "year", "day_of_week", "weather", "temperature_c", "is_weekend", "is_holiday", "event_flag", "park_visitors", "food_sales_yen_total", "downtime_count", "priority_pass_sold", "survey_channel"],
+        wait_times: ["record_id|PK", "date|FK → daily_ops.date", "day_of_week", "weather", "temperature_c", "is_weekend", "is_holiday", "event_flag", "park_visitors", "attraction|結合キー", "category", "hour|結合キー", "capacity_per_hour", "wait_time_min", "wait_standby_min", "priority_riders_pct", "downtime_flag", "satisfaction_1to5", "food_sales_yen"],
+        ride_events: ["event_id|PK", "date|結合キー（→ daily_ops / wait_times）", "hour|結合キー（→ wait_times）", "entered_queue_at", "boarded_at", "visitor_id", "attraction|結合キー（→ wait_times）", "lane", "actual_wait_min", "exit_rating"],
+        survey: ["response_id|PK", "date|FK → daily_ops.date", "channel", "age_group", "companion", "visit_type", "priority_pass", "overall_sat", "wait_sat", "food_sat", "would_return", "complaint_flag", "free_text", "email（rawのみ）"],
+      };
+      const NOTE = { daily_ops: "日別運営記録（wait_times_raw/clean と同じ列は日付から付く）", wait_times: "待ち時間（raw / clean シート）", ride_events: "搭乗イベントログ（ride_events_sample）", survey: "アンケート（raw / clean シート）" };
+      const rows = []; const set = (r, c, v) => { (rows[r] = rows[r] || [])[c] = v; };
+      set(0, 0, "ER図（データのつながり）"); set(1, 0, "各表を箱にして、同じ値でつながる列（結合キー）を矢印で結んでいます。1 ──< N は「1行に対して、相手の表の複数行」です。");
+      const box = (name, r0, c0) => {
+        set(r0, c0, "■ " + name); set(r0, c0 + 1, NOTE[name]);
+        T[name].forEach((x, i) => { const [col, key] = x.split("|"); set(r0 + 1 + i, c0, col); set(r0 + 1 + i, c0 + 1, key || ""); });
+        return r0 + 1 + T[name].length;
+      };
+      const R0 = 3;
+      const endDaily = box("daily_ops", R0, 0);
+      box("wait_times", R0, 3);
+      box("ride_events", R0, 6);
+      set(R0 + 2, 2, "1 ──< N");           // daily_ops.date ─ wait_times.date（wait_times の date 行）
+      set(R0 + 2, 5, "");
+      set(R0 + 2, 5, "1 ──< N");           // wait_times ─ ride_events（ride_events の date 行は R0+2）
+      set(R0 + 12, 5, "（date + hour + attraction でつなぐ）");
+      const S0 = endDaily + 3;
+      set(endDaily + 1, 0, "│ date  1 : N"); set(endDaily + 2, 0, "▼");
+      box("survey", S0, 0);
+      const L0 = S0 + T.survey.length + 3;
+      set(L0, 0, "つながり一覧（正式な外部キー制約ではなく、同じ値でつなぐ約束）");
+      [["daily_ops.date", "wait_times.date", "1 : N", "日付ごとの天気・来園者数を、待ち時間の各行に付ける"],
+       ["daily_ops.date", "survey.date", "1 : N", "日付ごとの天気を、アンケート回答に付ける（天気と満足度の関係）"],
+       ["wait_times (date, hour, attraction)", "ride_events (date, hour, attraction)", "1 : N", "集計した待ち時間を、搭乗1回ごとの記録に分解したもの"],
+       ["daily_ops.date", "ride_events.date", "1 : N", "日付で運営記録とつながる"],
+       ["survey ↔ ride_events", "（つなぐ列なし）", "—", "アンケートと搭乗ログは、来園者IDでつながりません（個人は特定できない）"]].forEach((x, i) => { x.forEach((v, c) => set(L0 + 2 + i, c, v)); });
+      ["親の表", "子の表", "関係", "意味"].forEach((v, c) => set(L0 + 1, c, v));
+      const ws = XLSX.utils.aoa_to_sheet(rows.map((r) => Array.from({ length: 8 }, (_, i) => (r && r[i] !== undefined ? r[i] : null))));
+      ws["!cols"] = [{ wch: 30 }, { wch: 40 }, { wch: 16 }, { wch: 24 }, { wch: 30 }, { wch: 34 }, { wch: 36 }, { wch: 34 }];
+      return ws;
+    }
+    async function downloadXlsx() {
+      const st = document.getElementById("xlsx-status");
+      const btn = document.getElementById("btn-xlsx-download");
+      btn.disabled = true; st.textContent = "Excel ファイルを作っています…";
+      try {
+        if (!window.XLSX) {
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = res; s.onerror = () => rej(new Error("Excel 作成部品を読み込めませんでした（ネットワークを確認してください）")); document.head.appendChild(s); });
+        }
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, buildErSheet(), "ER図");
+        const info = [["シート名", "内容", "1行の意味"]].concat(XLSX_SHEETS.map(([k, d, g]) => [k, d, g]));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(info), "説明");
+        XLSX_SHEETS.forEach(([k]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(PARK[k]), k));
+        XLSX.writeFile(wb, "park_training_data.xlsx", { compression: true });
+        st.textContent = "✓ park_training_data.xlsx を保存しました（先頭の「ER図」でデータのつながりを、次の「説明」で各シートの内容を確認できます）。";
+      } catch (e) { st.textContent = "⚠️ " + e.message; }
+      btn.disabled = false;
+    }
+
+    let omakeCur = null;
+    function showOmake(tab) {
+      hideAllViews();
+      document.getElementById("omake-view").classList.remove("hidden");
+      const t = tab || omakeCur || "sql";
+      const frame = document.getElementById("omake-frame");
+      if (omakeCur !== t) { omakeCur = t; frame.src = t + ".html?embed=1"; }
+      document.getElementById("omake-newtab").href = t + ".html";
+      document.querySelectorAll(".omake-tab-btn").forEach((b) => {
+        b.className = "omake-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer " + (b.dataset.omake === t ? "bg-[#0f2942] text-white" : "bg-slate-100 hover:bg-slate-200 text-slate-700");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function showInstructorView() {
       hideAllViews();
       document.getElementById("instructor-dashboard-view").classList.remove("hidden");
@@ -5029,32 +5672,11 @@
         if (e.key === "Enter") saveStudentName();
       });
 
-      // 3. Student Sync / Export Code Modal
-      document.getElementById("btn-open-sync-modal").addEventListener("click", () => {
-        const modal = document.getElementById("student-sync-modal");
-        document.getElementById("student-export-code").value = JSON.stringify(studentState);
-        document.getElementById("sync-copy-status").textContent = "";
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-      });
-      document.getElementById("btn-close-sync-modal").addEventListener("click", () => {
-        const modal = document.getElementById("student-sync-modal");
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      });
-      document.getElementById("btn-copy-sync-code").addEventListener("click", async () => {
-        const ta = document.getElementById("student-export-code");
-        ta.select();
-        try {
-          await navigator.clipboard.writeText(ta.value);
-        } catch (e) {
-          document.execCommand("copy");
-        }
-        document.getElementById("sync-copy-status").textContent = "✓ 回答コードをクリップボードにコピーしました！";
-      });
-      document.getElementById("btn-sync-now").addEventListener("click", async () => {
-        await syncToCloudServer();
-        document.getElementById("sync-copy-status").textContent = "✓ 最新データを保存・送信しました！";
+      // 3. ヘッダー「演習に戻る」：データ一覧・参考・プロローグから、いまのモジュールの演習へ戻る
+      document.getElementById("btn-back-to-exercise").addEventListener("click", () => {
+        showStudentView();
+        const sec = document.getElementById("step4-section");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
       // 4. Module Pager Buttons
@@ -5102,6 +5724,11 @@
         try { await navigator.clipboard.writeText(caseNoteText()); } catch (e) {}
       });
       document.getElementById("btn-close-dataset-view").addEventListener("click", showStudentView);
+      document.getElementById("btn-xlsx-download").addEventListener("click", downloadXlsx);
+      document.getElementById("btn-ds-to-sql").addEventListener("click", () => showOmake("sql"));
+      document.getElementById("btn-open-omake").addEventListener("click", () => showOmake());
+      document.getElementById("btn-close-omake").addEventListener("click", showStudentView);
+      document.querySelectorAll(".omake-tab-btn").forEach((b) => b.addEventListener("click", () => showOmake(b.dataset.omake)));
       ["exp-weather", "exp-category", "exp-clean", "exp-sv-year", "exp-sv-channel", "exp-sv-focus", "exp-ops-year", "exp-ops-weather", "exp-ev-attr", "exp-ev-lane"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener("change", renderDatasetExplorer);

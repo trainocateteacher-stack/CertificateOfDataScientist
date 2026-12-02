@@ -6,6 +6,9 @@
   <title>SQL Lab (第5章 p.152-157連動) | ビジネスパーソンのためのデータリテラシー入門</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/sql2.css?v=4">
+  <script>window.tailwind={config:{corePlugins:{preflight:false}}};</script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");var st=document.createElement("style");st.textContent="html.embed header,html.embed footer{display:none!important}";document.head.appendChild(st);}</script>
 </head>
 <body>
   <header>
@@ -13,13 +16,20 @@
     <h1>SQL Lab（ブラウザで動く SQLite：wait_times / survey / daily_ops / students / club）</h1>
     <nav>
       <a href="index.html">ホーム</a>
-      <a href="workbook.html">Excel風操作 (第3・4章)</a>
       <a href="quiz.html">章別確認問題 (第1〜5章)</a>
       <a href="sql.html" class="active">SQL Lab (第5章)</a>
       <a href="python.html">Python補助・標本体験 (第4・5章)</a>
     </nav>
   </header>
   <main>
+    <section class="panel">
+      <h2>🛠 SQL をクリックでつくる（入門）</h2>
+      <p style="margin-top:0;font-size:13px;color:var(--muted);">まだ SQL に慣れていない人向け。表・列・絞り込みを選ぶと SQL ができます。「SQL欄に入れる」で下の入力欄に送って、自分で書き足せます。</p>
+      <p style="margin:0 0 8px;"><button id="dl-sqlite" type="button" class="secondary">💾 SQLite ファイルをダウンロード（データ取り込み済み）</button> <span id="dl-note" style="font-size:12px;color:var(--muted);">DB Browser for SQLite など、SQLite を開けるアプリで使えます（wait_times / survey / daily_ops / students / club）。</span></p>
+      <details open><summary style="cursor:pointer;font-weight:bold;">開く／閉じる</summary>
+        <div id="sql-builder-box" style="margin-top:8px;">読み込んでいます…</div>
+      </details>
+    </section>
     <section class="panel">
       <h2>SQL を書いて実行する</h2>
       <p style="margin-top:0;font-size:13px;color:var(--muted);">本物のデータベース（SQLite）がブラウザの中で動いています。SELECT・WHERE・GROUP BY・ORDER BY・JOIN・CASE・INSERT・UPDATE・DELETE など、ふつうの SQL がそのまま使えます。テーブルを変えても「初期状態にリセット」で元に戻ります。</p>
@@ -44,5 +54,25 @@
   <script src="assets/data.js?v=4" defer></script>
   <script src="assets/sqldb.js?v=4" defer></script>
   <script src="assets/sql2.js?v=4" defer></script>
+  <script src="assets/sqlbuilder.js?v=2" defer></script>
+  <script defer>
+    window.addEventListener("load", function () {
+      var box = document.getElementById("sql-builder-box");
+      ParkSQL.open().then(function (c) {
+        document.getElementById("dl-sqlite").onclick = function () {
+          var fresh = ParkSQL.build(c.SQL, c.park);
+          var blob = new Blob([fresh.export()], { type: "application/x-sqlite3" });
+          fresh.close();
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "park_training.sqlite";
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          document.getElementById("dl-note").textContent = "✓ park_training.sqlite を保存しました。";
+        };
+        SqlBuilder.mount(box, c, ParkSQL, { onUse: function (sql) {
+          var ta = document.getElementById("sql"); ta.value = sql; ta.focus();
+          ta.scrollIntoView({ behavior: "smooth", block: "center" });
+        } });
+      }).catch(function (e) { box.textContent = "⚠️ 読み込めませんでした：" + e.message; });
+    });
+  </script>
 </body>
 </html>

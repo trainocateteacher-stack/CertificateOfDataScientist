@@ -967,8 +967,8 @@
             body: "① <strong>質的データの数値化（p.88）</strong>：Labelエンコーディング（0,1,2,3）と <strong>One-Hotエンコーディング（ダミー変数化：1,0,0,0）</strong><br>② <strong>量的データの離散化（p.89）</strong>：細かい年齢（20, 26, 27歳…）を「20代、30代…」の質的データへまとめる<br>③ <strong>スケーリング（p.90）</strong>：<strong>標準化（z変換：平均0、標準偏差1）</strong>と <strong>正規化（主に0〜1の範囲に変換）</strong><br>④ <strong>外れ値・異常値・欠損値（p.91）</strong>：平均から<strong>標準偏差の3倍（3σ）以上</strong>離れた値は外れ値と判断されることが多い。"
           }
         ],
-        caseMemo: { from: "先輩データサイエンティスト", text: "モジュール6で全体の傾向が見えてきたね。次は平均や標準偏差でばらつきを数値化しよう。元データには極端な値も0分も空欄もある。消す前に、それぞれ何が起きた記録なのかを確かめてから。" },
-        record: { tag: null, prompt: "除外・補完・そのまま残すと決めたデータと、その根拠を書いてください", placeholder: "例：（どの記録を）△△と判断したので、□□した。理由は…" },
+        caseMemo: { from: "先輩データサイエンティスト", text: "部長の見立て『待ち時間が延びたから満足度が下がった』を、今度は数字で確かめよう。グラフで『少し延びた』に見えても、ふだんのばらつきと比べないと、どれくらいの変化かは言えない。それに元データには極端な値も0分も空欄もある。平均を出す前に、何が起きた記録かを確かめてから。" },
+        record: { tag: "雨", prompt: "部長の見立て（待ち時間が延びた）について、数字で分かったことを書いてください。平均を出す前に除外・補完・そのまま残したデータと、その根拠も添えてください", placeholder: "例：（どの記録を）△△と判断して□□した。そのうえで、公式待ち時間は…、一般列は…（ばらつきと比べると…）" },
         labType: "m7_stats_and_scaling",
         postQuiz: {
           q: "【類似4択リベンジ】テーマパークの2つのアトラクションで、どちらも本日の待ち時間が「60分」だった。Sky Coasterは「平均50分・標準偏差5分」、Magic Castleは「平均50分・標準偏差20分」であるとき、普段と比べてどちらがより異常に混雑していると言えるか（偏差値・標準化の観点）？（p.86, p.90）",
@@ -2844,7 +2844,13 @@
         const isP60 = (r) => r.channel === "paper" && r.age_group === "60代以上";
         const naP60 = naRate(isP60), naOther = naRate((r) => !isP60(r));
 
-        const state = { tab: "stats", xVal: 50, distMode: "park", attrA: "Ocean Theater", attrB: "Sky Coaster", scaleMode: "raw", outlierChecked: false, encMode: "raw", discMode: "raw" };
+        const state = { tab: "stats", xVal: 50, distMode: "park", attrA: "Ocean Theater", attrB: "Sky Coaster", scaleMode: "raw", outlierChecked: false, encMode: "raw", discMode: "raw", sigmaShown: false };
+        // ④ 部長の見立て：2026年の月別の待ち時間（clean版・運休を除く）
+        const waitByMonth = ["2026-04", "2026-05", "2026-06"].map((ym) => {
+          const rows = PARK.wait_times_clean.filter((r) => r.date.startsWith(ym) && r.downtime_flag === 0);
+          const off = ParkData.num(rows.map((r) => r.wait_time_min)), stb = ParkData.num(rows.map((r) => r.wait_standby_min));
+          return { ym, n: rows.length, offMu: ParkData.mean(off), offSd: ParkData.std(off), stbMu: ParkData.mean(stb), stbSd: ParkData.std(stb) };
+        });
 
         const renderM7 = () => {
           const tabBtn = (id, label) => `
@@ -3166,6 +3172,49 @@
                   </div>
                 </div>
               </div>`;
+          } else if (state.tab === "boss") {
+            const base = waitByMonth[0];
+            const sig = (v, mu, sd) => { const z = (v - mu) / sd; return `${z >= 0 ? "+" : ""}${ParkData.fmt(v - mu, 1)}分（${z >= 0 ? "+" : ""}${ParkData.fmt(z, 2)}σ）`; };
+            const rows = waitByMonth.map((w) => `<tr class="even:bg-slate-50">
+                <td class="p-1.5 font-bold">${Number(w.ym.slice(5))}月</td>
+                <td class="p-1.5">${ParkData.fmt(w.offMu, 1)}分 <span class="text-slate-500">（σ ${ParkData.fmt(w.offSd, 1)}）</span></td>
+                <td class="p-1.5">${ParkData.fmt(w.stbMu, 1)}分 <span class="text-slate-500">（σ ${ParkData.fmt(w.stbSd, 1)}）</span></td>
+                ${state.sigmaShown ? `<td class="p-1.5 bg-sky-50">${sig(w.offMu, base.offMu, base.offSd)}</td><td class="p-1.5 bg-sky-50">${sig(w.stbMu, base.stbMu, base.stbSd)}</td>` : ""}
+              </tr>`).join("");
+            bodyHtml = `
+              <div class="space-y-3 text-xs">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 leading-relaxed">
+                  <strong class="text-amber-950">🧑‍💼 部長の見立て：</strong>「待ち時間が延びたせいで、満足度が下がったのでは」<br>
+                  M6のグラフでは「少し延びたかも」としか言えませんでした。①〜③で点検・加工したデータで、どれくらい延びたのかを数字で確かめます（p.84-86, p.90）。
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                  <strong class="text-slate-900">📋 月別の待ち時間（2026年・clean版・運休を除く）</strong>
+                  <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                    <table class="w-full text-[11px] text-left border-collapse">
+                      <thead class="bg-slate-800 text-white"><tr>
+                        <th class="p-1.5">月</th><th class="p-1.5">公式発表の平均（wait_time_min）</th><th class="p-1.5">一般列の平均（wait_standby_min）</th>
+                        ${state.sigmaShown ? `<th class="p-1.5">公式：4月との差</th><th class="p-1.5">一般列：4月との差</th>` : ""}
+                      </tr></thead>
+                      <tbody class="divide-y divide-slate-200">${rows}</tbody>
+                    </table>
+                  </div>
+                  <div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 leading-relaxed">
+                    <strong>🤔 考えてみよう</strong>
+                    <ol class="list-decimal pl-4 space-y-0.5">
+                      <li>公式発表の待ち時間は、4月から6月で何分延びましたか？ それは、ふだんのばらつき（σ）と比べて大きいでしょうか？</li>
+                      <li>一般列の待ち時間はどうでしょうか？</li>
+                      <li>「待ち時間が延びた」と部長に報告するなら、どの数字を、どう言いますか？</li>
+                    </ol>
+                  </div>
+                  <button type="button" id="m7-btn-sigma" class="px-3 py-1.5 rounded-lg bg-[#0f2942] hover:bg-slate-800 text-white font-bold cursor-pointer">
+                    ${state.sigmaShown ? "▲ 差の列を隠す" : "📐 4月との差を、4月の標準偏差（σ）で割って比べる"}
+                  </button>
+                  ${state.sigmaShown ? `<details class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-950">
+                    <summary class="font-bold cursor-pointer">考えたら開く：先輩の見立て</summary>
+                    <div class="mt-1.5 leading-relaxed">「何分延びたか」だけでは大きさが分かりません。ふだんのばらつきで割ると（標準化・z変換、p.90）、変化の大きさを同じ物差しで比べられます。公式発表と一般列で、延び方が同じかどうかを確かめましょう。ただし、待ち時間が延びたことと満足度が下がったことが、本当につながっているかは、まだ確かめていません。満足度の低下がたまたまのぶれではないかは、次のM8で確かめます。</div>
+                  </details>` : ""}
+                </div>
+              </div>`;
           } else {
             const sampleRows = [
               { id: 1, date: "2026-04-01", weather: "sunny",  wait: 45 },
@@ -3242,6 +3291,7 @@
                   ${tabBtn("stats", "① 代表値・ばらつき・偏差値 (p.83-86)")}
                   ${tabBtn("scale", "② スケーリング・外れ値/異常値 (p.90-91)")}
                   ${tabBtn("enc",   "③ 数値化・離散化 (p.88-89)")}
+                  ${tabBtn("boss",  "④ 部長の見立てを数字で確かめる (p.84-90)")}
                 </div>
               </div>
               ${bodyHtml}
@@ -3269,13 +3319,16 @@
           });
           const btnOutCheck = document.getElementById("m7-btn-check-outlier");
           if (btnOutCheck) btnOutCheck.addEventListener("click", () => { state.outlierChecked = !state.outlierChecked; renderM7(); });
+          const btnSigma = document.getElementById("m7-btn-sigma");
+          if (btnSigma) btnSigma.addEventListener("click", () => { state.sigmaShown = !state.sigmaShown; renderM7(); });
           box.querySelectorAll(".m7-enc-btn").forEach((b) => {
             b.addEventListener("click", () => { state.encMode = b.dataset.enc; renderM7(); });
           });
           box.querySelectorAll(".m7-disc-btn").forEach((b) => {
             b.addEventListener("click", () => { state.discMode = b.dataset.disc; renderM7(); });
           });
-          wireLabSaveBox(m, () => `${outlier.date} の ${outlier.attraction} は240分の記録の誤りと判断（平均+3σの${ParkData.fmt(limit3s)}分を大きく超過）で平均・標準偏差が大きく動くため除外し、中央値も確認する。満足度の未回答は紙の60代以上で${ParkData.fmt(naP60 * 100)}%と偏っているので、そのまま消すと高年代の声が小さくなる。`);
+          const [w4, , w6] = waitByMonth;
+          wireLabSaveBox(m, () => `公式発表の待ち時間は4月${ParkData.fmt(w4.offMu, 1)}分→6月${ParkData.fmt(w6.offMu, 1)}分で、4月のばらつき（σ${ParkData.fmt(w4.offSd, 1)}分）の${ParkData.fmt((w6.offMu - w4.offMu) / w4.offSd, 2)}倍しか動いていない。一般列は${ParkData.fmt(w4.stbMu, 1)}分→${ParkData.fmt(w6.stbMu, 1)}分で${ParkData.fmt((w6.stbMu - w4.stbMu) / w4.stbSd, 2)}σ。延びたのは一般列のほう。満足度との関係はまだ確かめていない。前処理：${outlier.date} の ${outlier.attraction} は240分の記録の誤りと判断（平均+3σの${ParkData.fmt(limit3s)}分を大きく超過）で平均・標準偏差が大きく動くため除外し、中央値も確認する。満足度の未回答は紙の60代以上で${ParkData.fmt(naP60 * 100)}%と偏っているので、そのまま消すと高年代の声が小さくなる。`);
           renderMath(box);
         };
 

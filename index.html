@@ -678,7 +678,7 @@
             body: "DS検定リテラシーレベルは4段階のスキルレベルのうち<strong>「★ アシスタントデータサイエンティスト（見習いレベル：プロジェクトの担当テーマに対応できる）」</strong>を対象としています。<br>スキルチェックリスト ver5.00（計650項目）の内訳：<br>① <strong>ビジネス力（159個）</strong>：行動規範、論理的思考、課題の定義、契約・権利保護など<br>② <strong>データサイエンス力（309個）</strong>：数学的理解、データ準備、データ可視化、モデル化など<br>③ <strong>データエンジニアリング力（182個）</strong>：環境構築、データ収集・蓄積・加工、SQL/プログラミング、ITセキュリティなど"
           }
         ],
-        caseMemo: { from: "運営部長", text: "着任おめでとう。さっそくだが、アンケートの満足度が4月から6月で下がっている。待ち時間のせいだと思うので、対策を提言してほしい。" },
+        caseMemo: { from: "運営部長", text: "さっそく本題だ。アンケートの満足度が4月から6月で下がっている。待ち時間のせいだと思うので、対策を提言してほしい。" },
         record: null,
         labType: "m1_skill_sorter",
         postQuiz: {
@@ -748,7 +748,7 @@
         id: "m3",
         code: "Module 3",
         chapter: "第2章 社会におけるデータ・AI利活用（後半）",
-        slides: "p.28 - p.33, p.61 - p.62",
+        slides: "p.28 - p.33, p.62",
         duration: "25分 (10:50-11:15)",
         title: "個人情報保護法・GDPR・AI社会原則とデータ倫理",
         goal: "顧客のアクセスログや行動データを活用する際の法規制（個人情報保護法・GDPR・CCPA）、匿名加工情報、AI社会原則を正しく判断できる。",
@@ -766,7 +766,7 @@
         },
         slidePoints: [
           {
-            page: "p.29 - p.30, p.61 - p.62",
+            page: "p.29 - p.30, p.62",
             title: "データ・AIを扱う上での法規制とAI社会原則",
             body: "・<strong>国内外の法規制（p.29, p.62）</strong>：改正個人情報保護法（日本・2022年）、<strong>GDPR</strong>（EU一般データ保護規則・2018年）、<strong>CCPA</strong>（カリフォルニア州消費者プライバシー法・2020年）<br>・<strong>AI社会原則（p.29）</strong>：公平性、説明責任、透明性、人間中心の判断<br>・<strong>先進技術と倫理の論点（p.30）</strong>：自動運転事故の責任、防犯カメラとプライバシー、購買・行動ログの扱い、生成AI創作物の権利"
           }
@@ -846,16 +846,16 @@
         title: "MECE・データ入手後の姿勢・契約形態（請負/準委任）・データ不正",
         goal: "漏れなくダブりない分類（MECE）、データ受領時の確認プロセス、AI開発に適したアジャイル・準委任契約、一次情報とデータ不正3類型（捏造・改ざん・盗用）を判断できる。",
         preQuiz: {
-          q: "【導入4択（スライド p.64 練習問題1）】あなたはデータサイエンティストとして、新商品の営業支援を行うためのプロジェクトに参画した。商品開発部よりいくつかのデータを受け取ったとき、次に行うべき行動として「適切でないもの」はどれか？",
+          q: "マーケティング課から、退園時アンケートの回答データと設問票を受け取りました。待ち時間の記録（施設×時間帯で1行）とアンケート（来園者1人で1行）を使って満足度の低下を調べます。次に行う行動として「適切でないもの」はどれでしょうか？",
           options: [
-            "1. 受け取ったデータを結合し、分析を進める",
-            "2. 営業支援として何ができるか、営業部の社員にヒアリングする",
-            "3. 顧客への営業活動から、納品・請求までの業務プロセスを確認する",
-            "4. 受け取ったデータがどのようなものか内容を確認し、必要に応じて社内でヒアリングする"
+            "1. 受け取った2つの表を日付でそのまま結合し、すぐに集計を始める",
+            "2. アンケートを何に使う予定か、マーケティング課に目的を聞く",
+            "3. アンケートをいつ・どこで・どの方法で回収しているか、運用の流れを確認する",
+            "4. 各列が何を表すか設問票と照らし合わせ、分からない点は担当者に確認する"
           ],
           answer: 0,
-          hookTitle: "データを受け取って「いきなり結合・集計を始める」のが一番危険です！",
-          hookText: "現場で最も多い失敗が、ビジネス目的や業務プロセス、各データの定義を確認しないまま『とりあえず手元のデータを結合して分析を始めてしまうこと（選択肢1）』です（スライド p.64, p.174 正解：1）。また、アンケート設計では『MECE（漏れなく・ダブりなく）』になっているかが極めて重要です。"
+          hookTitle: "データを受け取って「いきなり結合・集計を始める」のが一番危険",
+          hookText: "待ち時間は「施設×時間帯」、アンケートは「来園者1人」が1行です。1行が何を表すか（粒度）や、設問・回収方法を確かめないまま結合すると、同じ人を何度も数えたり、意味の違う数字を混ぜたりします。まずは目的・業務の流れ・データの定義を確認しましょう。設問そのものが<strong>MECE（漏れなく・ダブりなく）</strong>になっているかも、このモジュールで点検します。"
         },
         slidePoints: [
           {
@@ -881,7 +881,7 @@
             "4. 「生年月日」「性別」「未既婚」「年代」"
           ],
           answer: 2,
-          explanation: "正解は3です。「おすすめするブランド」と「おすすめしないブランド」は互いに重複せず（Exclusive）、対象ブランド全体を二分するためMECEを意識した対比になっています（他の選択肢は「都道府県と地域」「生年月日と年代」など同じ属性が重複しています。スライド p.64, p.174 正解：3）。"
+          explanation: "正解は3です。「おすすめするブランド」と「おすすめしないブランド」は互いに重複せず（Exclusive）、対象ブランド全体を二分するためMECEを意識した対比になっています（他の選択肢は「都道府県と地域」「生年月日と年代」など同じ属性が重複しています。スライド p.53, p.64）。"
         }
       },
 
@@ -918,8 +918,8 @@
             body: "・<strong>ヒストグラム（p.78）</strong>：区間（ビン）ごとの度数分布。区間幅の設定（10分幅 vs 5分幅）で見える情報が変わる。<br>・<strong>クロス集計表（p.79）</strong>：2つのカテゴリ因子（例：天気 × 分類）を掛け合わせて平均や件数を集計。<br>・<strong>箱ひげ図（p.80）</strong>：最小値・<strong>第1四分位数(Q1)</strong>・<strong>中央値</strong>・<strong>第3四分位数(Q3)</strong>・最大値・外れ値で散らばりを表現。<br>・<strong>散布図と相関係数 r（p.81-82）</strong>：2変数の関係をプロット。相関係数 r は <strong>-1 〜 +1</strong> の範囲をとり、+1 に近いほど強い正の相関、-1 に近いほど強い負の相関、0 に近いほど無相関。"
           }
         ],
-        caseMemo: { from: "先輩データサイエンティスト", text: "ここからは、いよいよテーマパークの実データを使って『2026年4〜6月に退園時アンケートの総合満足度が下がった原因』を確かめていこう。いきなり結論を決めつけず、まずはグラフや表でデータ全体を眺めるのが鉄則だ。『どの層・どの回答方法の満足度が下がっているのか』『待ち時間や天候は2025年（前年）と比べてどう違うのか』を、4つの可視化手法で順番に見ていこう。" },
-        record: { tag: "雨", prompt: "グラフで見えた「満足度が下がった理由の候補」を書いてください", placeholder: "例：6月は回答方法が… ／ 一般列の待ち時間が… ／ 雨の日は…" },
+        caseMemo: { from: "先輩データサイエンティスト", text: "ここからは、いよいよテーマパークの実データを使って『2026年4〜6月に退園時アンケートの総合満足度が下がった原因』を確かめていこう。いきなり結論を決めつけず、まずはグラフや表でデータ全体を眺めるのが鉄則だ。午前のWHYの並び立てで挙げた候補を、満足度は『いつ・誰の・どんな条件で』下がったのかという目で、4つの可視化手法で順番に確かめていこう。" },
+        record: { tag: "雨", prompt: "グラフや表で見えた「満足度が下がった理由の候補」を、根拠にした表・グラフと一緒に書いてください", placeholder: "例：（どの表で）○○を見ると、△△のとき満足度が…" },
         labType: "m6_four_charts",
         postQuiz: {
           q: "【理解度チェック（第4章 練習問題2）】2変数または3変数のデータの分布（関係性）を把握するために利用する可視化表現として適切なものはどれか？",
@@ -967,8 +967,8 @@
             body: "① <strong>質的データの数値化（p.88）</strong>：Labelエンコーディング（0,1,2,3）と <strong>One-Hotエンコーディング（ダミー変数化：1,0,0,0）</strong><br>② <strong>量的データの離散化（p.89）</strong>：細かい年齢（20, 26, 27歳…）を「20代、30代…」の質的データへまとめる<br>③ <strong>スケーリング（p.90）</strong>：<strong>標準化（z変換：平均0、標準偏差1）</strong>と <strong>正規化（主に0〜1の範囲に変換）</strong><br>④ <strong>外れ値・異常値・欠損値（p.91）</strong>：平均から<strong>標準偏差の3倍（3σ）以上</strong>離れた値は外れ値と判断されることが多い。"
           }
         ],
-        caseMemo: { from: "先輩データサイエンティスト", text: "モジュール6で全体の傾向が見えてきたね。次は平均や標準偏差でばらつきを数値化して、記録ミス（240分）や欠損をどう加工すべきか整理しよう。" },
-        record: { tag: null, prompt: "除外・補完したデータと、その根拠を書いてください", placeholder: "例：240分は… ／ 満足度の欠損は…" },
+        caseMemo: { from: "先輩データサイエンティスト", text: "モジュール6で全体の傾向が見えてきたね。次は平均や標準偏差でばらつきを数値化しよう。元データには極端な値も0分も空欄もある。消す前に、それぞれ何が起きた記録なのかを確かめてから。" },
+        record: { tag: null, prompt: "除外・補完・そのまま残すと決めたデータと、その根拠を書いてください", placeholder: "例：（どの記録を）△△と判断したので、□□した。理由は…" },
         labType: "m7_stats_and_scaling",
         postQuiz: {
           q: "【類似4択リベンジ】テーマパークの2つのアトラクションで、どちらも本日の待ち時間が「60分」だった。Sky Coasterは「平均50分・標準偏差5分」、Magic Castleは「平均50分・標準偏差20分」であるとき、普段と比べてどちらがより異常に混雑していると言えるか（偏差値・標準化の観点）？（p.86, p.90）",
@@ -1760,11 +1760,12 @@
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <label for="lab-input-${m.id}" class="text-xs font-extrabold text-slate-800">✍️ 案件ノートに記録：${promptLabel}</label>
-            <button type="button" id="btn-lab-autofill-${m.id}" class="text-xs bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 font-bold px-2.5 py-1 rounded">
-              💡 現在の操作結果から下書きを自動入力
+            <button type="button" id="btn-lab-autofill-${m.id}" ${savedText ? "" : "disabled"} title="自分の記録を保存すると見られます" class="text-xs bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 font-bold px-2.5 py-1 rounded disabled:opacity-40 disabled:cursor-not-allowed">
+              💡 先輩の記録例と比べる
             </button>
           </div>
           <textarea id="lab-input-${m.id}" rows="2" placeholder="${placeholder}" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs bg-white">${savedText}</textarea>
+          <div id="lab-example-${m.id}" class="hidden bg-sky-50 border border-sky-200 rounded-lg p-2.5 text-xs text-slate-800"></div>
           <div class="flex items-center justify-between">
             <span id="lab-save-msg-${m.id}" class="text-xs font-bold text-emerald-700">${savedText ? "✓ 記録済み" : ""}</span>
             <button type="button" id="btn-lab-save-${m.id}" class="bg-[#1677a8] hover:bg-[#125e85] text-white text-xs font-bold px-4 py-1.5 rounded-lg">
@@ -1786,17 +1787,24 @@
         badgeEl.innerHTML = `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 演習記録済</span>`;
       }
 
-      if (autoBtn && inputEl) {
+      // 記録例は答えになるので、自分の記録を保存してから、入力欄とは別の枠に見せる
+      const exampleEl = document.getElementById(`lab-example-${m.id}`);
+      if (autoBtn && exampleEl) {
         autoBtn.addEventListener("click", () => {
-          inputEl.value = defaultTextFn();
+          exampleEl.innerHTML = `<strong class="text-sky-900">先輩の記録例：</strong>${defaultTextFn()}<br><span class="text-slate-500">自分の記録と比べて、足りない根拠（どの表・グラフで見たか）があれば書き足しましょう。</span>`;
+          exampleEl.classList.remove("hidden");
         });
       }
       if (saveBtn && inputEl) {
         saveBtn.addEventListener("click", () => {
-          const val = inputEl.value.trim() || defaultTextFn();
-          inputEl.value = val;
+          const val = inputEl.value.trim();
+          if (!val) {
+            if (msgEl) msgEl.innerHTML = `<span class="text-rose-700">まず自分の言葉で書いてから保存しましょう。</span>`;
+            return;
+          }
           studentState.labResponses[m.id] = val;
           saveLocalState();
+          if (autoBtn) autoBtn.disabled = false;
           if (msgEl) msgEl.textContent = "✓ 演習結果を保存しました！";
           if (badgeEl) badgeEl.innerHTML = `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 演習記録済</span>`;
           renderTimetableNav();
@@ -1880,10 +1888,10 @@
         const rAll = ParkData.pearson(fx, wy), rPart = ParkData.partialR(fx, wy, vz);
         const q1 = ParkData.quantile(vz, 1 / 3), q2 = ParkData.quantile(vz, 2 / 3);
         const xMin = Math.min(...fx), xMax = Math.max(...fx), yMin = Math.min(...wy), yMax = Math.max(...wy);
-        const monthly = ["04", "05", "06"].map((mm) => ({
-          label: `${Number(mm)}月`,
-          val: ParkData.mean(PARK.survey_raw.filter((r) => r.date.startsWith(`2026-${mm}`)).map((r) => r.overall_sat)),
-        }));
+        const monthly = ["04", "05", "06"].map((mm) => {
+          const sats = PARK.survey_raw.filter((r) => r.date.startsWith(`2026-${mm}`)).map((r) => r.overall_sat).filter((v) => v !== null);
+          return { label: `${Number(mm)}月`, val: ParkData.mean(sats), n: sats.length };
+        });
 
         box.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1910,6 +1918,7 @@
               <p class="text-xs text-slate-600">アンケートの総合満足度（1〜5）の月平均です。縦軸の最小値を 3.4 から 1 に戻すと、印象はどう変わりますか？</p>
               <input id="m2-axis-slider" type="range" min="1" max="3.4" step="0.2" value="3.4" class="w-full">
               <div id="m2-bar-box" class="bg-white border border-slate-200 rounded-lg p-3 h-56 flex items-end justify-around gap-4"></div>
+              <p id="m2-bar-caption" class="text-xs font-bold text-slate-700"></p>
             </div>
           </div>
         `;
@@ -1961,8 +1970,13 @@
             return `<div class="flex flex-col items-center justify-end h-full w-16">
                 <span class="text-[11px] font-extrabold text-slate-700 mb-1">${ParkData.fmt(d.val, 2)}</span>
                 <div class="w-12 bg-orange-400 rounded-t transition-all" style="height:${hPct}%"></div>
-                <span class="text-[11px] font-bold text-slate-600 mt-1">${d.label}</span></div>`;
+                <span class="text-[11px] font-bold text-slate-600 mt-1">${d.label}</span>
+                <span class="text-[10px] text-slate-500">${d.n.toLocaleString()}件</span></div>`;
           }).join("");
+          // 縦軸を戻しても「下がったこと」自体は事実。差の大きさと、比べている相手を確かめる問いを残す
+          document.getElementById("m2-bar-caption").innerHTML = minVal <= 1
+            ? `👀 差は小さく見えるようになりましたが、${monthly[0].label}→${monthly[2].label}で ${ParkData.fmt(monthly[0].val - monthly[2].val, 2)} 下がっていること自体は事実です。棒の下の<strong>回答件数</strong>も見比べてみましょう。どの月も同じような人たちが答えているでしょうか？（午後の Module 6 で確かめます）`
+            : `👀 縦軸が ${minVal.toFixed(1)} から始まっています。スライダーを左へ動かして、縦軸を尺度の最小値 1 に戻してみましょう。`;
         };
 
         document.getElementById("btn-m2-stratify").addEventListener("click", () => {
@@ -1978,7 +1992,7 @@
       // ---- M3 Lab: Privacy / GDPR / AI Ethics Judge ----
       if (m.labType === "m3_ethics_judge") {
         const cases = [
-          { id: "c1", title: "ケース1：パーク公式アプリのGPS移動履歴を、個人IDを削除し復元不可能な統計・匿名加工情報にした上で混雑分析に利用する", ans: "ok", exp: "⭕ 適切です（p.29, p.32）。個人を特定できないよう適切に匿名加工した上での分析活用は適法です。" },
+          { id: "c1", title: "ケース1：パーク公式アプリのGPS移動履歴を「エリア×30分ごとの人数」に集計し（一人ひとりの移動の記録は含めない）、混雑分析に利用する", ans: "ok", exp: "⭕ 適切です（p.29）。特定の個人と結び付かない統計情報にして使う例です。なお、氏名やIDを消しただけのデータは、法令上の「匿名加工情報」とは限りません。匿名加工情報には、作り方の基準や公表などのルールがあります。" },
           { id: "c2", title: "ケース2：EU在住の観光客がオンラインチケットを購入した際の個人データを、同意やGDPR対応なしで第三者へ販売する", ans: "ng", exp: "❌ 不適切（違法）です（p.29, p.62）。国境をまたぐデータ活用ではGDPR（EU一般データ保護規則）やCCPA等の遵守が必須です。" },
           { id: "c3", title: "ケース3：AIによる入園ゲート顔認証システムで、特定の人種や年齢層だけエラー率が高い状態を放置して運用を続ける", ans: "ng", exp: "❌ 不適切です（p.29）。AI社会原則の「公平性」「透明性」「人間中心の判断」に反します。" }
         ];
@@ -2030,7 +2044,7 @@
         return;
       }
 
-      // ---- M4 Lab: スライド p.42・p.47・p.48・p.50 の図と完全連動する4タブ演習 ----
+      // ---- M4 Lab: スライド p.42・p.47〜p.50 の図と連動する5タブ演習 ----
       if (m.labType === "m4_kpi_and_sru") {
         const ddSteps = [
           { id: "hyp",  num: "②", title: "課題・仮説",   ans: "hyp",  cls: "bg-sky-50 border-sky-300",       exp: "目的に対して「何が満足度を下げているのか」の仮説を立てます（p.42）。" },
@@ -2047,16 +2061,16 @@
         ];
         const kpiChoices = [
           { val: "", label: "-- 当てはまる指標を選択 --" },
-          { val: "unit", label: "客単価（チケット・売店等）" },
-          { val: "repeat", label: "平均来園回数（リピート）" },
-          { val: "temp", label: "当日の平均気温（掛け算の要素ではない）" },
-          { val: "comm", label: "スタッフの通勤時間（無関係）" }
+          { val: "unit", label: "客単価（チケット・売店などの1人あたり支払い）" },
+          { val: "repeat", label: "平均来園回数（1人が期間中に来る回数）" },
+          { val: "wait", label: "平均待ち時間" },
+          { val: "resp", label: "アンケートの回答数" }
         ];
         const f5Spots = [
           { id: "new",   pos: "md:col-start-2 md:row-start-1", title: "上：新規参入者",       ans: "new",   hint: "近隣に新しい大型レジャー施設が開業する脅威" },
           { id: "supp",  pos: "md:col-start-1 md:row-start-2", title: "左：売り手の交渉力",   ans: "supp",  hint: "人気キャラクター版権元や遊具メーカーの値上げ" },
           { id: "rival", pos: "md:col-start-2 md:row-start-2", title: "中央：業界内での競争", ans: "rival", hint: "既存の大手テーマパーク同士の集客・価格競争" },
-          { id: "buyer", pos: "md:col-start-3 md:row-start-2", title: "右：買い手の交渉力",   ans: "buyer", hint: "SNS口コミで比較され、不満客が他施設へ流れる（※今回の満足度低下に直結！）" },
+          { id: "buyer", pos: "md:col-start-3 md:row-start-2", title: "右：買い手の交渉力",   ans: "buyer", hint: "SNS口コミで比較され、不満客が他施設へ流れる" },
           { id: "sub",   pos: "md:col-start-2 md:row-start-3", title: "下：代替品の存在",     ans: "sub",   hint: "動画配信・ゲーム・旅行など他の休日レジャーへの流出" }
         ];
         const f5Options = [
@@ -2078,21 +2092,42 @@
           { val: "rain", label: "待ち時間の変化や回答者層の変化が、満足度低下に関係しているのではないか" },
           { val: "umb",  label: "原因をデータで特定したうえで、待ち時間対策や調査運用の改善案を提言する" }
         ];
+        // p.48 スコーピング：外部環境と、パーク自身が変えられることを分ける
+        const scopeItems = [
+          { id: "s1", label: "待ち列の案内や優先パスの運用", ans: true },
+          { id: "s2", label: "アンケートの回収方法", ans: true },
+          { id: "s3", label: "雨の日に屋内施設へ案内する", ans: true },
+          { id: "s4", label: "近隣に新しいレジャー施設が開業する", ans: false },
+          { id: "s5", label: "動画配信サービスが広く普及する", ans: false }
+        ];
+        // p.49 WHYの並び立て：候補ごとに確かめるデータを決める
+        const dataSources = [
+          { val: "", label: "-- どのデータで確かめる？ --" },
+          { val: "wait", label: "待ち時間の記録（wait_times）" },
+          { val: "survey", label: "退園時アンケート（survey）" },
+          { val: "ops", label: "日別運営記録（daily_ops）" }
+        ];
+        const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-        const state = { tab: "dd", dd: {}, kpi: { a: "", b: "" }, f5: {}, sru: {} };
+        const state = {
+          tab: "dd", dd: {}, kpi: { a: "", b: "" }, f5: {}, scope: {}, scopeChecked: false,
+          why: [{ text: "待ち時間が長くなったから（部長の見立て）", src: "", fixed: true }, { text: "", src: "" }, { text: "", src: "" }],
+          sru: {}
+        };
         const checkDone = () => {
           const okDd = ddSteps.every((s) => state.dd[s.id] === s.ans);
           const okKpi = state.kpi.a === "unit" && state.kpi.b === "repeat";
-          const okF5 = f5Spots.every((s) => state.f5[s.id] === s.ans);
+          const okF5 = f5Spots.every((s) => state.f5[s.id] === s.ans) && state.scopeChecked && scopeItems.every((s) => !!state.scope[s.id] === s.ans);
+          const okWhy = state.why.every((w) => w.src) && state.why.filter((w) => !w.fixed && w.text.trim()).length >= 2;
           const okSru = sruSlots.every((s) => state.sru[s.id] === s.ans);
-          const cnt = [okDd, okKpi, okF5, okSru].filter(Boolean).length;
+          const cnt = [okDd, okKpi, okF5, okWhy, okSru].filter(Boolean).length;
           const badgeEl = document.getElementById("step4-status-badge");
           if (badgeEl) {
-            badgeEl.innerHTML = cnt === 4
-              ? `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 4つの図すべて確認済</span>`
-              : `<span class="text-sky-700">進捗：${cnt} / 4 つの図を完了</span>`;
+            badgeEl.innerHTML = cnt === 5
+              ? `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded">✓ 5つの図すべて確認済</span>`
+              : `<span class="text-sky-700">進捗：${cnt} / 5 つの図を完了</span>`;
           }
-          return { okDd, okKpi, okF5, okSru };
+          return { okDd, okKpi, okF5, okWhy, okSru };
         };
 
         const renderM4 = () => {
@@ -2212,16 +2247,19 @@
               </div>`;
           } else if (state.tab === "f5") {
             const optsHtml = (cur) => f5Options.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
+            const scopeFb = (s) => {
+              if (!state.scopeChecked) return "";
+              const ok = !!state.scope[s.id] === s.ans;
+              return ok ? `<span class="text-emerald-700">⭕</span>` : `<span class="text-rose-700">💡 ${s.ans ? "パーク自身が変えられることです" : "外部環境なので、パークは変えられません"}</span>`;
+            };
             bodyHtml = `
-              <p class="text-xs text-slate-600">スライド p.48 の<strong>5（ファイブ）フォース分析</strong>と同じ十字配置です。テーマパークを取り巻く5つの脅威を当てはめて、「なぜ今回の満足度低下を最優先スコープにするのか」を確認しましょう。</p>
+              <p class="text-xs text-slate-600">スライド p.48 の<strong>5（ファイブ）フォース分析</strong>と同じ十字配置です。テーマパークを取り巻く5つの脅威を当てはめてから、今回の調査の範囲（スコープ）を決めましょう。</p>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 bg-white border border-slate-200 rounded-xl p-4 text-xs">
                 ${f5Spots.map((sp) => {
                   const cur = state.f5[sp.id] || "";
                   const isRight = cur && cur === sp.ans;
                   const boxCls = sp.id === "rival"
                     ? "bg-amber-50 border-2 border-amber-400"
-                    : sp.id === "buyer"
-                    ? "bg-rose-50/70 border-2 border-rose-300"
                     : "bg-slate-50 border border-slate-300";
                   const fb = !cur ? "" : isRight
                     ? `<div class="text-[11px] font-bold text-emerald-700 mt-1">⭕ 正解：${sp.hint}</div>`
@@ -2233,6 +2271,35 @@
                       ${fb}
                     </div>`;
                 }).join("")}
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+                <div class="font-extrabold text-slate-900">🔎 スコーピング（p.48）：今回の調査で、パーク自身が変えられること（調査の範囲に入れること）をすべて選んでください</div>
+                <div class="space-y-1.5">
+                  ${scopeItems.map((s) => `
+                    <label class="flex flex-wrap items-center gap-2 cursor-pointer">
+                      <input type="checkbox" data-scope="${s.id}" class="m4-scope-chk" ${state.scope[s.id] ? "checked" : ""}>
+                      <span class="font-bold text-slate-800">${s.label}</span>
+                      <span class="text-[11px] font-bold">${scopeFb(s)}</span>
+                    </label>`).join("")}
+                </div>
+                <button type="button" id="m4-scope-check" class="bg-[#1677a8] hover:bg-[#125e85] text-white text-xs font-bold px-3 py-1 rounded-lg">答え合わせ</button>
+                ${state.scopeChecked ? `<p class="text-[11px] font-bold text-slate-700">5フォースで見える外部環境は、満足度の背景として知っておくものです。調査と提言では、パーク自身が変えられることに絞ります。</p>` : ""}
+              </div>`;
+          } else if (state.tab === "why") {
+            const optsHtml = (cur) => dataSources.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
+            bodyHtml = `
+              <p class="text-xs text-slate-600">スライド p.49 の<strong>WHYの並び立て</strong>です。「なぜ満足度が下がったのか」の候補を並べ、それぞれを<strong>どのデータで確かめるか</strong>を決めます。部長の見立ても、候補の一つとして扱います。</p>
+              <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs space-y-2.5">
+                <div class="bg-[#0f2942] text-white rounded-lg px-3 py-2 font-extrabold">❓ なぜ 2026年4〜6月に、退園時アンケートの総合満足度が下がったのか？</div>
+                ${state.why.map((w, i) => `
+                  <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                    <span class="md:col-span-1 font-extrabold text-slate-500">候補${i + 1}</span>
+                    ${w.fixed
+                      ? `<div class="md:col-span-7 bg-amber-50 border border-amber-200 rounded px-2 py-1.5 font-bold text-slate-800">${esc(w.text)}</div>`
+                      : `<input type="text" data-why="${i}" class="m4-why-text md:col-span-7 border border-slate-300 rounded px-2 py-1.5" placeholder="自分で考えた理由の候補" value="${esc(w.text)}">`}
+                    <select data-whysrc="${i}" class="m4-why-src md:col-span-4 border border-slate-300 rounded px-2 py-1.5 font-bold bg-white">${optsHtml(w.src)}</select>
+                  </div>`).join("")}
+                ${done.okWhy ? `<div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 font-bold text-sky-900">👓 先輩：候補を1つに決めつけず並べておけば、午後に1つずつデータで確かめられる。どの候補が残るかは、まだ分からないぞ。</div>` : `<p class="text-[11px] text-slate-500">候補2・3を自分で書き、3つすべてに確かめるデータを選ぶと完了です。</p>`}
               </div>`;
           } else {
             const optsHtml = (cur) => sruOptions.map((o) => `<option value="${o.val}" ${o.val === cur ? "selected" : ""}>${o.label}</option>`).join("");
@@ -2258,12 +2325,13 @@
           box.innerHTML = `
             <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-extrabold text-slate-900">📐 演習：スライド p.42〜50 の4つの図をテーマパーク案件に当てはめる</h4>
+                <h4 class="text-sm font-extrabold text-slate-900">📐 演習：スライド p.42〜50 の5つの図をテーマパーク案件に当てはめる</h4>
                 <div class="flex flex-wrap gap-1.5">
                   ${tabBtn("dd",  "① データドリブン思考 (p.42)", done.okDd)}
                   ${tabBtn("kpi", "② KPIツリー図 (p.47)", done.okKpi)}
-                  ${tabBtn("f5",  "③ 5フォース十字図 (p.48)", done.okF5)}
-                  ${tabBtn("sru", "④ 空・雨・傘 (p.50)", done.okSru)}
+                  ${tabBtn("f5",  "③ 5フォースとスコープ (p.48)", done.okF5)}
+                  ${tabBtn("why", "④ WHYの並び立て (p.49)", done.okWhy)}
+                  ${tabBtn("sru", "⑤ 空・雨・傘 (p.50)", done.okSru)}
                 </div>
               </div>
               ${bodyHtml}
@@ -2281,6 +2349,19 @@
           if (selB) selB.addEventListener("change", () => { state.kpi.b = selB.value; renderM4(); });
           box.querySelectorAll(".m4-f5-sel").forEach((s) => {
             s.addEventListener("change", () => { state.f5[s.dataset.f5] = s.value; renderM4(); });
+          });
+          box.querySelectorAll(".m4-scope-chk").forEach((c) => {
+            c.addEventListener("change", () => { state.scope[c.dataset.scope] = c.checked; state.scopeChecked = false; renderM4(); });
+          });
+          const scopeBtn = document.getElementById("m4-scope-check");
+          if (scopeBtn) scopeBtn.addEventListener("click", () => { state.scopeChecked = true; renderM4(); });
+          // 入力中は描き直さない（文字入力が途切れるため）。確定時だけ完了判定を更新する
+          box.querySelectorAll(".m4-why-text").forEach((tx) => {
+            tx.addEventListener("input", () => { state.why[Number(tx.dataset.why)].text = tx.value; });
+            tx.addEventListener("change", () => renderM4());
+          });
+          box.querySelectorAll(".m4-why-src").forEach((s) => {
+            s.addEventListener("change", () => { state.why[Number(s.dataset.whysrc)].src = s.value; renderM4(); });
           });
           box.querySelectorAll(".m4-sru-sel").forEach((s) => {
             s.addEventListener("change", () => { state.sru[s.dataset.sru] = s.value; renderM4(); });
@@ -2661,7 +2742,8 @@
                   ${Object.entries(CROSS).map(([k, v]) => `<option value="${k}" ${k === key ? "selected" : ""}>${v.title}</option>`).join("")}
                 </select>
               </div>
-              <p class="text-xs text-slate-600 mb-2">件数（かっこ内）が少ないマスの平均は、ぶれやすいことに注意しましょう。</p>
+              <p class="text-xs text-slate-600 mb-1">M4 の WHYの並び立てで挙げた候補を、表を切り替えて1つずつ確かめましょう。行と列に何を置けば、その候補を確かめられるでしょうか？</p>
+              <p class="text-xs text-slate-600 mb-2">件数（かっこ内）が少ないマスの平均は、ぶれやすいことに注意しましょう。「-」は該当する記録が1件もないマスです。</p>
               <div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-slate-300">${table}</table></div>`;
             document.getElementById("m6-cross-select").addEventListener("change", (e) => { box.dataset.cross = e.target.value; renderM6Tab("cross"); });
           } else if (tabName === "box") {
@@ -2700,9 +2782,10 @@
             const wByDate = new Map([...ParkData.groupBy(waitOk, (r) => r.date)].map(([k, v]) => [k, ParkData.mean(v.map((r) => r.wait_time_min))]));
             const sByDate = new Map([...ParkData.groupBy(survey.filter((r) => r.year === "2026"), (r) => r.date)].map(([k, v]) => [k, ParkData.mean(v.map((r) => r.overall_sat))]));
             const PAIRS = {
-              vis_wait: { label: "来園者数 × 平均待ち時間", x: (d) => d.park_visitors, y: (d) => wByDate.get(d.date) },
-              temp_wait: { label: "気温 × 平均待ち時間", x: (d) => d.temperature_c, y: (d) => wByDate.get(d.date) },
-              wait_sat: { label: "平均待ち時間 × アンケート満足度", x: (d) => wByDate.get(d.date), y: (d) => sByDate.get(d.date) },
+              vis_wait: { label: "来園者数 × 平均待ち時間", xl: "来園者数（人）", yl: "平均待ち時間（分）", d: [0, 1], x: (d) => d.park_visitors, y: (d) => wByDate.get(d.date) },
+              temp_wait: { label: "気温 × 平均待ち時間", xl: "気温（℃）", yl: "平均待ち時間（分）", d: [1, 1], x: (d) => d.temperature_c, y: (d) => wByDate.get(d.date) },
+              wait_sat: { label: "平均待ち時間 × アンケート満足度", xl: "平均待ち時間（分）", yl: "総合満足度の平均", d: [1, 2], x: (d) => wByDate.get(d.date), y: (d) => sByDate.get(d.date),
+                ask: "部長の見立て（待ち時間が長いと満足度が下がる）が正しければ、点は右下がりに並び、r はマイナスになるはずです。実際はどうでしょうか？ 違っていたら、両方を同時に動かしている別の条件がないか考えてみましょう。" },
             };
             const pk = box.dataset.pair || "vis_wait";
             const p = PAIRS[pk];
@@ -2716,8 +2799,16 @@
                 <strong class="text-slate-900 mr-1">散布図と相関係数 r（p.81-82）</strong>
                 ${Object.entries(PAIRS).map(([k, v]) => `<button type="button" data-pair="${k}" class="m6-pair-btn px-2.5 py-1 rounded font-bold ${k === pk ? "bg-sky-600 text-white" : "bg-slate-100"}">${v.label}</button>`).join("")}
               </div>
-              <svg viewBox="0 0 290 150" class="w-full h-40 bg-white border border-slate-200 rounded"><line x1="28" y1="10" x2="28" y2="138" stroke="#94a3b8"/><line x1="28" y1="138" x2="285" y2="138" stroke="#94a3b8"/>${dots}</svg>
-              <div class="text-xs font-bold text-sky-900 bg-sky-50 p-2.5 rounded mt-2">${p.label}：r = ${ParkData.fmt(r, 2)}（2026年の90日、1点が1日）</div>`;
+              <svg viewBox="0 0 290 160" class="w-full h-44 bg-white border border-slate-200 rounded"><line x1="28" y1="10" x2="28" y2="138" stroke="#94a3b8"/><line x1="28" y1="138" x2="285" y2="138" stroke="#94a3b8"/>
+                <text x="30" y="147" font-size="7" fill="#64748b">${ParkData.fmt(x0, p.d[0])}</text>
+                <text x="280" y="147" font-size="7" text-anchor="end" fill="#64748b">${ParkData.fmt(x1, p.d[0])}</text>
+                <text x="26" y="138" font-size="7" text-anchor="end" fill="#64748b">${ParkData.fmt(y0, p.d[1])}</text>
+                <text x="26" y="18" font-size="7" text-anchor="end" fill="#64748b">${ParkData.fmt(y1, p.d[1])}</text>
+                <text x="157" y="156" font-size="8" text-anchor="middle" fill="#475569">横軸：${p.xl}</text>
+                <text x="8" y="75" font-size="8" text-anchor="middle" fill="#475569" transform="rotate(-90 8 75)">縦軸：${p.yl}</text>
+                ${dots}</svg>
+              <div class="text-xs font-bold text-sky-900 bg-sky-50 p-2.5 rounded mt-2">${p.label}：r = ${ParkData.fmt(r, 2)}（2026年の90日、1点が1日）</div>
+              ${p.ask ? `<div class="text-xs text-slate-700 bg-amber-50 border border-amber-200 p-2.5 rounded mt-2">🤔 ${p.ask}</div>` : ""}`;
             stageEl.querySelectorAll(".m6-pair-btn").forEach((b) => b.addEventListener("click", () => { box.dataset.pair = b.dataset.pair; renderM6Tab("corr"); }));
           }
         };
@@ -2747,6 +2838,8 @@
         const attrClean = PARK.wait_times_clean.filter((r) => r.attraction === outlier.attraction && r.downtime_flag === 0).map((r) => r.wait_time_min);
         const attrMu = ParkData.mean(attrClean), attrSd = ParkData.std(attrClean);
         const limit3s = attrMu + 3 * attrSd;
+        const zeros = PARK.wait_times_raw.filter((r) => r.wait_time_min === 0);
+        const zeroDown = zeros.filter((r) => r.downtime_flag === 1).length;
         const naRate = (f) => { const s = PARK.survey_raw.filter(f); return s.filter((r) => r.overall_sat === null).length / s.length; };
         const isP60 = (r) => r.channel === "paper" && r.age_group === "60代以上";
         const naP60 = naRate(isP60), naOther = naRate((r) => !isP60(r));
@@ -2903,7 +2996,7 @@
                     <div class="flex gap-1.5">
                       <button type="button" data-xpreset="50" class="m7-x-preset px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">通常 (50分)</button>
                       <button type="button" data-xpreset="100" class="m7-x-preset px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold cursor-pointer">混雑 (100分)</button>
-                      <button type="button" data-xpreset="240" class="m7-x-preset px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold cursor-pointer">記録ミス (240分)</button>
+                      <button type="button" data-xpreset="240" class="m7-x-preset px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold cursor-pointer">極端な記録 (240分)</button>
                     </div>
                   </div>
                   <div class="flex items-center gap-3">
@@ -2988,14 +3081,27 @@
                     </tbody>
                   </table>
                 </div>
-                <ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">
-                  <li><strong>前後1時間との矛盾：</strong>10:00 だけ突然 240分（4時間待ち）なのに、1時間後の 11:00 は 45分。4時間待ちの列が1時間で45分には縮まない。</li>
-                  <li><strong>当日の状況との矛盾：</strong>平日の通常混雑（来園者 ${Number(outlier.park_visitors).toLocaleString()}人）、出口評価も ${outlier.satisfaction_1to5} と平常並み。</li>
-                  <li><strong>不自然な固定値：</strong>全データ中の180分超 <strong>${allOutliers.length}件すべてがぴったり「240分」</strong>（日付・施設バラバラ）。センサー上限エラーや誤入力の典型パターン。</li>
-                </ul>
-                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-950 font-bold">
-                  ⭕ 結論：統計（平均±3σ）で見つけた「外れ値」に対し、前後データや現場確認で原因が判明して初めて<strong>「異常値（記録ミス）」として除外する根拠</strong>ができます（p.91）。
+                <div class="font-bold text-slate-800">元データで180分以上の記録は、全部で ${allOutliers.length}件 ありました。</div>
+                <div class="overflow-x-auto border border-slate-200 rounded-lg bg-white">
+                  <table class="w-full text-[11px] text-left border-collapse">
+                    <thead class="bg-slate-100 text-slate-700"><tr><th class="p-1.5">日付</th><th class="p-1.5">施設</th><th class="p-1.5">時刻</th><th class="p-1.5">公式待ち時間</th></tr></thead>
+                    <tbody class="divide-y divide-slate-200">
+                      ${allOutliers.map((r) => `<tr><td class="p-1.5">${r.date}</td><td class="p-1.5">${r.attraction}</td><td class="p-1.5">${r.hour}:00</td><td class="p-1.5">${r.wait_time_min}分</td></tr>`).join("")}
+                    </tbody>
+                  </table>
                 </div>
+                <div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 text-slate-800 leading-relaxed">
+                  <strong>🤔 考えてみよう</strong>
+                  <ol class="list-decimal pl-4 space-y-0.5">
+                    <li>同じ日の前後の時間帯と比べて、240分はありえる値でしょうか？</li>
+                    <li>その日の来園者数や出口評価は、大混雑の日らしいでしょうか？</li>
+                    <li>${allOutliers.length}件の値を並べると、何か気づくことはありますか？</li>
+                  </ol>
+                </div>
+                <details class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-950">
+                  <summary class="font-bold cursor-pointer">考えたら開く：先輩の見立て</summary>
+                  <div class="mt-1.5 leading-relaxed">統計（平均±3σ）で見つけるのは「外れ値の候補」までです。前後データや当日の状況、値の並びから理由が分かって初めて、<strong>「異常値（記録の誤り）」として扱う根拠</strong>ができます（p.91）。理由が分からないうちは消さずに、現場に確認します。</div>
+                </details>
               </div>` : "";
 
             bodyHtml = `
@@ -3049,6 +3155,14 @@
                   ${evidenceHtml}
                   <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-slate-800 leading-relaxed">
                     <strong>あわせて欠損値も確認（p.91）：</strong> アンケート総合満足度の未回答は、紙回答の60代以上で <strong class="text-rose-700">${ParkData.fmt(naP60 * 100)}%</strong>（それ以外は <strong>${ParkData.fmt(naOther * 100)}%</strong>）。欠損行を機械的に消す前に「偏りがないか」を確認します。
+                  </div>
+                  <div class="bg-white border border-slate-200 rounded-lg p-3 text-slate-800 leading-relaxed space-y-1">
+                    <strong>待ち時間「0分」は、本当に待ちなし？（p.74, p.91）</strong>
+                    <div>元データの0分の記録は <strong>${zeros.length}件</strong>。0分が何を意味するか、列の定義（downtime_flag など）と照らし合わせてから扱いを決めましょう。</div>
+                    <details class="bg-slate-50 border border-slate-200 rounded p-2">
+                      <summary class="font-bold cursor-pointer">考えたら開く：運休フラグを確かめる</summary>
+                      <div class="mt-1">0分の ${zeros.length}件のうち、運休（downtime_flag = 1）の記録は <strong>${zeroDown}件</strong>。「空いていた」のではなく「動いていなかった」記録が混ざっていないか、平均を出す前に確かめます。</div>
+                    </details>
                   </div>
                 </div>
               </div>`;
@@ -3161,7 +3275,7 @@
           box.querySelectorAll(".m7-disc-btn").forEach((b) => {
             b.addEventListener("click", () => { state.discMode = b.dataset.disc; renderM7(); });
           });
-          wireLabSaveBox(m, () => `${outlier.date} の ${outlier.attraction} は240分の記録ミス（平均+3σの${ParkData.fmt(limit3s)}分を大きく超過）で平均・標準偏差が大きく動くため除外し、中央値も確認する。満足度の未回答は紙の60代以上で${ParkData.fmt(naP60 * 100)}%と偏っているので、そのまま消すと高年代の声が小さくなる。`);
+          wireLabSaveBox(m, () => `${outlier.date} の ${outlier.attraction} は240分の記録の誤りと判断（平均+3σの${ParkData.fmt(limit3s)}分を大きく超過）で平均・標準偏差が大きく動くため除外し、中央値も確認する。満足度の未回答は紙の60代以上で${ParkData.fmt(naP60 * 100)}%と偏っているので、そのまま消すと高年代の声が小さくなる。`);
           renderMath(box);
         };
 
@@ -3534,29 +3648,72 @@
           renderMath(panel);
         };
 
+        const renderDistStory = () => {
+          const card = (title, inner) => `<div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1.5"><div class="font-extrabold text-slate-900">${title}</div>${inner}</div>`;
+          const pct = (x, d = 1) => ParkData.fmt(x * 100, d) + "%";
+          const s26 = PARK.survey_clean.filter((r) => r.date.startsWith("2026") && (r.would_return === 0 || r.would_return === 1));
+          const rate = (rows) => rows.filter((r) => r.would_return === 1).length / rows.length;
+          const apr = s26.filter((r) => r.date.startsWith("2026-04")), jun = s26.filter((r) => r.date.startsWith("2026-06"));
+          const p = rate(apr);
+          // 二項分布 n=10
+          const C = (n, k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; return c; };
+          const binom = Array.from({ length: 11 }, (_, k) => C(10, k) * Math.pow(p, k) * Math.pow(1 - p, 10 - k));
+          const maxB = Math.max(...binom);
+          const bars = binom.map((v, k) => `<div class="flex items-center gap-1"><span class="w-9 shrink-0 text-right">${k}人</span><span class="h-2.5 rounded bg-violet-500" style="width:${(v / maxB * 65).toFixed(1)}%"></span><span class="text-slate-600">${pct(v)}</span></div>`).join("");
+          const le4 = binom.slice(0, 5).reduce((a, b) => a + b, 0);
+          // ポアソン（運休回数／日）
+          const ops = PARK.daily_ops.filter((d) => d.year === 2026 && typeof d.downtime_count === "number");
+          const lam = ParkData.mean(ops.map((d) => d.downtime_count));
+          let fact = 1;
+          const pois = [0, 1, 2, 3].map((k) => { if (k) fact *= k; return { k, pred: ops.length * Math.exp(-lam) * Math.pow(lam, k) / fact, obs: ops.filter((d) => d.downtime_count === k).length }; });
+          const poisRows = pois.map((r) => `<tr><td class="pr-3">${r.k}回</td><td class="pr-3">${ParkData.fmt(r.pred, 1)}日</td><td>${r.obs}日</td></tr>`).join("");
+          // 正規近似・標準誤差
+          const n6 = jun.length, exp6 = n6 * p, sd6 = Math.sqrt(n6 * p * (1 - p));
+          const obs6 = jun.filter((r) => r.would_return === 1).length, z6 = (obs6 - exp6) / sd6;
+          const se = Math.sqrt(p * (1 - p) / n6), q = rate(jun);
+          // カイ二乗（天気×また来たい）
+          const weatherOf = new Map(PARK.daily_ops.map((d) => [d.date, d.weather]));
+          const W = [["sunny", "晴れ"], ["cloudy", "くもり"], ["rainy", "雨"]];
+          const tab = W.map(([w]) => { const rs = s26.filter((r) => weatherOf.get(r.date) === w); const yes = rs.filter((r) => r.would_return === 1).length; return [yes, rs.length - yes]; });
+          const N = tab.reduce((a, r) => a + r[0] + r[1], 0), colY = tab.reduce((a, r) => a + r[0], 0);
+          let chi = 0;
+          tab.forEach((r) => { const rt = r[0] + r[1]; [[r[0], rt * colY / N], [r[1], rt * (N - colY) / N]].forEach(([o, e]) => { chi += (o - e) * (o - e) / e; }); });
+          const chiRows = tab.map((r, i) => `<tr><td class="pr-3">${W[i][1]}</td><td class="pr-3">${r[0]}</td><td class="pr-3">${r[1]}</td><td>${pct(r[0] / (r[0] + r[1]))}</td></tr>`).join("");
+
+          document.getElementById("m8-panel-dist").innerHTML = `<p class="text-xs text-slate-600">2026年のアンケート（would_return：また来たい）と日別運営記録で、ベルヌーイ → 二項 → ポアソン → 正規 → 標準誤差 → カイ二乗 を順にたどります。数字はこのサイトのデータからその場で計算しています。</p><div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">` + [
+            card("① ベルヌーイ分布：1人に聞く (p.100)", `<div>答えは「はい(1)」か「いいえ(0)」の2通り。2026年4月の「はい」は <strong>${pct(p)}</strong>（${apr.length.toLocaleString()}人中）。スライドの「治る確率0.7」とほぼ同じです。</div>`),
+            card("② 二項分布：10人に聞く (p.101, 組合せ p.94)", `<div>「はい」の確率 ${ParkData.fmt(p, 2)} で、10人中何人が「はい」か：</div><div class="space-y-0.5">${bars}</div><div>4人以下になる確率は <strong>${pct(le4)}</strong>。式の ₁₀Cₖ は「10人のうち誰が『はい』か」の組合せの数（p.94）です。</div>`),
+            card("③ ポアソン分布：まれな回数を数える (p.99)", `<div>アトラクションの運休回数（1日あたり、2026年${ops.length}日）。平均 λ = <strong>${ParkData.fmt(lam, 2)}</strong> 回だけで日数を予測できます。</div><table class="mt-1"><tr class="text-slate-500"><th class="pr-3 text-left">運休</th><th class="pr-3 text-left">予測</th><th class="text-left">実際</th></tr>${poisRows}</table><div class="text-slate-600">「次の運休まで何日あくか」を表すのが指数分布です。</div>`),
+            card("④ 正規分布：大勢に聞くとつり鐘 (p.102)", `<div>6月の回答 ${n6}人。4月と同じ確率なら「はい」は 約${ParkData.fmt(exp6, 0)}人、ばらつき（1σ）は ${ParkData.fmt(sd6, 1)}人。</div><div>実際は <strong>${obs6}人</strong>、z = <strong>${ParkData.fmt(z6, 1)}</strong>。±2σ（95.4%）の外です。M7のz変換と同じ考え方です。</div>`),
+            card("⑤ 標準誤差：たまたまか？ (p.106)", `<div>割合の標準誤差 √(p(1−p)/n) = <strong>${ParkData.fmt(se * 100, 1)}ポイント</strong>（n=${n6}）。</div><div>4月 ${pct(p)} → 6月 ${pct(q)}。差 ${ParkData.fmt((p - q) * 100, 1)}ポイントは標準誤差の約 ${ParkData.fmt((p - q) / se, 1)} 倍で、標本のぶれだけでは説明しにくい差です。</div>`),
+            card("⑥ カイ二乗分布：表で差を確かめる (p.99)", `<table><tr class="text-slate-500"><th class="pr-3 text-left">天気</th><th class="pr-3 text-left">はい</th><th class="pr-3 text-left">いいえ</th><th class="text-left">はいの割合</th></tr>${chiRows}</table><div>χ² = Σ(実際−期待)²÷期待 = <strong>${ParkData.fmt(chi, 1)}</strong>（自由度2、5%の境目は5.99）。</div><div class="text-slate-600">カイ二乗で言えるのは「差がある」まで。「なぜか」は言えません。6月はアプリ回答だけで、回答者の構成も違います（M6）。</div>`),
+          ].join("") + `</div>`;
+        };
+
         box.innerHTML = `
           <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h4 class="text-sm font-extrabold text-slate-900">🎲 演習：6月の低下は誤差？ステップ検証 ＆ 数学実演例題・類似4択 (p.94-106)</h4>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-m8tab="sim" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① 6月の低下は誤差？ ステップ検証 (p.102-106)</button>
-                <button type="button" data-m8tab="drill" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② 👨‍🏫 数学・実演例題 ＆ 類似4択 (p.94-106)</button>
+                <button type="button" data-m8tab="dist" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② 「また来たい？」で見る確率分布 (p.99-106)</button>
+                <button type="button" data-m8tab="drill" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">③ 👨‍🏫 数学・実演例題 ＆ 類似4択 (p.94-106)</button>
               </div>
             </div>
 
             <div id="m8-panel-sim"></div>
+            <div id="m8-panel-dist" class="hidden space-y-3"></div>
             <div id="m8-panel-drill" class="hidden space-y-3"></div>
           </div>
           ${renderLabSaveBox(m, "", "")}
         `;
 
         renderM8Sim();
+        renderDistStory();
         renderMathDrillPairs(document.getElementById("m8-panel-drill"), "m8", m8Pairs);
         box.querySelectorAll(".m8-tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const isSim = btn.dataset.m8tab === "sim";
-            document.getElementById("m8-panel-sim").classList.toggle("hidden", !isSim);
-            document.getElementById("m8-panel-drill").classList.toggle("hidden", isSim);
+            ["sim", "dist", "drill"].forEach((k) => document.getElementById(`m8-panel-${k}`).classList.toggle("hidden", btn.dataset.m8tab !== k));
             box.querySelectorAll(".m8-tab-btn").forEach((b) => {
               b.className = b === btn
                 ? "m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer"

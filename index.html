@@ -580,7 +580,7 @@
 
   <script src="assets/data.js?v=4"></script>
   <script src="assets/sqldb.js?v=4"></script>
-  <script src="assets/story.js?v=17"></script>
+  <script src="assets/story.js?v=18"></script>
   <script>
   (function () {
     "use strict";
@@ -944,7 +944,7 @@
         title: "平均・中央値・分散・標準偏差・偏差値と4大データ加工",
         goal: "分散・標準偏差・偏差値を手で計算でき、質的データの数値化（One-Hot/Label）・離散化・スケーリング（標準化/正規化）・外れ値処理（3σ基準）を使い分けられる。",
         preQuiz: {
-          q: "【導入4択（スライド p.129 練習問題1）】4つのデータ「 -2, 1, 4, 5 」の分散の値として、適切なものはどれか？",
+          q: "モジュール6で全体の傾向をグラフで眺めたあと、先輩データサイエンティストから「次はグラフだけでなく、数字（基本統計量）で『ばらつき』を定量化しよう」と言われました。あるアトラクションの、平常時との待ち時間の差が4回分で「 -2分, +1分, +4分, +5分 」だったとき、この4つのデータの分散（ばらつき具合）はいくつになるでしょうか？（スライド p.129 練習問題1 連動）",
           options: [
             "1. 2",
             "2. 18",
@@ -952,8 +952,8 @@
             "4. -2"
           ],
           answer: 2,
-          hookTitle: "平均値は「2」ですが、分散は「平均からのズレの2乗の平均」です！",
-          hookText: "4つのデータ {-2, 1, 4, 5} の平均は (-2+1+4+5)÷4 = 2 です（選択肢1は平均値のひっかけ！）。各データと平均2との差を2乗すると (-4)²=16, (-1)²=1, 2²=4, 3²=9。合計すると 16+1+4+9 = 30。これを個数4で割るので、分散 s² = 30 ÷ 4 = 7.5 となります（p.84, p.129, p.175 正解：3）。"
+          hookTitle: "平均は「+2分」ですが、ばらつき（分散）は「平均からのズレの2乗の平均」で求めます",
+          hookText: "4つのデータ {-2, 1, 4, 5} の平均は (-2+1+4+5)÷4 = 2 です（選択肢1は平均値のひっかけ！）。各データと平均2との差を2乗すると (-4)²=16, (-1)²=1, 2²=4, 3²=9。合計すると 16+1+4+9 = 30 となり、個数4で割った<strong>分散 s² = 30 ÷ 4 = 7.5</strong>が正解です（p.84, p.129, p.175 正解：3）。グラフで見た「ばらつき」や「外れ値」を、この単元では数値（基本統計量）とデータ加工で扱えるようにしましょう。"
         },
         slidePoints: [
           {
@@ -967,7 +967,7 @@
             body: "① <strong>質的データの数値化（p.88）</strong>：Labelエンコーディング（0,1,2,3）と <strong>One-Hotエンコーディング（ダミー変数化：1,0,0,0）</strong><br>② <strong>量的データの離散化（p.89）</strong>：細かい年齢（20, 26, 27歳…）を「20代、30代…」の質的データへまとめる<br>③ <strong>スケーリング（p.90）</strong>：<strong>標準化（z変換：平均0、標準偏差1）</strong>と <strong>正規化（主に0〜1の範囲に変換）</strong><br>④ <strong>外れ値・異常値・欠損値（p.91）</strong>：平均から<strong>標準偏差の3倍（3σ）以上</strong>離れた値は外れ値と判断されることが多い。"
           }
         ],
-        caseMemo: { from: "先輩データサイエンティスト", text: "元データには記録ミスも欠損もある。消す前に、なぜそうなったのかを考えてから。" },
+        caseMemo: { from: "先輩データサイエンティスト", text: "モジュール6で全体の傾向が見えてきたね。次は平均や標準偏差でばらつきを数値化して、記録ミス（240分）や欠損をどう加工すべきか整理しよう。" },
         record: { tag: null, prompt: "除外・補完したデータと、その根拠を書いてください", placeholder: "例：240分は… ／ 満足度の欠損は…" },
         labType: "m7_stats_and_scaling",
         postQuiz: {
@@ -993,16 +993,16 @@
         title: "順列・組合せ・条件付き確率・ベイズの定理・正規分布・標本と標準誤差",
         goal: "順列と組合せ、条件付き確率とベイズの定理、正規分布の68-95-99.8%ルール、母集団と標本（不偏分散・標準誤差）を直観的に理解し計算できる。",
         preQuiz: {
-          q: "【導入4択（スライド p.96 例題）】1, 2, 3の目が赤、4, 5, 6の目が青で塗られているサイコロがある。このサイコロを振って「青色の目が出たとき」、この目が「偶数」である条件付き確率 P(偶数|青色) はいくつか？",
+          q: "先輩データサイエンティストから「6月は1日の回答数が約15件しかない。前日より満足度が0.2点下がったとしても、たまたまの誤差（ブレ）じゃないと言える？」と問われました。標本（アンケート回答）から全体の傾向を推測するとき、「サンプルサイズ（回答数）n が大きくなるほど、平均のブレ幅（標準誤差）はどうなるか」として正しいものはどれでしょうか？（p.104-106）",
           options: [
-            "1. 1/6",
-            "2. 1/3",
-            "3. 1/2",
-            "4. 2/3"
+            "1. 回答数 n が大きいほど平均のブレ幅（標準誤差）は小さくなり、1日分（約15件）より1か月分（約400件）の方が誤差は小さい",
+            "2. 回答数 n が大きいほど平均のブレ幅（標準誤差）は大きくなるため、1日分（約15件）の方が正確である",
+            "3. 回答数 n が何件であっても平均のブレ幅（標準誤差）は常に同じであり、15件でも400件でも精度は変わらない",
+            "4. 標本が1件でも欠けている場合は、全体の傾向を統計的に推測することは一切できない"
           ],
-          answer: 3,
-          hookTitle: "「全体6通り」ではなく、「青色が出た世界（3通り）」の中に絞って考えます！",
-          hookText: "青色の目は {4, 5, 6} の3通りです。その3通りの中で偶数は {4, 6} の2通りなので、条件付き確率は 2/3 になります（スライド p.96）。テーマパークでも『雨の日（条件B）に絞ったとき、屋内アトラクションが60分以上待つ（事象A）確率』のように毎日使われています！"
+          answer: 0,
+          hookTitle: "回答数 n が増えるほど、標本平均のブレ幅（標準誤差 $\\sigma/\\sqrt{n}$）は小さくなる！",
+          hookText: "アンケートは全来園者（母集団）の一部から集めた「標本」です。回答数が少ないと（例：6月の1日分 n≒15）、たまたま不満な人が数人混ざるだけで日別の平均点は大きく上下します。一方、回答数 n が増えるほど平均のブレ幅である<strong>標準誤差（$\\sigma/\\sqrt{n}$）は小さく</strong>なり、1か月分（n≒400）で見たときの約0.3点低下は「たまたまの誤差」を超えた変化だと判断できます（スライド p.104-106）。この単元では、こうした推測統計の土台になる「確率・ベイズ・正規分布・標準誤差」を一気に押さえましょう。"
         },
         slidePoints: [
           {
@@ -1016,7 +1016,7 @@
             body: "・<strong>離散型確率分布（p.99-101）</strong>：ベルヌーイ分布（結果が2通り）、二項分布（ベルヌーイ試行を$n$回）、ポアソン分布。<br>・<strong>連続型確率分布（p.99, p.102）</strong>：<strong>正規分布</strong>（平均$\mu \pm 1\sigma$に<strong>68.2%</strong>、$\pm 2\sigma$に<strong>95.4%</strong>、$\pm 3\sigma$に<strong>99.8%</strong>が収まる）、指数分布、カイ二乗分布。<br>・<strong>不偏分散と標準誤差（p.105-106）</strong>：標本分散は母分散より小さくなる傾向があるため <strong>$n-1$ で割る不偏分散</strong>を使う。<strong>サンプルサイズ $n$ が大きくなると標準誤差 $\sigma_X = \sigma/\sqrt{n}$ は小さくなる</strong>。"
           }
         ],
-        caseMemo: { from: "先輩データサイエンティスト", text: "6月はアプリだけで、1日の回答が少ない。その差、誤差じゃないと言える？" },
+        caseMemo: { from: "先輩データサイエンティスト", text: "6月からアプリ回答だけになって、1日の回答数が4月・5月の約38件から『約15件』に激減しているんだ。回答数が少ないと平均点は日ごとに大きくブレるよね。6月の満足度低下（3.89 → 3.58）は『たまたまの誤差（ブレ）』じゃなくて本当に下がったと言えるか、統計で確かめてほしい。" },
         record: { tag: "雨", prompt: "6月の低下が誤差の範囲を超えているかどうかと、その根拠を書いてください", placeholder: "例：1日の回答数は約… 標準誤差は…" },
         labType: "m8_bayes_and_sampling",
         postQuiz: {
@@ -1503,6 +1503,67 @@
       if (prevBtn) prevBtn.disabled = currentModuleIdx <= 0;
       if (nextBtn) nextBtn.disabled = currentModuleIdx >= MODULES.length - 1;
       if (indEl) indEl.textContent = `${m.code} (${currentModuleIdx + 1} / ${MODULES.length})`;
+      renderMath(document.getElementById("student-module-view"));
+    }
+
+    function formatMathTex(tex) {
+      let s = String(tex).trim();
+      const replaceFrac = (str) => {
+        let out = str;
+        let guard = 0;
+        while (out.includes("\\frac{") && guard++ < 10) {
+          const i = out.indexOf("\\frac{");
+          const readBrace = (idx) => {
+            if (out[idx] !== "{") return null;
+            let depth = 0;
+            for (let k = idx; k < out.length; k++) {
+              if (out[k] === "{") depth++;
+              else if (out[k] === "}") {
+                depth--;
+                if (depth === 0) return { inner: out.slice(idx + 1, k), end: k + 1 };
+              }
+            }
+            return null;
+          };
+          const num = readBrace(i + 5);
+          if (!num) break;
+          const den = readBrace(num.end);
+          if (!den) break;
+          const fracHtml = `<span class="inline-flex flex-col items-center align-middle mx-0.5 leading-tight text-[0.92em]"><span class="px-1 border-b border-current pb-0.5">${formatMathTex(num.inner)}</span><span class="px-1 pt-0.5">${formatMathTex(den.inner)}</span></span>`;
+          out = out.slice(0, i) + fracHtml + out.slice(den.end);
+        }
+        return out;
+      };
+      s = replaceFrac(s);
+      s = s.replace(/\\sqrt\{([^}]+)\}/g, (_, a) => `√<span class="border-t border-current px-0.5">${formatMathTex(a)}</span>`);
+      s = s.replace(/\\bar\{([^}]+)\}/g, (_, a) => `<span style="text-decoration:overline">${a}</span>`);
+      s = s.replace(/\\vec\{([^}]+)\}/g, (_, a) => `<span class="font-bold italic">${a}&#x20D7;</span>`);
+      s = s.replace(/\\int_\{?([^\s^]+)\}?\^\{?([^\s]+)\}?/g, (_, lo, hi) => `<span class="inline-flex items-center align-middle"><span class="text-base leading-none">∫</span><span class="inline-flex flex-col text-[0.65em] leading-none ml-0.5"><span>${hi}</span><span class="mt-0.5">${lo}</span></span></span>`);
+      s = s.replace(/\\times/g, "×").replace(/\\div/g, "÷").replace(/\\pm/g, "±").replace(/\\cdot/g, "·").replace(/\\approx/g, "≒").replace(/\\%/g, "%").replace(/\\\{/g, "{").replace(/\\\}/g, "}");
+      s = s.replace(/\\mu/g, "μ").replace(/\\sigma/g, "σ").replace(/\\lambda/g, "λ");
+      s = s.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>").replace(/\^([A-Za-z0-9])/g, "<sup>$1</sup>");
+      s = s.replace(/_\{([^}]+)\}/g, "<sub>$1</sub>").replace(/_([A-Za-z0-9])/g, "<sub>$1</sub>");
+      return `<span class="font-serif tracking-wide">${s}</span>`;
+    }
+
+    function renderMath(targetEl) {
+      const el = targetEl || document.getElementById("student-module-view");
+      if (!el) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const targets = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.includes("$")) continue;
+        const p = node.parentElement;
+        if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/.test(p.tagName)) continue;
+        if (/\$[^$\n]+\$/.test(node.nodeValue)) targets.push(node);
+      }
+      targets.forEach((textNode) => {
+        const html = textNode.nodeValue.replace(/\$([^$\n]+)\$/g, (_, tex) => formatMathTex(tex));
+        const span = document.createElement("span");
+        span.innerHTML = html;
+        textNode.parentNode.replaceChild(span, textNode);
+      });
     }
 
     function getSelectedChoices(ans) {
@@ -2678,167 +2739,896 @@
         return;
       }
 
-      // ---- M7 Lab: データ加工（記録ミス・標準化・欠損の偏り）----
+      // ---- M7 Lab: 統計値と4大データ加工を直感で体感する3タブ演習 (p.83-91) ----
       if (m.labType === "m7_stats_and_scaling") {
-        const outlier = PARK.wait_times_raw.find((r) => r.wait_time_min !== null && r.wait_time_min >= 180);
-        const sameDay = PARK.wait_times_raw.filter((r) => r.date === outlier.date && r.attraction === outlier.attraction);
-        const allOfAttr = PARK.wait_times_raw.filter((r) => r.attraction === outlier.attraction && r.downtime_flag === 0);
+        const allOutliers = PARK.wait_times_raw.filter((r) => r.wait_time_min !== null && r.wait_time_min >= 180);
+        const outlier = allOutliers[0];
+        const sameDayRows = PARK.wait_times_raw.filter((r) => r.date === outlier.date && r.attraction === outlier.attraction).sort((a, b) => a.hour - b.hour);
+        const attrClean = PARK.wait_times_clean.filter((r) => r.attraction === outlier.attraction && r.downtime_flag === 0).map((r) => r.wait_time_min);
+        const attrMu = ParkData.mean(attrClean), attrSd = ParkData.std(attrClean);
+        const limit3s = attrMu + 3 * attrSd;
         const naRate = (f) => { const s = PARK.survey_raw.filter(f); return s.filter((r) => r.overall_sat === null).length / s.length; };
         const isP60 = (r) => r.channel === "paper" && r.age_group === "60代以上";
         const naP60 = naRate(isP60), naOther = naRate((r) => !isP60(r));
 
-        box.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
+        const state = { tab: "stats", xVal: 50, distMode: "park", attrA: "Ocean Theater", attrB: "Sky Coaster", scaleMode: "raw", outlierChecked: false, encMode: "raw", discMode: "raw" };
+
+        const renderM7 = () => {
+          const tabBtn = (id, label) => `
+            <button type="button" data-m7tab="${id}" class="m7-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition ${
+              state.tab === id ? "bg-[#0f2942] text-white shadow-xs" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+            }">${label}</button>`;
+
+          let bodyHtml = "";
+
+          if (state.tab === "stats") {
+            const arr = [20, 30, 30, 40, state.xVal];
+            const mu = ParkData.mean(arr);
+            const med = ParkData.median(arr);
+            const variance = arr.reduce((acc, v) => acc + (v - mu) ** 2, 0) / arr.length;
+            const sd = Math.sqrt(variance);
+            const freq = {};
+            arr.forEach((v) => { freq[v] = (freq[v] || 0) + 1; });
+            const maxF = Math.max(...Object.values(freq));
+            const modes = Object.keys(freq).filter((k) => freq[k] === maxF);
+            const modeLabel = maxF > 1 ? modes.join(", ") + "分" : "なし（すべて1回）";
+
+            const xPos = (v) => 36 + (Math.min(250, Math.max(0, v)) / 250) * 568;
+            const bandL = xPos(Math.max(0, mu - sd));
+            const bandR = xPos(Math.min(250, mu + sd));
+            const seenCnt = {};
+            const dotsSvg = arr.map((v, idx) => {
+              const cx = xPos(v);
+              const isX = idx === 4;
+              const stack = seenCnt[v] || 0;
+              seenCnt[v] = stack + 1;
+              const cy = 104 - stack * 20;
+              return `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${isX ? 9 : 7.5}" fill="${isX ? "#e11d48" : "#0284c7"}" stroke="#ffffff" stroke-width="2"/>
+                      <text x="${cx.toFixed(1)}" y="${isX ? cy - 14 : cy + (stack ? -12 : 22)}" font-size="13" text-anchor="middle" font-weight="bold" fill="${isX ? "#be123c" : "#1e293b"}">${v}分</text>`;
+            }).join("");
+
+            // 下段：テーマパーク実データ ドット積み上げ擬似ヒストグラム OR スライドp.85 数学 vs 英語
+            let distSectionHtml = "";
+            if (state.distMode === "park") {
+              const cleanAll = PARK.wait_times_clean.filter((r) => r.downtime_flag === 0 && r.wait_time_min !== null);
+              const buildAttrPanel = (attrName, baseY, color, bandFill, bandStroke, refWait = 45) => {
+                const vals = cleanAll.filter((r) => r.attraction === attrName).map((r) => r.wait_time_min);
+                const aMu = ParkData.mean(vals), aMed = ParkData.median(vals), aSd = ParkData.std(vals);
+                const devRef = 50 + ((refWait - aMu) / aSd) * 10;
+                const pX = (v) => 42 + (Math.min(100, Math.max(0, v)) / 100) * 604;
+                const bins = new Map();
+                vals.forEach((v) => {
+                  const b = Math.floor(v / 5) * 5;
+                  bins.set(b, (bins.get(b) || 0) + 1);
+                });
+                const perDot = 5;
+                let dots = "";
+                for (let b = 0; b <= 95; b += 5) {
+                  const cnt = bins.get(b) || 0;
+                  const nDots = Math.round(cnt / perDot);
+                  const cx = pX(b + 2.5);
+                  for (let k = 0; k < nDots; k++) {
+                    const cy = baseY - 8 - k * 6.4;
+                    dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.9" fill="${color}" opacity="0.88"><title>${attrName} ${b}〜${b + 4}分：${cnt}件</title></circle>`;
+                  }
+                }
+                const bL = pX(Math.max(0, aMu - aSd)), bR = pX(Math.min(100, aMu + aSd));
+                const bMid = Math.min(560, Math.max(120, (bL + bR) / 2));
+                const topY = baseY - 134;
+                return `
+                  <rect x="${bL.toFixed(1)}" y="${topY}" width="${Math.max(2, bR - bL).toFixed(1)}" height="134" fill="${bandFill}" opacity="0.45"/>
+                  <line x1="${bL.toFixed(1)}" y1="${topY}" x2="${bL.toFixed(1)}" y2="${baseY + 4}" stroke="${bandStroke}" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <line x1="${bR.toFixed(1)}" y1="${topY}" x2="${bR.toFixed(1)}" y2="${baseY + 4}" stroke="${bandStroke}" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <line x1="42" y1="${baseY}" x2="646" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>
+                  ${dots}
+                  <line x1="${pX(aMu).toFixed(1)}" y1="${topY - 4}" x2="${pX(aMu).toFixed(1)}" y2="${baseY}" stroke="#dc2626" stroke-width="2.2"/>
+                  <line x1="${pX(aMed).toFixed(1)}" y1="${topY}" x2="${pX(aMed).toFixed(1)}" y2="${baseY}" stroke="#15803d" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  <line x1="${pX(refWait).toFixed(1)}" y1="${topY}" x2="${pX(refWait).toFixed(1)}" y2="${baseY}" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="3 3"/>
+                  <text x="44" y="${topY - 10}" font-size="13.5" font-weight="bold" fill="#0f172a">${attrName}（${vals.length}件）</text>
+                  <text x="644" y="${topY - 10}" font-size="12" text-anchor="end" font-weight="bold" fill="#334155">平均 ${ParkData.fmt(aMu)}分 ／ 中央値 ${ParkData.fmt(aMed)}分 ／ 標準偏差 s = ${ParkData.fmt(aSd)}分</text>
+                  <text x="${pX(aMu).toFixed(1)}" y="${topY + 12}" font-size="11" text-anchor="middle" font-weight="bold" fill="#b91c1c">平均(偏差値50)</text>
+                  <text x="${pX(refWait).toFixed(1)}" y="${topY + 26}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#6d28d9">45分(偏差値${ParkData.fmt(devRef)})</text>
+                  <text x="${bMid.toFixed(1)}" y="${baseY + 15}" font-size="11" text-anchor="middle" font-weight="bold" fill="${bandStroke}">← 平均±1σ（偏差値40〜60）→</text>`;
+              };
+              const attrOpts = (cur) => ParkData.ATTRACTIONS.map((a) => `<option value="${a}" ${a === cur ? "selected" : ""}>${a}</option>`).join("");
+              distSectionHtml = `
+                <div class="flex flex-wrap items-center gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+                  <span class="font-bold text-slate-700">比較する2施設：</span>
+                  <select id="m7-attr-a" class="border border-sky-400 rounded px-2 py-1 font-bold bg-white text-sky-900">${attrOpts(state.attrA)}</select>
+                  <span class="font-bold text-slate-500">vs</span>
+                  <select id="m7-attr-b" class="border border-amber-400 rounded px-2 py-1 font-bold bg-white text-amber-900">${attrOpts(state.attrB)}</select>
+                  <span class="text-[11px] text-slate-500 ml-auto">● 丸1個 ＝ 約5件（5分幅で積み上げ）</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+                  <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3.5 h-3 rounded-xs bg-sky-200 border border-sky-500"></span><span class="inline-block w-3.5 h-3 rounded-xs bg-amber-200 border border-amber-500 -ml-1"></span>色の帯：平均 ± 1標準偏差（±1σ）＝ 偏差値 40〜60 の範囲</span>
+                  <span class="inline-flex items-center gap-1 text-red-700"><span class="inline-block w-3.5 border-t-2 border-red-600"></span>平均値（偏差値50）</span>
+                  <span class="inline-flex items-center gap-1 text-emerald-700"><span class="inline-block w-3.5 border-t-2 border-dashed border-emerald-700"></span>中央値</span>
+                  <span class="inline-flex items-center gap-1 text-purple-700"><span class="inline-block w-3.5 border-t-2 border-dashed border-purple-700"></span>45分待ち（比較基準）</span>
+                </div>
+                <svg viewBox="0 0 680 412" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+                  ${buildAttrPanel(state.attrA, 166, "#0284c7", "#bae6fd", "#0369a1", 45)}
+                  ${buildAttrPanel(state.attrB, 366, "#d97706", "#fde68a", "#b45309", 45)}
+                  ${[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((t) => `<text x="${(42 + (t / 100) * 604).toFixed(1)}" y="402" font-size="11.5" text-anchor="middle" fill="#475569" font-weight="bold">${t}分</text>`).join("")}
+                </svg>
+                <p class="text-xs text-slate-600 leading-relaxed">💡 色の帯は箱ひげ図（四分位範囲）ではなく、<strong>「平均 ± 1標準偏差（偏差値40〜60・正規分布なら約68%が入る『普段どおり』の範囲）」</strong>です。同じ「<strong>45分待ち</strong>（紫の点線）」でも、帯の外に大きく飛び出す施設（偏差値70超）と帯の中に収まる施設（偏差値40〜60）では珍しさがまったく変わります。ドットにマウスを重ねると各区間の件数が見られます。</p>`;
+            } else {
+              const mathScores = [90, 79, 81, 71, 77, 76, 78, 79, 79, 80];
+              const engScores  = [90, 59, 62, 95, 98, 72, 70, 93, 79, 72];
+              const sPos = (v) => 44 + ((v - 55) / 48) * 596;
+              const drawSlidePanel = (scores, baseY, title, sdTxt, devTxt, color, bandFill, bandStroke) => {
+                const sdNum = Number(sdTxt);
+                const cntMap = {};
+                const dots = scores.map((v, i) => {
+                  const st = cntMap[v] || 0;
+                  cntMap[v] = st + 1;
+                  const cy = baseY - 12 - st * 18;
+                  const isA = i === 0;
+                  return `<circle cx="${sPos(v).toFixed(1)}" cy="${cy}" r="${isA ? 8 : 6.5}" fill="${isA ? "#e11d48" : color}" stroke="#fff" stroke-width="1.5"/>
+                          ${isA ? `<text x="${sPos(v).toFixed(1)}" y="${cy - 12}" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#be123c">Aさん90点</text>` : ""}`;
+                }).join("");
+                const bL = sPos(79 - sdNum), bR = sPos(79 + sdNum);
+                const bMid = (bL + bR) / 2;
+                const topY = baseY - 76;
+                return `
+                  <rect x="${bL.toFixed(1)}" y="${topY}" width="${Math.max(2, bR - bL).toFixed(1)}" height="76" fill="${bandFill}" opacity="0.5"/>
+                  <line x1="${bL.toFixed(1)}" y1="${topY}" x2="${bL.toFixed(1)}" y2="${baseY + 4}" stroke="${bandStroke}" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <line x1="${bR.toFixed(1)}" y1="${topY}" x2="${bR.toFixed(1)}" y2="${baseY + 4}" stroke="${bandStroke}" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <line x1="44" y1="${baseY}" x2="640" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>
+                  <line x1="${sPos(79).toFixed(1)}" y1="${topY}" x2="${sPos(79).toFixed(1)}" y2="${baseY}" stroke="#334155" stroke-width="1.8" stroke-dasharray="4 3"/>
+                  ${dots}
+                  <text x="44" y="${topY - 8}" font-size="13.5" font-weight="bold" fill="#0f172a">${title}</text>
+                  <text x="640" y="${topY - 8}" font-size="12" text-anchor="end" font-weight="bold" fill="#334155">平均79点 ／ 標準偏差 s = ${sdTxt} ／ Aさんの偏差値 ${devTxt}</text>
+                  <text x="${bMid.toFixed(1)}" y="${baseY + 15}" font-size="11" text-anchor="middle" font-weight="bold" fill="${bandStroke}">← 平均±1σ（偏差値40〜60）→</text>`;
+              };
+              distSectionHtml = `
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+                  <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3.5 h-3 rounded-xs bg-sky-200 border border-sky-500"></span><span class="inline-block w-3.5 h-3 rounded-xs bg-amber-200 border border-amber-500 -ml-1"></span>色の帯：平均 ± 1標準偏差（±1σ）＝ 偏差値 40〜60 の範囲</span>
+                  <span class="inline-flex items-center gap-1 text-slate-700"><span class="inline-block w-3.5 border-t-2 border-dashed border-slate-700"></span>平均 79点（偏差値50）</span>
+                  <span class="inline-flex items-center gap-1 text-rose-700"><span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600"></span>Aさん（90点）</span>
+                </div>
+                <svg viewBox="0 0 680 278" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+                  ${drawSlidePanel(mathScores, 104, "📘 数学（ばらつきが小さい）", "4.5", "74.4", "#0284c7", "#bae6fd", "#0369a1")}
+                  ${drawSlidePanel(engScores, 232, "📗 英語（ばらつきが大きい）", "13.4", "58.2", "#d97706", "#fde68a", "#b45309")}
+                  ${[60, 70, 79, 90, 100].map((t) => `<text x="${sPos(t).toFixed(1)}" y="268" font-size="12" text-anchor="middle" fill="${t === 79 ? "#0f172a" : "#475569"}" font-weight="bold">${t === 79 ? "平均79点" : t + "点"}</text>`).join("")}
+                </svg>
+                <p class="text-xs text-slate-600">同じ「90点」でも、点数が密集している数学（s=4.5）では帯（偏差値40〜60）を大きく飛び出して<strong>偏差値74.4</strong>、ばらつきが大きい英語（s=13.4）では帯の中に収まり<strong>偏差値58.2</strong>になります。</p>`;
+            }
+
+            const bandMid = Math.min(545, Math.max(95, (bandL + bandR) / 2));
+            bodyHtml = `
+              <div class="space-y-4 text-xs">
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <strong class="text-xs sm:text-sm text-slate-900">🎚️ 5つ目の待ち時間（赤い点）を動かして、平均・中央値・標準偏差の動きを体感しよう (p.83-84)</strong>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-xpreset="50" class="m7-x-preset px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">通常 (50分)</button>
+                      <button type="button" data-xpreset="100" class="m7-x-preset px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold cursor-pointer">混雑 (100分)</button>
+                      <button type="button" data-xpreset="240" class="m7-x-preset px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold cursor-pointer">記録ミス (240分)</button>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="font-bold text-slate-700 shrink-0">データ：[20, 30, 30, 40, <strong class="text-rose-600">${state.xVal}</strong>] 分</span>
+                    <input id="m7-x-slider" type="range" min="10" max="240" step="5" value="${state.xVal}" class="flex-1 accent-rose-600">
+                  </div>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+                    <span class="inline-flex items-center gap-1.5"><span class="inline-block w-3.5 h-3 rounded-xs bg-sky-200 border border-sky-500"></span>水色の帯：平均 ± 1標準偏差（±1σ）＝ 偏差値 40〜60 の範囲</span>
+                    <span class="inline-flex items-center gap-1 text-red-700"><span class="inline-block w-3.5 border-t-2 border-red-600"></span>平均値（偏差値50）</span>
+                    <span class="inline-flex items-center gap-1 text-emerald-700"><span class="inline-block w-3.5 border-t-2 border-dashed border-emerald-700"></span>中央値</span>
+                  </div>
+                  <svg viewBox="0 0 640 176" class="w-full h-auto max-h-52 bg-slate-50 rounded-xl border border-slate-200">
+                    <rect x="${bandL.toFixed(1)}" y="34" width="${Math.max(3, bandR - bandL).toFixed(1)}" height="82" fill="#bae6fd" opacity="0.55"/>
+                    <line x1="${bandL.toFixed(1)}" y1="34" x2="${bandL.toFixed(1)}" y2="120" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <line x1="${bandR.toFixed(1)}" y1="34" x2="${bandR.toFixed(1)}" y2="120" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <line x1="36" y1="104" x2="604" y2="104" stroke="#94a3b8" stroke-width="2"/>
+                    <text x="${bandMid.toFixed(1)}" y="138" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#0369a1">← 平均±1σ（偏差値40〜60）→</text>
+                    ${[0, 50, 100, 150, 200, 240].map((t) => `<text x="${xPos(t).toFixed(1)}" y="164" font-size="12" text-anchor="middle" fill="#475569" font-weight="bold">${t}分</text>`).join("")}
+                    <line x1="${xPos(med).toFixed(1)}" y1="24" x2="${xPos(med).toFixed(1)}" y2="120" stroke="#15803d" stroke-width="2.5" stroke-dasharray="5 3"/>
+                    <text x="${xPos(med).toFixed(1)}" y="18" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#15803d">中央値 ${med}分</text>
+                    <line x1="${xPos(mu).toFixed(1)}" y1="34" x2="${xPos(mu).toFixed(1)}" y2="120" stroke="#dc2626" stroke-width="3"/>
+                    <text x="${Math.min(570, Math.max(70, xPos(mu))).toFixed(1)}" y="48" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#dc2626">平均 ${mu.toFixed(1)}分</text>
+                    ${dotsSvg}
+                  </svg>
+                  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    <div class="bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-rose-700 font-bold">平均値</span><strong class="text-base text-rose-900">${mu.toFixed(1)}分</strong></div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-emerald-700 font-bold">中央値</span><strong class="text-base text-emerald-900">${med}分</strong></div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-slate-600 font-bold">最頻値</span><strong class="text-base text-slate-900">${modeLabel}</strong></div>
+                    <div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-sky-700 font-bold">分散（ばらつき具合・$s^2$）</span><strong class="text-base text-sky-900">${variance.toFixed(1)}</strong></div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-indigo-700 font-bold">標準偏差 ($s$)</span><strong class="text-base text-indigo-900">${sd.toFixed(1)}分</strong></div>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed">💡 水色の帯は箱ひげ図の四分位範囲ではなく、<strong>「平均 ± 1標準偏差（±1σ）＝ 偏差値 40〜60 の範囲（正規分布なら全体の約68%が入る『普段どおり』の目安）」</strong>です。赤い点を <strong>240分</strong> まで引っ張ると、<strong>平均値と標準偏差（帯の幅）は大きく跳ね上がるのに、中央値は30分のまま動かない</strong>ことが一目で分かります。</p>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <strong class="text-xs sm:text-sm text-slate-900">🎯 分布の広がり（ドット積み上げ分布）と偏差値 (p.85-86)</strong>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" data-dist="park" class="m7-dist-btn px-3 py-1 rounded-lg font-bold cursor-pointer ${state.distMode === "park" ? "bg-[#0f2942] text-white" : "bg-slate-100 hover:bg-slate-200 text-slate-700"}">🎢 テーマパーク実データ</button>
+                      <button type="button" data-dist="slide" class="m7-dist-btn px-3 py-1 rounded-lg font-bold cursor-pointer ${state.distMode === "slide" ? "bg-[#0f2942] text-white" : "bg-slate-100 hover:bg-slate-200 text-slate-700"}">📘 スライド p.85（数学 vs 英語）</button>
+                    </div>
+                  </div>
+                  ${distSectionHtml}
+                </div>
+              </div>`;
+          } else if (state.tab === "scale") {
+            const rawVals = [20, 35, 50, 65, 80];
+            const mu = ParkData.mean(rawVals), sd = ParkData.std(rawVals);
+            const mn = Math.min(...rawVals), mx = Math.max(...rawVals);
+            const trans = rawVals.map((v) => {
+              if (state.scaleMode === "z") return Number(((v - mu) / sd).toFixed(2));
+              if (state.scaleMode === "norm") return Number(((v - mn) / (mx - mn)).toFixed(2));
+              return v;
+            });
+            const unitTxt = state.scaleMode === "raw" ? "分（元の尺度）" : state.scaleMode === "z" ? "z値（平均 0・標準偏差 1）" : "正規化値（0 〜 1）";
+            const descTxt = state.scaleMode === "raw"
+              ? "元の待ち時間データです。他の項目（例：売店売上 数十万円）と桁が違うため、そのまま機械学習に入れると桁の大きい項目に引きずられます。"
+              : state.scaleMode === "z"
+              ? "標準化（z変換：p.90）：「(元の値 − 平均) ÷ 標準偏差」で変換。平均が 0、標準偏差が 1 に揃いますが、点同士の並び方（分布の形）は変わりません。"
+              : "正規化（Min-Max：p.90）：最小値を 0、最大値を 1 に収まるように変換。範囲が 0〜1 に揃いますが、極端な外れ値があると残りの値が偏りやすくなります。";
+
+            const oPos = (v) => 36 + (Math.min(250, Math.max(0, v)) / 250) * 568;
+            const evidenceHtml = state.outlierChecked ? `
+              <div class="bg-slate-50 border border-slate-300 rounded-xl p-3.5 space-y-2.5">
+                <div class="font-extrabold text-slate-900">📋 実データ確認：${outlier.date}（${outlier.day_of_week}・天気 ${outlier.weather}・来園者 ${Number(outlier.park_visitors).toLocaleString()}人）の ${outlier.attraction}</div>
+                <div class="overflow-x-auto border border-slate-200 rounded-lg bg-white">
+                  <table class="w-full text-[11px] text-left border-collapse">
+                    <thead class="bg-slate-800 text-white">
+                      <tr><th class="p-1.5">時刻</th><th class="p-1.5">公式待ち時間</th><th class="p-1.5">一般列</th><th class="p-1.5">出口評価</th><th class="p-1.5">運休</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      ${sameDayRows.map((r) => {
+                        const isHit = r.wait_time_min >= 180;
+                        return `<tr class="${isHit ? "bg-rose-100 font-extrabold text-rose-900" : "even:bg-slate-50"}">
+                          <td class="p-1.5">${r.hour}:00</td>
+                          <td class="p-1.5">${r.wait_time_min}分${isHit ? " ⚠️" : ""}</td>
+                          <td class="p-1.5">${r.wait_standby_min}分</td>
+                          <td class="p-1.5">${r.satisfaction_1to5}</td>
+                          <td class="p-1.5">${r.downtime_flag ? "運休" : "通常"}</td>
+                        </tr>`;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-700 leading-relaxed">
+                  <li><strong>前後1時間との矛盾：</strong>10:00 だけ突然 240分（4時間待ち）なのに、1時間後の 11:00 は 45分。4時間待ちの列が1時間で45分には縮まない。</li>
+                  <li><strong>当日の状況との矛盾：</strong>平日の通常混雑（来園者 ${Number(outlier.park_visitors).toLocaleString()}人）、出口評価も ${outlier.satisfaction_1to5} と平常並み。</li>
+                  <li><strong>不自然な固定値：</strong>全データ中の180分超 <strong>${allOutliers.length}件すべてがぴったり「240分」</strong>（日付・施設バラバラ）。センサー上限エラーや誤入力の典型パターン。</li>
+                </ul>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-950 font-bold">
+                  ⭕ 結論：統計（平均±3σ）で見つけた「外れ値」に対し、前後データや現場確認で原因が判明して初めて<strong>「異常値（記録ミス）」として除外する根拠</strong>ができます（p.91）。
+                </div>
+              </div>` : "";
+
+            bodyHtml = `
+              <div class="space-y-4 text-xs">
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <strong class="text-xs sm:text-sm text-slate-900">📐 パートA：スケーリング切替（スライド p.90）— 分布の形は変わらず、目盛りだけが揃う！</strong>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" data-sc="raw" class="m7-sc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.scaleMode === "raw" ? "bg-[#0f2942] text-white" : "bg-slate-100"}">元の値 (分)</button>
+                      <button type="button" data-sc="z" class="m7-sc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.scaleMode === "z" ? "bg-sky-600 text-white" : "bg-slate-100"}">標準化 (z変換)</button>
+                      <button type="button" data-sc="norm" class="m7-sc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.scaleMode === "norm" ? "bg-emerald-600 text-white" : "bg-slate-100"}">正規化 (0〜1)</button>
+                    </div>
+                  </div>
+                  <svg viewBox="0 0 640 115" class="w-full h-auto max-h-36 bg-slate-50 rounded-xl border border-slate-200">
+                    <line x1="56" y1="58" x2="584" y2="58" stroke="#94a3b8" stroke-width="2"/>
+                    ${trans.map((val, i) => {
+                      const cx = 56 + (i / 4) * 528;
+                      return `<circle cx="${cx}" cy="58" r="9" fill="${state.scaleMode === "raw" ? "#0f2942" : state.scaleMode === "z" ? "#0284c7" : "#059669"}" stroke="#fff" stroke-width="2"/>
+                        <text x="${cx}" y="34" font-size="14" text-anchor="middle" font-weight="bold" fill="#0f172a">${val}</text>
+                        <text x="${cx}" y="92" font-size="12" text-anchor="middle" fill="#64748b">元: ${rawVals[i]}分</text>`;
+                    }).join("")}
+                  </svg>
+                  <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-slate-800 leading-relaxed">
+                    <strong>現在の尺度：${unitTxt}</strong><br>${descTxt}
+                  </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                  <strong class="text-xs sm:text-sm text-slate-900">🚨 パートB：外れ値と異常値の見極め ＆ 欠損値（スライド p.91）</strong>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5"><strong>① 外れ値：</strong>他のデータと比べて極端に離れた値（目安：平均 ± 3σ 以上）</div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-lg p-2.5"><strong>② 異常値：</strong>外れ値のうち、計測ミス・入力ミスなど<strong>離れている理由が判明している値</strong></div>
+                  </div>
+                  <p class="text-slate-600 leading-relaxed"><strong>Step 1（統計で「外れ値候補」を拾う）：</strong>実データ（${outlier.attraction}）の通常時は平均 <strong>${ParkData.fmt(attrMu)}分</strong>・標準偏差 <strong>${ParkData.fmt(attrSd)}分</strong> ➔ 外れ値の目安（平均＋3σ）は <strong>${ParkData.fmt(limit3s)}分</strong>。これを大きく超える <strong>240分</strong> が見つかりました。</p>
+                  <svg viewBox="0 0 640 120" class="w-full h-auto max-h-36 bg-slate-50 rounded-xl border border-slate-200">
+                    <rect x="${oPos(Math.max(0, attrMu - 3 * attrSd)).toFixed(1)}" y="30" width="${(oPos(limit3s) - oPos(Math.max(0, attrMu - 3 * attrSd))).toFixed(1)}" height="50" fill="#dcfce7" stroke="#16a34a" stroke-dasharray="4 3" stroke-width="1.5"/>
+                    <line x1="36" y1="56" x2="604" y2="56" stroke="#94a3b8" stroke-width="2"/>
+                    <line x1="${oPos(limit3s).toFixed(1)}" y1="20" x2="${oPos(limit3s).toFixed(1)}" y2="90" stroke="#d97706" stroke-width="2.5"/>
+                    <text x="${oPos(limit3s).toFixed(1)}" y="108" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#b45309">平均+3σ (${ParkData.fmt(limit3s)}分)</text>
+                    <circle cx="${oPos(attrMu).toFixed(1)}" cy="56" r="7" fill="#15803d" stroke="#fff" stroke-width="1.5"/>
+                    <text x="${oPos(attrMu).toFixed(1)}" y="22" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#15803d">平均 ${ParkData.fmt(attrMu)}分</text>
+                    <circle cx="${oPos(240).toFixed(1)}" cy="56" r="9.5" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+                    <text x="${Math.min(558, oPos(240)).toFixed(1)}" y="24" font-size="12.5" text-anchor="middle" font-weight="bold" fill="#dc2626">240分 (外れ値候補)</text>
+                  </svg>
+                  <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50 border border-sky-200 rounded-lg p-3">
+                    <span class="text-slate-800"><strong>🤔 ここだけでは決めつけられない：</strong>240分は「本当の大混雑」かもしれません。どうやって確かめる？</span>
+                    <button type="button" id="m7-btn-check-outlier" class="px-3 py-1.5 rounded-lg bg-[#0f2942] hover:bg-slate-800 text-white font-bold cursor-pointer shrink-0">
+                      ${state.outlierChecked ? "▲ 前後データの確認を閉じる" : "🔍 Step 2：当日の前後時間帯データを確認する"}
+                    </button>
+                  </div>
+                  ${evidenceHtml}
+                  <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-slate-800 leading-relaxed">
+                    <strong>あわせて欠損値も確認（p.91）：</strong> アンケート総合満足度の未回答は、紙回答の60代以上で <strong class="text-rose-700">${ParkData.fmt(naP60 * 100)}%</strong>（それ以外は <strong>${ParkData.fmt(naOther * 100)}%</strong>）。欠損行を機械的に消す前に「偏りがないか」を確認します。
+                  </div>
+                </div>
+              </div>`;
+          } else {
+            const sampleRows = [
+              { id: 1, date: "2026-04-01", weather: "sunny",  wait: 45 },
+              { id: 2, date: "2026-04-02", weather: "cloudy", wait: 38 },
+              { id: 3, date: "2026-04-03", weather: "rainy",  wait: 22 },
+              { id: 4, date: "2026-04-04", weather: "sunny",  wait: 52 }
+            ];
+            let encTable = "";
+            if (state.encMode === "raw") {
+              encTable = `<thead><tr class="bg-slate-800 text-white"><th class="p-1.5">id</th><th class="p-1.5">date</th><th class="p-1.5">weather（質的データ）</th><th class="p-1.5">wait_min</th></tr></thead>
+                <tbody>${sampleRows.map((r) => `<tr class="even:bg-slate-50"><td class="p-1.5">${r.id}</td><td class="p-1.5">${r.date}</td><td class="p-1.5 font-bold text-sky-900">${r.weather}</td><td class="p-1.5">${r.wait}分</td></tr>`).join("")}</tbody>`;
+            } else if (state.encMode === "label") {
+              const map = { sunny: 0, cloudy: 1, rainy: 2 };
+              encTable = `<thead><tr class="bg-slate-800 text-white"><th class="p-1.5">id</th><th class="p-1.5">date</th><th class="p-1.5 bg-amber-600">weather_label (0/1/2)</th><th class="p-1.5">wait_min</th></tr></thead>
+                <tbody>${sampleRows.map((r) => `<tr class="even:bg-slate-50"><td class="p-1.5">${r.id}</td><td class="p-1.5">${r.date}</td><td class="p-1.5 font-extrabold text-amber-900 bg-amber-50">${map[r.weather]}（${r.weather}）</td><td class="p-1.5">${r.wait}分</td></tr>`).join("")}</tbody>`;
+            } else {
+              encTable = `<thead><tr class="bg-slate-800 text-white"><th class="p-1.5">id</th><th class="p-1.5">date</th><th class="p-1.5 bg-emerald-700">is_sunny</th><th class="p-1.5 bg-emerald-700">is_cloudy</th><th class="p-1.5 bg-emerald-700">is_rainy</th><th class="p-1.5">wait_min</th></tr></thead>
+                <tbody>${sampleRows.map((r) => `<tr class="even:bg-slate-50"><td class="p-1.5">${r.id}</td><td class="p-1.5">${r.date}</td>
+                  <td class="p-1.5 font-extrabold ${r.weather === "sunny" ? "bg-emerald-100 text-emerald-900" : "text-slate-400"}">${r.weather === "sunny" ? 1 : 0}</td>
+                  <td class="p-1.5 font-extrabold ${r.weather === "cloudy" ? "bg-emerald-100 text-emerald-900" : "text-slate-400"}">${r.weather === "cloudy" ? 1 : 0}</td>
+                  <td class="p-1.5 font-extrabold ${r.weather === "rainy" ? "bg-emerald-100 text-emerald-900" : "text-slate-400"}">${r.weather === "rainy" ? 1 : 0}</td>
+                  <td class="p-1.5">${r.wait}分</td></tr>`).join("")}</tbody>`;
+            }
+
+            const agesRaw = [20, 22, 26, 27, 30, 38, 41, 50];
+            const discHtml = state.discMode === "raw"
+              ? `<div class="flex flex-wrap gap-1.5">${agesRaw.map((a) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 font-bold text-slate-800">${a}歳</span>`).join("")}</div>
+                 <p class="text-[11px] text-slate-600 mt-1.5">細かい年齢のままだと、それぞれの人数が1人ずつになってしまい「どの層が多いか」が見えにくくなります。</p>`
+              : `<div class="space-y-1.5">
+                  ${[["20代", 4], ["30代", 2], ["40代", 1], ["50代", 1]].map(([lbl, c]) => `
+                    <div class="grid grid-cols-12 items-center gap-2 text-[11px]">
+                      <span class="col-span-2 font-bold text-slate-700">${lbl}</span>
+                      <div class="col-span-8 bg-slate-100 h-4 rounded overflow-hidden"><div class="bg-[#1677a8] h-full" style="width:${(c / 4) * 100}%"></div></div>
+                      <strong class="col-span-2 text-right">${c}人</strong>
+                    </div>`).join("")}
+                </div>
+                <p class="text-[11px] text-emerald-800 font-bold mt-1.5">⭕ 離散化（年代にまとめる）すると「20代が最も多い」という全体の傾向が一目で分かります（p.89）。</p>`;
+
+            bodyHtml = `
+              <div class="space-y-3 text-xs">
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <strong class="text-slate-900">🔢 質的データの数値化：Label vs One-Hot エンコーディング（スライド p.88）</strong>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" data-enc="raw" class="m7-enc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.encMode === "raw" ? "bg-[#0f2942] text-white" : "bg-slate-100"}">元の列</button>
+                      <button type="button" data-enc="label" class="m7-enc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.encMode === "label" ? "bg-amber-600 text-white" : "bg-slate-100"}">Label (0,1,2)</button>
+                      <button type="button" data-enc="onehot" class="m7-enc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.encMode === "onehot" ? "bg-emerald-600 text-white" : "bg-slate-100"}">One-Hot (ダミー変数)</button>
+                    </div>
+                  </div>
+                  <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                    <table class="w-full text-[11px] text-left border-collapse">${encTable}</table>
+                  </div>
+                  <p class="text-[11px] text-slate-600">💡 「晴れ=0, 曇り=1, 雨=2」のような <strong>Label化</strong> は数値の大小関係があると誤解されやすいため、順序のないカテゴリには 0/1 の列に分ける <strong>One-Hotエンコーディング（ダミー変数化）</strong> がよく使われます。</p>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <strong class="text-slate-900">📊 量的データの離散化：細かい年齢 ➔ 年代グループ（スライド p.89）</strong>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-disc="raw" class="m7-disc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.discMode === "raw" ? "bg-[#0f2942] text-white" : "bg-slate-100"}">生の年齢（量的）</button>
+                      <button type="button" data-disc="bin" class="m7-disc-btn px-2.5 py-1 rounded font-bold cursor-pointer ${state.discMode === "bin" ? "bg-sky-600 text-white" : "bg-slate-100"}">年代へ離散化（質的）</button>
+                    </div>
+                  </div>
+                  ${discHtml}
+                </div>
+              </div>`;
+          }
+
+          box.innerHTML = `
+            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">① 記録ミス（240分）を含める／除く (p.83, p.91)</h4>
-                <label class="flex items-center gap-1.5 text-xs font-extrabold text-rose-800 bg-rose-100 px-2.5 py-1 rounded cursor-pointer">
-                  <input type="checkbox" id="m7-outlier-toggle" checked>
-                  <span>240分を含める</span>
-                </label>
+                <h4 class="text-sm font-extrabold text-slate-900">🧮 演習：統計値と4大データ加工を触って直感で理解する (p.83-91)</h4>
+                <div class="flex flex-wrap gap-1.5">
+                  ${tabBtn("stats", "① 代表値・ばらつき・偏差値 (p.83-86)")}
+                  ${tabBtn("scale", "② スケーリング・外れ値/異常値 (p.90-91)")}
+                  ${tabBtn("enc",   "③ 数値化・離散化 (p.88-89)")}
+                </div>
               </div>
-              <p class="text-xs text-slate-600">元データには待ち時間240分という記録ミスがあります。件数が少ないときと多いときで、<strong>平均値</strong>と<strong>中央値</strong>の動き方を比べましょう。</p>
-              <div id="m7-seesaw-box" class="space-y-2 text-xs"></div>
+              ${bodyHtml}
+            </div>
+            ${renderLabSaveBox(m, "", "")}
+          `;
+
+          box.querySelectorAll(".m7-tab-btn").forEach((b) => {
+            b.addEventListener("click", () => { state.tab = b.dataset.m7tab; renderM7(); });
+          });
+          const xSlider = document.getElementById("m7-x-slider");
+          if (xSlider) xSlider.addEventListener("input", () => { state.xVal = Number(xSlider.value); renderM7(); });
+          box.querySelectorAll(".m7-x-preset").forEach((b) => {
+            b.addEventListener("click", () => { state.xVal = Number(b.dataset.xpreset); renderM7(); });
+          });
+          box.querySelectorAll(".m7-dist-btn").forEach((b) => {
+            b.addEventListener("click", () => { state.distMode = b.dataset.dist; renderM7(); });
+          });
+          const selA = document.getElementById("m7-attr-a");
+          const selB = document.getElementById("m7-attr-b");
+          if (selA) selA.addEventListener("change", () => { state.attrA = selA.value; renderM7(); });
+          if (selB) selB.addEventListener("change", () => { state.attrB = selB.value; renderM7(); });
+          box.querySelectorAll(".m7-sc-btn").forEach((b) => {
+            b.addEventListener("click", () => { state.scaleMode = b.dataset.sc; renderM7(); });
+          });
+          const btnOutCheck = document.getElementById("m7-btn-check-outlier");
+          if (btnOutCheck) btnOutCheck.addEventListener("click", () => { state.outlierChecked = !state.outlierChecked; renderM7(); });
+          box.querySelectorAll(".m7-enc-btn").forEach((b) => {
+            b.addEventListener("click", () => { state.encMode = b.dataset.enc; renderM7(); });
+          });
+          box.querySelectorAll(".m7-disc-btn").forEach((b) => {
+            b.addEventListener("click", () => { state.discMode = b.dataset.disc; renderM7(); });
+          });
+          wireLabSaveBox(m, () => `${outlier.date} の ${outlier.attraction} は240分の記録ミス（平均+3σの${ParkData.fmt(limit3s)}分を大きく超過）で平均・標準偏差が大きく動くため除外し、中央値も確認する。満足度の未回答は紙の60代以上で${ParkData.fmt(naP60 * 100)}%と偏っているので、そのまま消すと高年代の声が小さくなる。`);
+          renderMath(box);
+        };
+
+        renderM7();
+        return;
+      }
+
+      // ---- Helper: 講師実演（例題・解答トグル）＋ 復習用・類似4択ペア ----
+      const renderMathDrillPairs = (targetEl, prefix, pairs) => {
+        if (!targetEl) return;
+        targetEl.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 leading-relaxed">
+            <strong>💡 使い方：</strong>左の<strong>「👨‍🏫 講義で実演する例題」</strong>は講師が画面で途中式を開きながら解説します。右の<strong>「📝 復習用・類似4択」</strong>は同じ解き方で試せるDS検定風の問題です（時間調整や休憩・復習時のセルフチェックにご活用ください）。
+          </div>
+          <div class="space-y-3.5">
+            ${pairs.map((p, i) => `
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                  <strong class="text-xs sm:text-sm text-slate-900">${p.title}</strong>
+                  <span class="text-[11px] font-extrabold text-orange-800 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded">スライド ${p.page}</span>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+                  <!-- 左：講師実演（例題） -->
+                  <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-3 flex flex-col justify-between space-y-2.5">
+                    <div class="space-y-1.5">
+                      <span class="inline-block text-[10px] font-extrabold bg-[#0f2942] text-white px-2 py-0.5 rounded">👨‍🏫 講義で実演（例題）</span>
+                      <p class="font-bold text-slate-900 leading-relaxed">${p.demoQ}</p>
+                    </div>
+                    <div class="space-y-2">
+                      <button type="button" data-demo="${prefix}-${i}" class="math-demo-toggle px-3 py-1.5 rounded-lg bg-white hover:bg-sky-100 border border-sky-300 text-sky-900 font-extrabold cursor-pointer">
+                        ▶ 途中式と答えを表示
+                      </button>
+                      <div id="demo-ans-${prefix}-${i}" class="hidden bg-white border border-sky-200 rounded-lg p-2.5 space-y-1 text-slate-800 leading-relaxed">
+                        <div>${p.demoSteps}</div>
+                        <div class="font-extrabold text-emerald-800 pt-0.5">➔ 答え：${p.demoAns}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- 右：復習用・類似4択 -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
+                    <span class="inline-block text-[10px] font-extrabold bg-emerald-700 text-white px-2 py-0.5 rounded">📝 復習用・類似4択（DS検定形式）</span>
+                    <p class="font-bold text-slate-900 leading-relaxed">${p.simQ}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      ${p.simOpts.map((opt, oi) => `
+                        <button type="button" data-sim="${prefix}-${i}" data-oi="${oi}" class="math-sim-opt text-left px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-emerald-50 font-bold text-slate-800 cursor-pointer transition">
+                          ${oi + 1}. ${opt}
+                        </button>`).join("")}
+                    </div>
+                    <div id="sim-fb-${prefix}-${i}" class="hidden rounded-lg p-2 font-bold leading-relaxed"></div>
+                  </div>
+                </div>
+              </div>`).join("")}
+          </div>`;
+
+        targetEl.querySelectorAll(".math-demo-toggle").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ansEl = document.getElementById(`demo-ans-${btn.dataset.demo}`);
+            if (!ansEl) return;
+            const isHidden = ansEl.classList.toggle("hidden");
+            btn.textContent = isHidden ? "▶ 途中式と答えを表示" : "▲ 途中式と答えを隠す";
+          });
+        });
+        targetEl.querySelectorAll(".math-sim-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [pref, idxStr] = btn.dataset.sim.split("-");
+            const idx = Number(idxStr);
+            const oi = Number(btn.dataset.oi);
+            const p = pairs[idx];
+            const isOk = oi === p.simAns;
+            targetEl.querySelectorAll(`.math-sim-opt[data-sim="${pref}-${idx}"]`).forEach((b) => {
+              const bOi = Number(b.dataset.oi);
+              b.className = bOi === p.simAns
+                ? "math-sim-opt text-left px-2.5 py-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-50 font-extrabold text-emerald-950 cursor-pointer"
+                : bOi === oi
+                ? "math-sim-opt text-left px-2.5 py-1.5 rounded-lg border-2 border-rose-400 bg-rose-50 font-bold text-rose-900 cursor-pointer"
+                : "math-sim-opt text-left px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 cursor-pointer";
+            });
+            const fb = document.getElementById(`sim-fb-${pref}-${idx}`);
+            if (fb) {
+              fb.classList.remove("hidden");
+              fb.className = `rounded-lg p-2 font-bold leading-relaxed ${isOk ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-rose-50 border border-rose-200 text-rose-900"}`;
+              fb.innerHTML = `${isOk ? "⭕ 正解！" : "❌ 惜しい！"} ${p.simExp}`;
+              renderMath(fb);
+            }
+          });
+        });
+        renderMath(targetEl);
+      };
+
+      // ---- M8 Lab: Bayes Theorem & Sampling Standard Error + Math Demo/Drill ----
+      if (m.labType === "m8_bayes_and_sampling") {
+        const m8Pairs = [
+          {
+            title: "① 順列（並べる）と組合せ（選ぶだけ）",
+            page: "p.94",
+            demoQ: "5つのアトラクションから3つを選んで「順番に回る」ルート（順列 $_5P_3$）と、順番を問わず3つを「選ぶだけ」（組合せ $_5C_3$）はそれぞれ何通り？",
+            demoSteps: "・順列（順番あり）：$_5P_3 = 5 \\times 4 \\times 3 = 60$ 通り<br>・組合せ（順番なし）：3つの並び替え $3! = 6$ 通りで割る ➔ $_5C_3 = \\frac{60}{6} = 10$ 通り",
+            demoAns: "順列 60通り ／ 組合せ 10通り",
+            simQ: "4種類のパーク限定グッズから2つを選んで「順番を問わずセットにする」組合せ（$_4C_2$）は何通りか？",
+            simOpts: ["4通り", "6通り", "8通り", "12通り"],
+            simAns: 1,
+            simExp: "$_4C_2 = \\frac{4 \\times 3}{2 \\times 1} = 6$ 通りです（順番を区別する順列 $_4P_2$ は12通り）。"
+          },
+          {
+            title: "② 条件付き確率とベイズの定理",
+            page: "p.96 - p.98",
+            demoQ: "1〜6のサイコロを振って「偶数が出たとき」、その目が「4以上」である条件付き確率 $P(4以上|偶数)$ は？",
+            demoSteps: "・分母を「偶数が出た世界」$\\{2, 4, 6\\}$ の3通りに絞る<br>・その中で4以上は $\\{4, 6\\}$ の2通り ➔ $\\frac{2}{3}$",
+            demoAns: "$\\frac{2}{3}$（約66.7%）",
+            simQ: "雨の日（全体20%）に屋内施設が混雑する確率は80%、雨以外の日（80%）に混雑する確率は10%とする。屋内施設が混雑しているとき、外が雨である確率（ベイズの定理）に最も近いものは？",
+            simOpts: ["16.0%", "50.0%", "66.7%", "80.0%"],
+            simAns: 2,
+            simExp: "$\\frac{0.2 \\times 0.8}{0.2 \\times 0.8 + 0.8 \\times 0.1} = \\frac{0.16}{0.24} = \\frac{2}{3} \\approx 66.7\\%$ です。"
+          },
+          {
+            title: "③ 確率分布の見分け方（ベルヌーイ・二項・正規）",
+            page: "p.99 - p.101",
+            demoQ: "「コインを1回投げて表か裏か」「コインを10回投げて表が出る回数」「身長や待ち時間のばらつき」は、それぞれどの確率分布？",
+            demoSteps: "・結果が2通りの1回試行 ＝ <strong>ベルヌーイ分布</strong><br>・ベルヌーイ試行を $n$ 回繰り返した成功回数 ＝ <strong>二項分布</strong><br>・連続値で左右対称の釣鐘型 ＝ <strong>正規分布</strong>",
+            demoAns: "順に ベルヌーイ分布 ／ 二項分布 ／ 正規分布",
+            simQ: "パークの抽選（当選確率20%）に10回挑戦したとき、「合計で何回当選するか」の回数（離散値）が従う確率分布はどれか？",
+            simOpts: ["ベルヌーイ分布", "二項分布", "正規分布", "カイ二乗分布"],
+            simAns: 1,
+            simExp: "成功・失敗の2択（ベルヌーイ試行）を $n=10$ 回繰り返した成功回数は「二項分布」に従います。"
+          },
+          {
+            title: "④ 正規分布の 68-95-99.8% ルール",
+            page: "p.102",
+            demoQ: "待ち時間が「平均40分・標準偏差10分」の正規分布に従うとき、30〜50分（$\\mu \\pm 1\\sigma$）と 20〜60分（$\\mu \\pm 2\\sigma$）にはそれぞれ約何%が入る？",
+            demoSteps: "・30〜50分は平均±1σ ➔ 約 <strong>68.2%</strong>（偏差値40〜60）<br>・20〜60分は平均±2σ ➔ 約 <strong>95.4%</strong>（偏差値30〜70）<br>・10〜70分は平均±3σ ➔ 約 <strong>99.8%</strong>",
+            demoAns: "30〜50分：約68.2% ／ 20〜60分：約95.4%",
+            simQ: "あるテストの点数が「平均60点・標準偏差10点」の正規分布に従うとき、40点〜80点の範囲に収まる受験者の割合として最も適切なものはどれか？",
+            simOpts: ["約 50.0%", "約 68.2%", "約 95.4%", "約 99.8%"],
+            simAns: 2,
+            simExp: "40点〜80点は平均60点から $\\pm 20$ 点 ＝ $\\mu \\pm 2\\sigma$ の範囲なので、約 95.4% です。"
+          },
+          {
+            title: "⑤ 不偏分散と標準誤差",
+            page: "p.105 - p.106",
+            demoQ: "標本から母分散を推定するとき、なぜ $n$ ではなく $n-1$ で割る？ また、母標準偏差 $\\sigma = 10$ のとき $n=25$ と $n=100$ で標準誤差 $\\frac{\\sigma}{\\sqrt{n}}$ はどう変わる？",
+            demoSteps: "・標本分散は母分散より小さくなりやすいため $n-1$ で割って補正する（不偏分散）<br>・$n=25$：$\\frac{10}{\\sqrt{25}} = 2.0$ ／ $n=100$：$\\frac{10}{\\sqrt{100}} = 1.0$（サンプルを4倍にすると誤差は半分）",
+            demoAns: "不偏分散は $n-1$ で割る ／ 標準誤差は 2.0 ➔ 1.0（半分）",
+            simQ: "母標準偏差 $\\sigma = 12$ の母集団から、サンプルサイズ $n = 36$ の標本を抽出したときの標準誤差（$\\frac{\\sigma}{\\sqrt{n}}$）はいくつか？",
+            simOpts: ["0.33", "2", "6", "12"],
+            simAns: 1,
+            simExp: "標準誤差 $= \\frac{12}{\\sqrt{36}} = \\frac{12}{6} = 2$ です。サンプルサイズ $n$ が大きいほど小さくなります。"
+          }
+        ];
+
+        const aprRows = PARK.survey_clean.filter((r) => r.date.startsWith("2026-04") && r.overall_sat !== null);
+        const junRows = PARK.survey_clean.filter((r) => r.date.startsWith("2026-06") && r.overall_sat !== null);
+        const pop = aprRows.map((r) => r.overall_sat);
+        const mu = ParkData.mean(pop), sigma = ParkData.std(pop);
+        const junMean = ParkData.mean(junRows.map((r) => r.overall_sat));
+        const junN = junRows.length;
+        const se15 = sigma / Math.sqrt(15);
+        const seMon = sigma / Math.sqrt(junN);
+        const draw = (n) => {
+          const out = [];
+          for (let k = 0; k < n; k++) out.push(pop[Math.floor(Math.random() * pop.length)]);
+          return ParkData.mean(out);
+        };
+        const m8State = {
+          tab: "sim",
+          step: 1,
+          means15: Array.from({ length: 20 }, () => draw(15)),
+          meansMon: Array.from({ length: 20 }, () => draw(junN))
+        };
+
+        const aprPaperPct = Math.round((aprRows.filter((r) => r.channel === "paper").length / aprRows.length) * 100);
+        const junPaperPct = Math.round((junRows.filter((r) => r.channel === "paper").length / junRows.length) * 100);
+        const isYoung = (r) => r.age_group === "10代以下" || r.age_group === "20代" || r.age_group === "30代";
+        const aprYoungPct = Math.round((aprRows.filter(isYoung).length / aprRows.length) * 100);
+        const junYoungPct = Math.round((junRows.filter(isYoung).length / junRows.length) * 100);
+
+        const ratingCounts = [1, 2, 3, 4, 5].map((s) => ({ score: s, cnt: pop.filter((v) => Math.round(v) === s).length }));
+        const maxRatingCnt = Math.max(1, ...ratingCounts.map((r) => r.cnt));
+
+        const buildSimSvg = (means, se, nLabel, redVal, redLabel) => {
+          const xMin = 3.2, xMax = 4.4;
+          const xPos = (v) => 48 + ((Math.min(xMax, Math.max(xMin, v)) - xMin) / (xMax - xMin)) * 552;
+          const baseY = 122;
+          const peakH = 74;
+          const loVal = mu - 2 * se, hiVal = mu + 2 * se;
+          const bandL = xPos(loVal), bandR = xPos(hiVal);
+          const bellY = (v) => {
+            const z = (v - mu) / se;
+            return baseY - peakH * Math.exp(-0.5 * z * z);
+          };
+          const steps = 60;
+          const curvePts = [];
+          for (let i = 0; i <= steps; i++) {
+            const v = xMin + (i / steps) * (xMax - xMin);
+            curvePts.push(`${xPos(v).toFixed(1)},${bellY(v).toFixed(1)}`);
+          }
+          const areaPts = [`${bandL.toFixed(1)},${baseY}`];
+          for (let i = 0; i <= 32; i++) {
+            const v = Math.max(xMin, loVal) + (i / 32) * (Math.min(xMax, hiVal) - Math.max(xMin, loVal));
+            areaPts.push(`${xPos(v).toFixed(1)},${bellY(v).toFixed(1)}`);
+          }
+          areaPts.push(`${bandR.toFixed(1)},${baseY}`);
+
+          const dots = means.map((v, i) => {
+            const cy = baseY - 6 - (i % 2) * 8;
+            return `<circle cx="${xPos(v).toFixed(1)}" cy="${cy}" r="4.2" fill="#0284c7" opacity="0.85" stroke="#fff" stroke-width="1"><title>抽出${i + 1}回目：平均 ${v.toFixed(2)}</title></circle>`;
+          }).join("");
+          const ticks = [3.2, 3.4, 3.6, 3.8, 4.0, 4.2, 4.4].map((t) => `<text x="${xPos(t).toFixed(1)}" y="156" font-size="11.5" text-anchor="middle" fill="#475569" font-weight="bold">${t.toFixed(1)}</text>`).join("");
+          const redX = xPos(redVal);
+          const wideEnough = (bandR - bandL) >= 95;
+          const leftRejW = Math.max(0, bandL - 48);
+          const rightRejW = Math.max(0, 600 - bandR);
+          return `
+            <svg viewBox="0 0 640 166" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+              ${leftRejW > 2 ? `<rect x="48" y="42" width="${leftRejW.toFixed(1)}" height="${baseY - 42}" fill="#fecdd3" opacity="0.35"/>` : ""}
+              ${rightRejW > 2 ? `<rect x="${bandR.toFixed(1)}" y="42" width="${rightRejW.toFixed(1)}" height="${baseY - 42}" fill="#fecdd3" opacity="0.35"/>` : ""}
+              ${leftRejW > 54 ? `<text x="${(48 + leftRejW / 2).toFixed(1)}" y="56" font-size="10" text-anchor="middle" font-weight="bold" fill="#be123c">棄却域 (外2.5%)</text>` : ""}
+              ${rightRejW > 54 ? `<text x="${(bandR + rightRejW / 2).toFixed(1)}" y="56" font-size="10" text-anchor="middle" font-weight="bold" fill="#be123c">棄却域 (外2.5%)</text>` : ""}
+              <polygon points="${areaPts.join(" ")}" fill="#bbf7d0" opacity="0.78"/>
+              <polyline fill="none" stroke="#15803d" stroke-width="2" points="${curvePts.join(" ")}"/>
+              <line x1="${bandL.toFixed(1)}" y1="42" x2="${bandL.toFixed(1)}" y2="${baseY + 4}" stroke="#15803d" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <line x1="${bandR.toFixed(1)}" y1="42" x2="${bandR.toFixed(1)}" y2="${baseY + 4}" stroke="#15803d" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <line x1="48" y1="${baseY}" x2="600" y2="${baseY}" stroke="#94a3b8" stroke-width="1.8"/>
+              <line x1="${xPos(mu).toFixed(1)}" y1="38" x2="${xPos(mu).toFixed(1)}" y2="${baseY + 4}" stroke="#0f2942" stroke-width="1.8" stroke-dasharray="4 3"/>
+              ${dots}
+              <line x1="${redX.toFixed(1)}" y1="24" x2="${redX.toFixed(1)}" y2="${baseY}" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2"/>
+              <circle cx="${redX.toFixed(1)}" cy="${baseY}" r="8" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+              <text x="${Math.min(545, Math.max(95, redX)).toFixed(1)}" y="18" font-size="12" text-anchor="middle" font-weight="bold" fill="#be123c">${redLabel}</text>
+              <text x="${xPos(mu).toFixed(1)}" y="34" font-size="11" text-anchor="middle" font-weight="bold" fill="#0f2942">4月平均 ${mu.toFixed(2)}</text>
+              ${wideEnough
+                ? `<text x="${bandL.toFixed(1)}" y="${baseY + 16}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#166534">${loVal.toFixed(2)}</text>
+                   <text x="${bandR.toFixed(1)}" y="${baseY + 16}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#166534">${hiVal.toFixed(2)}</text>`
+                : `<text x="${xPos(mu).toFixed(1)}" y="${baseY + 16}" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#166534">95%範囲：${loVal.toFixed(2)}〜${hiVal.toFixed(2)}</text>`}
+              <text x="8" y="${baseY + 4}" font-size="11.5" font-weight="bold" fill="#334155">${nLabel}</text>
+              ${ticks}
+            </svg>`;
+        };
+
+        const renderM8Sim = () => {
+          const panel = document.getElementById("m8-panel-sim");
+          if (!panel) return;
+          const st = m8State.step;
+          const stepBtn = (num, lbl) => `
+            <button type="button" data-m8step="${num}" class="m8-step-btn px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition ${
+              st >= num ? "bg-sky-700 text-white" : "bg-white border border-slate-300 text-slate-600 hover:bg-slate-50"
+            }">${st >= num ? "✅ " : ""}${lbl}</button>`;
+
+          const whyNormalHtml = `
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
+              <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-3 space-y-1.5 text-xs">
+                <div class="font-extrabold text-indigo-950">⚖️ 仮説検定のルール（帰無仮説を立てて「棄却」できるか確かめる）</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                  <div class="bg-white border border-indigo-200 rounded p-2"><strong class="text-slate-800">帰無仮説（$H_0$）：</strong>6月も本当は4月と変わらない（<strong>差はたまたまの誤差にすぎない</strong>）</div>
+                  <div class="bg-white border border-rose-200 rounded p-2"><strong class="text-rose-800">対立仮説（$H_1$）：</strong>6月は4月と<strong>本当に差がある</strong>（誤差ではない）</div>
+                </div>
+                <p class="text-[11px] text-indigo-900 leading-relaxed"><strong>判定ルール（有意水準 5%）：</strong>もし帰無仮説（誤差にすぎない）が正しいなら、平均点の95%は<strong>緑の釣鐘（平均 ± 2×標準誤差）</strong>に収まります。外側の<strong>赤い棄却域（計5%）</strong>に飛び出したら、「たまたま起きるには確率が低すぎる」として<strong>帰無仮説を棄却</strong>します。</p>
+              </div>
+              <div class="text-xs font-extrabold text-slate-800">💡 なぜ「正規分布の95%ルール」が使えるの？（中心極限定理のイメージ）</div>
+              <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-2 text-[11px]">
+                <div class="md:col-span-5 bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1.5">
+                  <div class="font-bold text-slate-700">① もとの1人ひとりの点数（4月 ${pop.length.toLocaleString()}件・標準偏差 σ = ${sigma.toFixed(2)}）</div>
+                  <div class="flex items-end justify-around h-16 pt-2 px-2 gap-1.5 bg-white rounded border border-slate-200">
+                    ${ratingCounts.map((r) => `
+                      <div class="flex flex-col items-center justify-end h-full flex-1">
+                        <div class="w-full max-w-[26px] bg-slate-400 rounded-t" style="height:${Math.max(8, Math.round((r.cnt / maxRatingCnt) * 100))}%"></div>
+                        <span class="text-[10px] font-bold text-slate-600 mt-0.5">${r.score}点</span>
+                      </div>`).join("")}
+                  </div>
+                  <div class="text-slate-600">1〜5点の偏った形（正規分布ではない）</div>
+                </div>
+                <div class="md:col-span-1 text-center font-extrabold text-sky-700 text-xs">
+                  <span class="hidden md:inline">➔</span><span class="md:hidden">⬇</span><br><span class="text-[10px]">平均をとる</span>
+                </div>
+                <div class="md:col-span-5 bg-emerald-50/70 border border-emerald-200 rounded-lg p-2.5 space-y-1.5">
+                  <div class="font-bold text-emerald-950">② n人選んで出した「平均点」の散らばり</div>
+                  <svg viewBox="0 0 220 56" class="w-full h-16 bg-white rounded border border-emerald-200">
+                    <path d="M 12 46 Q 60 45 86 20 Q 110 -2 134 20 Q 160 45 208 46 Z" fill="#bbf7d0" opacity="0.7"/>
+                    <path d="M 12 46 Q 60 45 86 20 Q 110 -2 134 20 Q 160 45 208 46" fill="none" stroke="#15803d" stroke-width="2"/>
+                    <line x1="110" y1="6" x2="110" y2="48" stroke="#0f2942" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <text x="110" y="54" font-size="9" text-anchor="middle" font-weight="bold" fill="#166534">平均 ± 2×標準誤差（約95%が入る）</text>
+                  </svg>
+                  <div class="text-emerald-900 font-bold">「平均点」を集めると自然と釣鐘型（正規分布）に近づく！</div>
+                </div>
+              </div>
+            </div>`;
+
+          const dayExample = Number((mu - 0.2).toFixed(2));
+          const lo15 = (mu - 2 * se15).toFixed(2), hi15 = (mu + 2 * se15).toFixed(2);
+          const loMon = (mu - 2 * seMon).toFixed(2), hiMon = (mu + 2 * seMon).toFixed(2);
+          const step1Html = `
+            <div class="bg-white border border-sky-200 rounded-xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <strong class="text-xs sm:text-sm text-slate-900">Step 1：「1日単位（n = 15人）」で帰無仮説を棄却できるか？ (p.104-106)</strong>
+                <button type="button" id="m8-btn-redraw" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold px-3 py-1 rounded-lg cursor-pointer">🎲 20回引き直す</button>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">帰無仮説（本当は4月と変わらない）が正しいと仮定し、4月から15人を20回ランダム抽出。人数が少ないので緑の95%範囲が広く、1日分が -0.2 下がった <strong>${dayExample}</strong> は緑の中にスッポリ入ります。</p>
+              ${buildSimSvg(m8State.means15, se15, "n=15", dayExample, `6月1日分の例：${dayExample}（緑の中）`)}
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-slate-500 font-bold">標準誤差（平均のブレ）</span><strong class="text-base text-slate-900">±${se15.toFixed(2)} 点</strong><span class="block text-[10px] text-slate-500">${sigma.toFixed(2)} ÷ √15</span></div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-emerald-800 font-bold">緑の範囲（95%・棄却不可）</span><strong class="text-base text-emerald-950">${lo15} 〜 ${hi15}</strong><span class="block text-[10px] text-emerald-700">4月平均 ± 2×標準誤差</span></div>
+                <div class="bg-amber-50 border border-amber-300 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-amber-800 font-bold">検定の判定（${dayExample}）</span><strong class="text-sm text-amber-950">帰無仮説を棄却できない</strong><span class="block text-[10px] text-amber-800">たまたまの誤差かもしれない</span></div>
+              </div>
+              ${st === 1 ? `<div class="flex justify-end"><button type="button" data-m8step="2" class="m8-step-btn px-4 py-2 rounded-lg bg-[#0f2942] hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">▶ Step 2：1か月分（n = ${junN}人）で帰無仮説を検定する</button></div>` : ""}
+            </div>`;
+
+          const step2Html = st >= 2 ? `
+            <div class="bg-white border border-emerald-300 rounded-xl p-4 space-y-3">
+              <strong class="text-xs sm:text-sm text-slate-900">Step 2：「1か月分（n = ${junN}人）」に増やすと、6月平均は赤い棄却域へ！ (p.102, p.106)</strong>
+              <p class="text-xs text-slate-600 leading-relaxed">同じ横軸のまま人数を <strong>${junN}人</strong> に増やすと、緑の95%範囲がキュッと狭くなります。実際の6月平均 <strong>${junMean.toFixed(2)}</strong> は赤い棄却域（外側5%）に大きく飛び出しています。</p>
+              ${buildSimSvg(m8State.meansMon, seMon, `n=${junN}`, junMean, `6月平均 ${junMean.toFixed(2)}（棄却域！）`)}
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-slate-500 font-bold">標準誤差（平均のブレ）</span><strong class="text-base text-slate-900">±${seMon.toFixed(2)} 点</strong><span class="block text-[10px] text-slate-500">${sigma.toFixed(2)} ÷ √${junN}</span></div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-emerald-800 font-bold">緑の範囲（95%・棄却不可）</span><strong class="text-base text-emerald-950">${loMon} 〜 ${hiMon}</strong><span class="block text-[10px] text-emerald-700">4月平均 ± 2×標準誤差</span></div>
+                <div class="bg-rose-50 border border-rose-300 rounded-lg p-2.5 text-center"><span class="block text-[11px] text-rose-800 font-bold">検定の判定（6月平均 ${junMean.toFixed(2)}）</span><strong class="text-sm text-rose-900">帰無仮説を棄却！</strong><span class="block text-[10px] text-rose-800">誤差ではない（統計的に有意）</span></div>
+              </div>
+              ${st === 2 ? `<div class="flex justify-end"><button type="button" data-m8step="3" class="m8-step-btn px-4 py-2 rounded-lg bg-[#0f2942] hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">▶ Step 3：帰無仮説を棄却できた！でも落とし穴は？</button></div>` : ""}
+            </div>` : "";
+
+          const step3Html = st >= 3 ? `
+            <div class="bg-white border border-rose-300 rounded-xl p-4 space-y-2.5">
+              <strong class="text-xs sm:text-sm text-slate-900">Step 3：帰無仮説を棄却できた ➔ では「満足度が本当に悪化した」と即断していい？</strong>
+              <p class="text-xs text-slate-600 leading-relaxed">仮説検定で分かったのは<strong>「たまたまの誤差ではない（統計的に有意な差がある）」</strong>ことまでです。なぜ差が出たのかを確認するため、4月と6月で『答えている人の構成』を比べます。</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5">
+                  <div class="font-extrabold text-slate-800">① 回答方法の内訳（紙 vs アプリ）</div>
+                  <div>4月：紙 <strong>${aprPaperPct}%</strong> ／ アプリ <strong>${100 - aprPaperPct}%</strong></div>
+                  <div class="w-full h-3.5 rounded overflow-hidden flex border border-slate-300"><div class="bg-sky-600 h-full" style="width:${aprPaperPct}%"></div><div class="bg-amber-500 h-full" style="width:${100 - aprPaperPct}%"></div></div>
+                  <div class="pt-1">6月：紙 <strong class="text-rose-700">${junPaperPct}%</strong> ／ アプリ <strong class="text-rose-700">${100 - junPaperPct}%</strong></div>
+                  <div class="w-full h-3.5 rounded overflow-hidden flex border border-slate-300"><div class="bg-sky-600 h-full" style="width:${junPaperPct}%"></div><div class="bg-amber-500 h-full" style="width:${100 - junPaperPct}%"></div></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5">
+                  <div class="font-extrabold text-slate-800">② 年代構成の変化（30代以下 vs 40代以上）</div>
+                  <div>4月：30代以下 <strong>${aprYoungPct}%</strong> ／ 40代以上 <strong>${100 - aprYoungPct}%</strong></div>
+                  <div class="w-full h-3.5 rounded overflow-hidden flex border border-slate-300"><div class="bg-indigo-500 h-full" style="width:${aprYoungPct}%"></div><div class="bg-slate-400 h-full" style="width:${100 - aprYoungPct}%"></div></div>
+                  <div class="pt-1">6月：30代以下 <strong class="text-rose-700">${junYoungPct}%</strong> ／ 40代以上 <strong>${100 - junYoungPct}%</strong></div>
+                  <div class="w-full h-3.5 rounded overflow-hidden flex border border-slate-300"><div class="bg-indigo-500 h-full" style="width:${junYoungPct}%"></div><div class="bg-slate-400 h-full" style="width:${100 - junYoungPct}%"></div></div>
+                </div>
+              </div>
+              <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 text-xs text-rose-950 font-bold leading-relaxed">
+                🎯 最終まとめ：1日単位（n=15）は誤差に埋もれるが、月単位（n=${junN}）なら<strong>誤差を超えた差がある</strong>。ただし6月はアプリ回答のみに変わり回答者層が大きく偏っているため、「本当に悪化したのか・回答層の変化か」は層別して確認する必要がある！
+              </div>
+            </div>` : "";
+
+          panel.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2.5 text-xs">
+                <span class="font-extrabold text-slate-800">🔍 命題：「6月の満足度低下は誤差じゃないと言える？」を3段階で検証</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${stepBtn(1, "Step 1：1日分 (n=15)")}
+                  ${stepBtn(2, `Step 2：1か月分 (n=${junN})`)}
+                  ${stepBtn(3, "Step 3：回答層の落とし穴")}
+                </div>
+              </div>
+              ${whyNormalHtml}
+              ${step1Html}
+              ${step2Html}
+              ${step3Html}
+            </div>`;
+
+          panel.querySelectorAll(".m8-step-btn").forEach((b) => {
+            b.addEventListener("click", () => { m8State.step = Number(b.dataset.m8step); renderM8Sim(); });
+          });
+          const redrawBtn = document.getElementById("m8-btn-redraw");
+          if (redrawBtn) {
+            redrawBtn.addEventListener("click", () => {
+              m8State.means15 = Array.from({ length: 20 }, () => draw(15));
+              m8State.meansMon = Array.from({ length: 20 }, () => draw(junN));
+              renderM8Sim();
+            });
+          }
+          renderMath(panel);
+        };
+
+        box.innerHTML = `
+          <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-slate-900">🎲 演習：6月の低下は誤差？ステップ検証 ＆ 数学実演例題・類似4択 (p.94-106)</h4>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-m8tab="sim" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① 6月の低下は誤差？ ステップ検証 (p.102-106)</button>
+                <button type="button" data-m8tab="drill" class="m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② 👨‍🏫 数学・実演例題 ＆ 類似4択 (p.94-106)</button>
+              </div>
             </div>
 
-            <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-4 space-y-3">
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">② 偏差値・標準化(z変換) 計算機 (p.85-86, p.90)</h4>
-              <p class="text-xs text-slate-600">スライド p.85-86 の数学・英語の例題と、テーマパークの実データを切り替えて比べます。</p>
-              <div class="flex flex-wrap gap-1.5 text-xs">
-                <button type="button" id="m7-preset-math" class="px-2.5 py-1 rounded bg-[#0f2942] text-white font-bold">p.86 数学(s=4.5) vs 英語(s=13.4)</button>
-                <button type="button" id="m7-preset-park" class="px-2.5 py-1 rounded bg-white border border-slate-300 font-bold">パーク：Sky Coaster と Wonder Carousel の最長待ち</button>
-              </div>
-              <div id="m7-dev-result" class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-1.5"></div>
-              <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-1">
-                <strong>③ 欠損は偏っていないか（アンケートの総合満足度の未回答）</strong>
-                <div>紙で回答した60代以上：<strong class="text-rose-700">${ParkData.fmt(naP60 * 100)}%</strong> ／ それ以外の回答者：<strong>${ParkData.fmt(naOther * 100)}%</strong></div>
-                <div class="text-slate-600">未回答の行をそのまま消すと、どの年代の声が小さくなるでしょうか？</div>
-              </div>
-            </div>
+            <div id="m8-panel-sim"></div>
+            <div id="m8-panel-drill" class="hidden space-y-3"></div>
           </div>
           ${renderLabSaveBox(m, "", "")}
         `;
 
-        const updateSeesaw = () => {
-          const inc = document.getElementById("m7-outlier-toggle").checked;
-          const pick = (rows) => rows.map((r) => r.wait_time_min).filter((v) => v !== null && (inc || v < 180));
-          const card = (title, arr, showValues) => `
-            <div class="p-2.5 rounded-lg bg-white border border-slate-200">
-              <div class="text-[11px] text-slate-500">${title}（${arr.length}件）${showValues ? `：[${arr.join(", ")}] 分` : ""}</div>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <div>平均値 <strong class="text-base ${inc ? "text-rose-700" : "text-slate-900"}">${ParkData.fmt(ParkData.mean(arr))}分</strong></div>
-                <div>中央値 <strong class="text-base text-emerald-800">${ParkData.fmt(ParkData.median(arr))}分</strong></div>
-              </div>
-            </div>`;
-          document.getElementById("m7-seesaw-box").innerHTML =
-            card(`${outlier.date} の ${outlier.attraction}（その日の5時間帯）`, pick(sameDay), true) +
-            card(`${outlier.attraction} の4〜6月すべて`, pick(allOfAttr), false) +
-            `<p class="text-[11px] text-slate-600">件数が少ないと、1件の記録ミスで平均が大きく動きます。件数が多いと影響は薄まりますが、なくなるわけではありません。</p>`;
-        };
+        renderM8Sim();
+        renderMathDrillPairs(document.getElementById("m8-panel-drill"), "m8", m8Pairs);
+        box.querySelectorAll(".m8-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const isSim = btn.dataset.m8tab === "sim";
+            document.getElementById("m8-panel-sim").classList.toggle("hidden", !isSim);
+            document.getElementById("m8-panel-drill").classList.toggle("hidden", isSim);
+            box.querySelectorAll(".m8-tab-btn").forEach((b) => {
+              b.className = b === btn
+                ? "m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer"
+                : "m8-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer";
+            });
+          });
+        });
 
-        const showDevPreset = (mode) => {
-          const el = document.getElementById("m7-dev-result");
-          if (mode === "math") {
-            el.innerHTML = `
-              <div><strong>📘 数学（平均79点、標準偏差 s=4.5、Aさん90点）：</strong><br>標準化 z = (90-79)÷4.5 = <strong>+2.44</strong> ➔ 偏差値 = <strong>74.4</strong></div>
-              <div><strong>📗 英語（平均79点、標準偏差 s=13.4、Aさん90点）：</strong><br>標準化 z = (90-79)÷13.4 = <strong>+0.82</strong> ➔ 偏差値 = <strong>58.2</strong></div>
-              <div class="text-sky-800 font-bold pt-1">💡 同じ「90点（平均79点）」でも、ばらつき（標準偏差）が小さい数学の方が価値が高いことが分かります。</div>`;
-          } else {
-            const zOf = (a) => {
-              const v = PARK.wait_times_clean.filter((r) => r.attraction === a && r.downtime_flag === 0).map((r) => r.wait_time_min);
-              const mu = ParkData.mean(v), sd = ParkData.std(v), x = Math.max(...v);
-              return { a, mu, sd, x, z: (x - mu) / sd };
-            };
-            el.innerHTML = [zOf("Sky Coaster"), zOf("Wonder Carousel")].map((s) =>
-              `<div><strong>${s.a}（平均${ParkData.fmt(s.mu)}分、標準偏差${ParkData.fmt(s.sd)}分、最長${s.x}分）</strong><br>z = (${s.x}−${ParkData.fmt(s.mu)})÷${ParkData.fmt(s.sd)} = <strong>${ParkData.fmt(s.z, 2)}</strong> ➔ 偏差値 ${ParkData.fmt(50 + 10 * s.z)}</div>`).join("")
-              + `<div class="text-sky-800 font-bold pt-1">💡 分数の長さと、「いつもと比べてどれだけ混んでいるか」は別のものです。</div>`;
-          }
-        };
-
-        document.getElementById("m7-outlier-toggle").addEventListener("change", updateSeesaw);
-        document.getElementById("m7-preset-math").addEventListener("click", () => showDevPreset("math"));
-        document.getElementById("m7-preset-park").addEventListener("click", () => showDevPreset("park"));
-        updateSeesaw();
-        showDevPreset("math");
-        wireLabSaveBox(m, () => `${outlier.date} の ${outlier.attraction} は240分の記録ミスで平均が大きく動くため除外し、中央値も確認する。満足度の未回答は紙の60代以上で${ParkData.fmt(naP60 * 100)}%と偏っているので、そのまま消すと高年代の声が小さくなる。`);
+        wireLabSaveBox(m, () => `母集団（4月）の標準偏差は${ParkData.fmt(sigma, 2)}。1日分（n=15）の標準誤差は${ParkData.fmt(se15, 2)}で、1日単位の変化は誤差に埋もれる。1か月単位（n=${junN}）なら標準誤差は${ParkData.fmt(seMon, 3)}で、0.31の低下は誤差の範囲を超える。ただし回答者の構成が変わっているので、差の理由は層別して確かめる必要がある。`);
         return;
       }
 
-      // ---- M8 Lab: Bayes Theorem & Sampling Standard Error Simulator ----
-      if (m.labType === "m8_bayes_and_sampling") {
-        box.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">① ベイズの定理シミュレーター (p.97-98)</h4>
-              <p class="text-xs text-slate-600">事前確率 $P(B)$ と検査精度 $P(A|B)$ から、陽性（適正あり／混雑アラート）のとき実際にそうである確率 $P(B|A)$ を計算します。</p>
-              <div class="flex gap-1.5 text-xs">
-                <button type="button" id="m8-bayes-slide" class="px-2.5 py-1 rounded bg-[#0f2942] text-white font-bold">p.97 IT適性検査の例題</button>
-                <button type="button" id="m8-bayes-park" class="px-2.5 py-1 rounded bg-white border font-bold">パーク混雑予測アラート</button>
-              </div>
-              <div id="m8-bayes-box" class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-1.5"></div>
-            </div>
-
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">② 母集団と標本ガチャ・標準誤差 (p.104-106)</h4>
-                <button type="button" id="m8-btn-sample" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3 py-1 rounded-lg">
-                  🎲 標本抽出を実行
-                </button>
-              </div>
-              <p class="text-xs text-slate-600">2026年4月のアンケート回答（紙）を母集団とみなし、n=15（6月のアプリの1日分）と n=400（6月のひと月分）で20回ずつ抽出します。標本平均のばらつき（標準誤差 σ/√n）を比べてください。</p>
-              <div id="m8-sample-box" class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-2"></div>
-            </div>
-          </div>
-          ${renderLabSaveBox(m, "ベイズの定理およびサンプルサイズ n と標準誤差の関係についての気づき", "例：サンプルサイズnを大きくすると標準誤差(σ/√n)が小さくなり、標本平均が母平均の近くに安定する。")}
-        `;
-
-        const renderBayes = (mode) => {
-          const el = document.getElementById("m8-bayes-box");
-          if (mode === "slide") {
-            el.innerHTML = `
-              <div>・真にIT向き $P(B) = 0.3$ ／ 向いていない $P(\\bar{B}) = 0.7$</div>
-              <div>・向きで適正あり $P(A|B) = 0.9$ ／ 不向きで誤って適正あり $P(A|\\bar{B}) = 0.15$</div>
-              <div class="p-2 bg-sky-50 rounded font-bold text-sky-950">
-                ベイズ更新後 $P(向いている|適正あり)$ ＝ $\\frac{0.3 \\times 0.9}{0.3 \\times 0.9 + 0.7 \\times 0.15} = \\frac{0.27}{0.375} =$ <span class="text-base text-rose-700">0.72 (72.0%)</span> (p.98一致)
-              </div>
-            `;
-          } else {
-            el.innerHTML = `
-              <div>・実際に大混雑する日 $P(B) = 0.2$ ／ 通常日 $P(\\bar{B}) = 0.8$</div>
-              <div>・大混雑日にAIアラートが出る確率 $0.95$ ／ 通常日に誤アラートが出る確率 $0.10$</div>
-              <div class="p-2 bg-sky-50 rounded font-bold text-sky-950">
-                アラートが出た日に本当に大混雑になる確率 ＝ $\\frac{0.2 \\times 0.95}{0.2 \\times 0.95 + 0.8 \\times 0.10} = \\frac{0.19}{0.27} =$ <span class="text-base text-rose-700">0.704 (70.4%)</span>
-              </div>
-            `;
-          }
-        };
-
-        const pop = ParkData.num(PARK.survey_clean.filter((r) => r.date.startsWith("2026-04")).map((r) => r.overall_sat));
-        const mu = ParkData.mean(pop), sigma = ParkData.std(pop);
-        const draw = (n) => { const out = []; for (let k = 0; k < n; k++) out.push(pop[Math.floor(Math.random() * pop.length)]); return ParkData.mean(out); };
-        const runSampleSim = () => {
-          const rows = [15, 400].map((n) => {
-            const means = Array.from({ length: 20 }, () => draw(n));
-            const lo = Math.min(...means), hi = Math.max(...means);
-            return `<div class="p-2 rounded ${n === 15 ? "bg-amber-50 border border-amber-200" : "bg-emerald-50 border border-emerald-200"}">
-              <strong>n = ${n}：</strong>20回の標本平均の範囲 ${ParkData.fmt(lo, 2)}〜${ParkData.fmt(hi, 2)}（幅 ${ParkData.fmt(hi - lo, 2)}）<br>
-              標準誤差 σ/√n = ${ParkData.fmt(sigma, 2)}/√${n} = <strong>${ParkData.fmt(sigma / Math.sqrt(n), 3)}</strong></div>`;
-          }).join("");
-          document.getElementById("m8-sample-box").innerHTML = `<div>母集団（2026年4月）：平均 μ = ${ParkData.fmt(mu, 2)} ／ 標準偏差 σ = ${ParkData.fmt(sigma, 2)} ／ ${pop.length.toLocaleString()}件</div>${rows}
-            <div class="text-slate-600">1日分（n=15）の満足度が前日より0.2下がっても、それだけでは誤差と区別できません。</div>`;
-        };
-
-        document.getElementById("m8-bayes-slide").addEventListener("click", () => renderBayes("slide"));
-        document.getElementById("m8-bayes-park").addEventListener("click", () => renderBayes("park"));
-        document.getElementById("m8-btn-sample").addEventListener("click", runSampleSim);
-        renderBayes("slide");
-        runSampleSim();
-        wireLabSaveBox(m, () => `母集団の標準偏差は${ParkData.fmt(sigma, 2)}。n=15 の標準誤差は${ParkData.fmt(sigma / Math.sqrt(15), 2)}で、1日単位の変化は誤差に埋もれる。月単位（n≈400）なら標準誤差は${ParkData.fmt(sigma / Math.sqrt(400), 3)}で、0.3の低下は誤差の範囲を超える。ただし回答者の構成が変わっているので、差の理由は別に確かめる必要がある。`);
-        return;
-      }
-
-      // ---- M9 Lab: Calculus Derivative (AI Gradient) & ML 3 Types ----
+      // ---- M9 Lab: Calculus Derivative (AI Gradient) & ML 3 Types + Math Demo/Drill ----
       if (m.labType === "m9_math_and_ml") {
+        const m9Pairs = [
+          {
+            title: "① ベクトルの内積と意味（類似度・Word2vec）",
+            page: "p.108 - p.109",
+            demoQ: "2つのベクトル $\\vec{a} = (2, 3)$ と $\\vec{b} = (4, 1)$ の内積 $\\vec{a} \\cdot \\vec{b}$ はいくら？ データ分析では何に使われる？",
+            demoSteps: "・同じ位置の成分どうしを掛けて足す ➔ $2 \\times 4 + 3 \\times 1 = 8 + 3 = 11$<br>・向きが似ているほど値が大きくなり、文章や商品の類似度計算（Word2vec等）で使われる",
+            demoAns: "11",
+            simQ: "ベクトル $\\vec{a} = (3, -2)$ と $\\vec{b} = (2, 5)$ の内積 $\\vec{a} \\cdot \\vec{b}$ はいくつか？",
+            simOpts: ["-4", "4", "16", "-16"],
+            simAns: 0,
+            simExp: "$3 \\times 2 + (-2) \\times 5 = 6 - 10 = -4$ です。"
+          },
+          {
+            title: "② 行列の演算と特別な行列（単位行列・逆行列）",
+            page: "p.110 - p.111",
+            demoQ: "行列の掛け算で「掛けても元の行列が変わらない行列（数字の1の役割）」と、「掛けて単位行列になる行列」をそれぞれ何と呼ぶ？",
+            demoSteps: "・対角成分が1で他が0の行列 ＝ <strong>単位行列 $E$</strong>（$AE = A$）<br>・掛けて単位行列になる行列 ＝ <strong>逆行列 $A^{-1}$</strong>（$AA^{-1} = E$）",
+            demoAns: "単位行列 $E$ ／ 逆行列 $A^{-1}$",
+            simQ: "行列 $A$ に対して $A A^{-1} = E$（単位行列）を満たす行列 $A^{-1}$ の名称と、単位行列 $E$ の特徴の正しい組み合わせはどれか？",
+            simOpts: ["逆行列 ／ 対角成分が1で他が0", "転置行列 ／ すべての成分が1", "ゼロ行列 ／ 対角成分が0で他が1", "逆行列 ／ すべての成分が0"],
+            simAns: 0,
+            simExp: "$AA^{-1} = E$ を満たすのが「逆行列」、対角成分が1で他が0の正方行列が「単位行列 $E$」です。"
+          },
+          {
+            title: "③ 固有値・固有ベクトルの役割（※計算より意味）",
+            page: "p.112",
+            demoQ: "式 $A\\vec{x} = \\lambda\\vec{x}$ は何を表していて、データサイエンスのどんな手法で役に立つ？",
+            demoSteps: "・行列 $A$ を掛けても<strong>向きが変わらず、長さだけ $\\lambda$ 倍になる</strong>特別な方向（$\\vec{x}$）とその倍率（$\\lambda$）<br>・多数の変数を本質的な軸に圧縮する<strong>主成分分析（次元削減）</strong>で使われる",
+            demoAns: "データの本質的な軸を見つける「主成分分析（次元削減）」で活躍",
+            simQ: "線形代数における「固有値・固有ベクトル（$A\\vec{x} = \\lambda\\vec{x}$）」がデータサイエンスでよく活用される代表的な手法はどれか？",
+            simOpts: ["主成分分析（次元削減）", "SQLによるテーブル更新", "公開鍵暗号方式", "系統サンプリング"],
+            simAns: 0,
+            simExp: "固有値・固有ベクトルは、データの分散が最も大きい軸を見つける「主成分分析（次元削減）」で使われます。"
+          },
+          {
+            title: "④ 微分・偏微分と AI の誤差最小化",
+            page: "p.113 - p.116",
+            demoQ: "スライド p.113 の関数 $f(x) = 2x^2 + 2$ を微分した導関数 $f'(x)$ と、$x = 1$ での接線の傾きは？ また AI 学習で微分を使う理由は？",
+            demoSteps: "・$x^n$ の微分は $n x^{n-1}$、定数は $0$ ➔ $f'(x) = 4x$<br>・$x = 1$ を代入すると傾き $f'(1) = 4$<br>・AIでは予測誤差が最小になる谷底（傾き $=0$）を探すために微分（多変数は<strong>偏微分</strong>）を使う",
+            demoAns: "$f'(x) = 4x$ ／ 傾き 4（谷底は傾き0）",
+            simQ: "関数 $f(x) = 3x^2 + 5x + 1$ を微分した導関数 $f'(x)$ として正しいものはどれか？",
+            simOpts: ["$6x + 5$", "$3x + 5$", "$6x + 6$", "$x^3 + 5x$"],
+            simAns: 0,
+            simExp: "$3 \\times 2x + 5 \\times 1 + 0 = 6x + 5$ です（定数項 1 を微分すると 0 になります）。"
+          },
+          {
+            title: "⑤ 定積分 ＝ 面積の計算",
+            page: "p.117 - p.118",
+            demoQ: "スライド p.118 の定積分 $\\int_0^1 3x^2 dx$ の値は？（微分の逆演算で区間の面積を求める）",
+            demoSteps: "・微分して $3x^2$ になる元の関数（原始関数）は $x^3$<br>・上端1と下端0を代入して引く ➔ $[x^3]_0^1 = 1^3 - 0^3 = 1$",
+            demoAns: "1（確率分布では「面積＝確率」の計算に利用）",
+            simQ: "定積分 $\\int_0^2 2x dx$ の値（$y = 2x$ と $x$ 軸で囲まれた $0$ 〜 $2$ の面積）はいくつか？",
+            simOpts: ["2", "4", "6", "8"],
+            simAns: 1,
+            simExp: "微分して $2x$ になる関数は $x^2$ なので $[x^2]_0^2 = 2^2 - 0^2 = 4$ です（底辺2×高さ4÷2＝4 でも一致）。"
+          }
+        ];
+
         const scLeak = PARK.survey_clean.filter((r) => r.overall_sat !== null);
         const unhappy = (r) => r.overall_sat <= 2;
         const rule = (f) => {
@@ -2860,29 +3650,55 @@
             <div class="text-slate-700 font-bold">一番成績の良い列は、来園中の「予測したいその時点」で手に入るでしょうか？ データ辞書の説明を確かめましょう。</div>
           </div>`;
         box.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3">
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">① 微分＝接線の傾きとAIの誤差最小化スライダー (p.113, p.116)</h4>
-              <p class="text-xs text-slate-600">スライド p.113 の関数 $f(x) = 2x^2 + 2$（導関数 $f'(x) = 4x$）でパラメータ $x$ を動かし、傾き $f'(x) = 0$（誤差最小の底）を探しましょう。</p>
-              <label class="text-xs font-bold block">パラメータ $x$: <strong id="m9-x-val" class="text-sky-700">1.0</strong></label>
-              <input id="m9-x-slider" type="range" min="-2" max="2" step="0.5" value="1" class="w-full">
-              <div id="m9-deriv-box" class="bg-white p-3 rounded-lg border border-slate-200 text-xs"></div>
+          <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-slate-900">🤖 演習：微分・機械学習・リーク確認 ＆ 数学実演例題・類似4択 (p.108-127)</h4>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-m9tab="sim" class="m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer">① 微分スライダー・機械学習＆リーク確認 (p.113-127)</button>
+                <button type="button" data-m9tab="drill" class="m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">② 👨‍🏫 数学・実演例題 ＆ 類似4択 (p.108-118)</button>
+              </div>
             </div>
 
-            <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-3">
-              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">② テーマパークAI 機械学習分類マップ (p.120-127)</h4>
-              <div class="space-y-1.5 text-xs bg-white p-3 rounded-lg border border-slate-200">
-                <div>🔹 <strong>教師あり学習（回帰 p.122）</strong>：明日の来園者数や待ち時間（数値）を予測する</div>
-                <div>🔹 <strong>教師あり学習（分類 p.122）</strong>：SNS口コミが「ポジティブかネガティブか」を判定する</div>
-                <div>🔹 <strong>教師なし学習（クラスタリング p.124）</strong>：購買履歴から来園者を「絶叫派・グルメ派・ファミリー派」に自動グループ分けする</div>
-                <div>🔹 <strong>強化学習（p.125-126）</strong>：自律清掃ロボットが試行錯誤で最適巡回ルートを学習する</div>
-                <div>🔹 <strong>生成AI / LLM（p.127）</strong>：多言語対応のパーク案内チャットボットで自然な回答文を生成する</div>
+            <div id="m9-panel-sim" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white border border-sky-200 rounded-xl p-4 space-y-3">
+                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">① 微分＝接線の傾きとAIの誤差最小化スライダー (p.113, p.116)</h4>
+                <p class="text-xs text-slate-600">スライド p.113 の関数 $f(x) = 2x^2 + 2$（導関数 $f'(x) = 4x$）でパラメータ $x$ を動かし、傾き $f'(x) = 0$（誤差最小の底）を探しましょう。</p>
+                <label class="text-xs font-bold block">パラメータ $x$: <strong id="m9-x-val" class="text-sky-700">1.0</strong></label>
+                <input id="m9-x-slider" type="range" min="-2" max="2" step="0.5" value="1" class="w-full">
+                <div id="m9-deriv-box" class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs"></div>
               </div>
-              ${leakHtml}
+
+              <div class="bg-white border border-purple-200 rounded-xl p-4 space-y-3">
+                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">② テーマパークAI 機械学習分類マップ (p.120-127)</h4>
+                <div class="space-y-1.5 text-xs bg-purple-50/50 p-3 rounded-lg border border-purple-100">
+                  <div>🔹 <strong>教師あり学習（回帰 p.122）</strong>：明日の来園者数や待ち時間（数値）を予測する</div>
+                  <div>🔹 <strong>教師あり学習（分類 p.122）</strong>：SNS口コミが「ポジティブかネガティブか」を判定する</div>
+                  <div>🔹 <strong>教師なし学習（クラスタリング p.124）</strong>：購買履歴から来園者を「絶叫派・グルメ派・ファミリー派」に自動グループ分けする</div>
+                  <div>🔹 <strong>強化学習（p.125-126）</strong>：自律清掃ロボットが試行錯誤で最適巡回ルートを学習する</div>
+                  <div>🔹 <strong>生成AI / LLM（p.127）</strong>：多言語対応のパーク案内チャットボットで自然な回答文を生成する</div>
+                </div>
+                ${leakHtml}
+              </div>
             </div>
+
+            <div id="m9-panel-drill" class="hidden space-y-3"></div>
           </div>
           ${renderLabSaveBox(m, "テーマパークまたはあなたの職場で使ってみたい機械学習の手法（回帰・分類・クラスタリング・強化学習・LLM）", "例：過去の天候と曜日から来園者数を予測する「教師あり学習（回帰）」をシフト作成に活用したい。")}
         `;
+
+        renderMathDrillPairs(document.getElementById("m9-panel-drill"), "m9", m9Pairs);
+        box.querySelectorAll(".m9-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const isSim = btn.dataset.m9tab === "sim";
+            document.getElementById("m9-panel-sim").classList.toggle("hidden", !isSim);
+            document.getElementById("m9-panel-drill").classList.toggle("hidden", isSim);
+            box.querySelectorAll(".m9-tab-btn").forEach((b) => {
+              b.className = b === btn
+                ? "m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0f2942] text-white cursor-pointer"
+                : "m9-tab-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer";
+            });
+          });
+        });
 
         const updateDeriv = () => {
           const x = Number(document.getElementById("m9-x-slider").value);
@@ -2896,6 +3712,7 @@
               ${dfx === 0 ? "🎯 傾き f'(x) = 0！誤差が最小(2.0)になる最適パラメータに到達しました (p.116)！" : x === 1 ? "📖 スライドp.113の通り、x=1 のとき接点(1,4)で接線の傾きは f'(1)=4 です！" : "スライダーを x=0（傾き0）または x=1（p.113例題）に合わせてみましょう。"}
             </div>
           `;
+          renderMath(document.getElementById("m9-deriv-box"));
         };
         document.getElementById("m9-x-slider").addEventListener("input", updateDeriv);
         updateDeriv();

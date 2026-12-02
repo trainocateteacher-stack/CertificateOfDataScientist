@@ -186,7 +186,7 @@
     m5: { scene: "設問レビュー", handout: "m5_survey_sheet" },
     m6: { scene: "データ探索ミーティング", handout: null },
     m7: { scene: "前処理レビュー", handout: null },
-    m8: { scene: "統計チェック", handout: null },
+    m8: { scene: "統計チェック", handout: "m8_sample_drop" },
     m9: { scene: "AI企画の相談", handout: "m9_feature_list" },
     m10: { scene: "運用ミーティング", handout: null },
     m11: { scene: "次回調査の設計", handout: null },
@@ -350,6 +350,85 @@
           <span class="font-extrabold text-slate-800">📑 最終報告会アジェンダ：</span>
           <span class="bg-sky-100 text-sky-900 font-bold px-2 py-0.5 rounded">① 公開前セキュリティ確認</span>
           <span class="bg-emerald-100 text-emerald-900 font-bold px-2 py-0.5 rounded">② 「空・雨・傘」で最終提言</span>
+        </div>`;
+    }
+
+    if (type === "m8_sample_drop") {
+      if (!park || !park.survey_clean || !global.ParkData) {
+        return `<div class="mt-2.5 bg-white border border-slate-300 rounded-lg p-3 text-[11px] text-slate-500">データを読み込み中…</div>`;
+      }
+      const rows26 = park.survey_clean.filter((r) => r.date && r.date.startsWith("2026-") && r.overall_sat !== null);
+      const months = [
+        { ym: "2026-04", label: "4月（紙＋アプリ）", barCls: "bg-sky-600", txtCls: "text-slate-700" },
+        { ym: "2026-05", label: "5月（紙＋アプリ）", barCls: "bg-sky-600", txtCls: "text-slate-700" },
+        { ym: "2026-06", label: "6月（アプリのみ）", barCls: "bg-rose-600", txtCls: "text-rose-700 font-extrabold" }
+      ].map((m) => {
+        const sub = rows26.filter((r) => r.date.startsWith(m.ym));
+        const days = new Set(sub.map((r) => r.date)).size || 1;
+        return {
+          ...m,
+          total: sub.length,
+          perDay: sub.length / days,
+          mean: global.ParkData.mean(sub.map((r) => r.overall_sat))
+        };
+      });
+      const maxDay = Math.max(40, ...months.map((m) => m.perDay));
+      const juneRows = rows26.filter((r) => r.date.startsWith("2026-06"));
+      const byDayMap = global.ParkData.groupBy(juneRows, (r) => r.date);
+      const juneDays = [...byDayMap.entries()]
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([d, arr]) => ({ date: d, n: arr.length, avg: global.ParkData.mean(arr.map((r) => r.overall_sat)) }));
+
+      const yMin = 3.0, yMax = 4.2;
+      const toX = (idx) => 34 + (juneDays.length > 1 ? (idx / (juneDays.length - 1)) * 270 : 135);
+      const toY = (v) => 106 - ((Math.min(yMax, Math.max(yMin, v)) - yMin) / (yMax - yMin)) * 88;
+      const polyPts = juneDays.map((d, i) => `${toX(i).toFixed(1)},${toY(d.avg).toFixed(1)}`).join(" ");
+      const aprMean = months[0].mean;
+      const junMean = months[2].mean;
+      const dotsSvg = juneDays.map((d, i) => `<circle cx="${toX(i).toFixed(1)}" cy="${toY(d.avg).toFixed(1)}" r="2.8" fill="#e11d48"><title>${d.date}：平均 ${global.ParkData.fmt(d.avg, 2)}（n=${d.n}件）</title></circle>`).join("");
+
+      return `
+        <div class="mt-3 bg-white border border-slate-300 rounded-xl p-3.5 shadow-xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+            <span class="text-xs font-extrabold text-slate-900">📎 先輩が共有したデータ確認図（2026年4〜6月 退園時アンケート）</span>
+            <span class="text-[10px] font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded">6月は回答数が急減 ➔ 日ごとのブレが大きい</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2.5">
+              <div class="font-extrabold text-slate-800 text-[11px]">① 月別：1日あたりの平均回答数（サンプルサイズ）</div>
+              <div class="space-y-2">
+                ${months.map((m) => `
+                  <div class="space-y-0.5">
+                    <div class="flex justify-between text-[11px] ${m.txtCls}">
+                      <span>${m.label}</span>
+                      <span><strong>${m.perDay.toFixed(1)}件/日</strong>（月計 ${m.total.toLocaleString()}件・平均 ${global.ParkData.fmt(m.mean, 2)}）</span>
+                    </div>
+                    <div class="w-full bg-white border border-slate-200 h-3.5 rounded overflow-hidden">
+                      <div class="${m.barCls} h-full" style="width:${((m.perDay / maxDay) * 100).toFixed(1)}%"></div>
+                    </div>
+                  </div>`).join("")}
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">6月は紙アンケートがなくなり、1日あたり <strong>約38件 ➔ 約15件</strong> に激減しています。</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5">
+              <div class="font-extrabold text-slate-800 text-[11px]">② 6月の日別 総合満足度（1日あたり約15件だと上下にブレる）</div>
+              <svg viewBox="0 0 320 124" class="w-full h-auto bg-white rounded border border-slate-200">
+                ${[4.2, 3.8, 3.4, 3.0].map((v) => `
+                  <line x1="32" y1="${toY(v).toFixed(1)}" x2="308" y2="${toY(v).toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>
+                  <text x="28" y="${(toY(v) + 3).toFixed(1)}" font-size="8.5" text-anchor="end" fill="#64748b">${v.toFixed(1)}</text>`).join("")}
+                <line x1="32" y1="${toY(aprMean).toFixed(1)}" x2="308" y2="${toY(aprMean).toFixed(1)}" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="306" y="${(toY(aprMean) - 4).toFixed(1)}" font-size="8.5" text-anchor="end" font-weight="bold" fill="#0369a1">4月平均 ${global.ParkData.fmt(aprMean, 2)}</text>
+                <line x1="32" y1="${toY(junMean).toFixed(1)}" x2="308" y2="${toY(junMean).toFixed(1)}" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text x="306" y="${(toY(junMean) + 10).toFixed(1)}" font-size="8.5" text-anchor="end" font-weight="bold" fill="#be123c">6月平均 ${global.ParkData.fmt(junMean, 2)}</text>
+                <polyline fill="none" stroke="#f43f5e" stroke-width="1.8" points="${polyPts}"/>
+                ${dotsSvg}
+                <text x="34" y="120" font-size="8.5" fill="#64748b">6/1</text>
+                <text x="169" y="120" font-size="8.5" text-anchor="middle" fill="#64748b">6月中旬</text>
+                <text x="304" y="120" font-size="8.5" text-anchor="end" fill="#64748b">6/30</text>
+              </svg>
+              <p class="text-[11px] text-slate-600 leading-relaxed">1日単位だと <strong>3.18〜3.87</strong> と大きく上下します。「たまたまの誤差」か「本当に下がったか」を標準誤差で確かめます。</p>
+            </div>
+          </div>
         </div>`;
     }
 

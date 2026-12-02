@@ -5270,7 +5270,8 @@
     })();
 
     // ---- 演習のまとめ（受講者本人用の HTML ファイル）----
-    function buildSummaryHtml() {
+    function buildSummaryHtml(cmt) {
+      const cmtItems = (cmt && cmt.items) || {};
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const stripTags = (s) => String(s == null ? "" : s).replace(/<[^>]*>/g, "");
       const name = studentState.name || "受講者";
@@ -5302,6 +5303,7 @@
           ${quizRow("導入クイズ", m.preQuiz, pre)}
           ${quizRow("確認クイズ", m.postQuiz, post)}
           ${m.record ? `<div class="note"><div class="ql">案件ノート${m.record.tag ? "【" + esc(m.record.tag) + "】" : ""}：${esc(m.record.prompt)}</div><div class="txt">${lab ? esc(lab) : "（記録なし）"}</div></div>` : (lab ? `<div class="note"><div class="ql">演習の記録</div><div class="txt">${esc(lab)}</div></div>` : "")}
+          ${cmtItems[m.id] ? `<div class="cmt"><div class="cl">💬 講師（AI）からのコメント</div><div>${esc(cmtItems[m.id])}</div></div>` : ""}
         </section>`;
       }).join("");
       const note = caseNoteText();
@@ -5327,6 +5329,9 @@
   .right { color: #475569; }
   .txt { white-space: pre-wrap; background: #f1f5f9; border-radius: 8px; padding: 8px 10px; margin-top: 4px; }
   h3 { margin: 22px 0 8px; font-size: 16px; }
+  .cmt { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 13px; white-space: pre-wrap; }
+  .cl { font-weight: bold; color: #5b21b6; font-size: 12px; }
+  .cmt-note { color: #64748b; font-size: 11px; margin-top: 4px; }
   footer { color: #94a3b8; font-size: 11px; margin-top: 28px; text-align: center; }
   @media print { body { background: #fff; } header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style></head>
@@ -5338,6 +5343,8 @@
   <div>確認クイズ<b>${postOk} / ${postN} 正解</b></div>
   <div>案件ノートの記録<b>${Object.values(studentState.labResponses || {}).filter(Boolean).length} 件</b></div>
 </div>
+${cmtItems.overall ? `<div class="cmt"><div class="cl">💬 講師（AI）から、全体へのひとこと</div><div>${esc(cmtItems.overall)}</div></div>` : ""}
+${Object.values(cmtItems).some(Boolean) ? `<p class="cmt-note">💬 のコメントは、講師の確認のもとで AI（Claude）が書いたものです。正解を示すものではなく、ふり返りのヒントとしてお読みください。</p>` : ""}
 <h3>📒 案件ノート（空・雨・傘）</h3>
 <div class="case">${note ? esc(note) : "（記録なし）"}</div>
 <h3>📚 モジュールごとの回答と記録</h3>
@@ -5345,8 +5352,17 @@ ${modules}
 <footer>このファイルは受講者サイトから、あなたのブラウザに保存された記録をもとに作りました。演習データはすべて研修用の架空データです。</footer>
 </div></body></html>`;
     }
-    function downloadSummary() {
-      const blob = new Blob([buildSummaryHtml()], { type: "text/html;charset=utf-8" });
+    async function fetchMyComments() {
+      // 講師モニターで保存された、自分の分のコメント（なければ空）
+      if (location.protocol === "file:" || !/^stu_[a-z0-9]{4,16}$/.test(String(studentState.studentId || ""))) return null;
+      try {
+        const res = await fetch("/api/my-comments?studentId=" + encodeURIComponent(studentState.studentId), { cache: "no-store" });
+        return res.ok ? await res.json() : null;
+      } catch (e) { return null; }
+    }
+    async function downloadSummary() {
+      const cmt = await fetchMyComments();
+      const blob = new Blob([buildSummaryHtml(cmt)], { type: "text/html;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       const day = new Date().toISOString().slice(0, 10);

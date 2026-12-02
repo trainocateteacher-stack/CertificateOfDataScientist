@@ -4,6 +4,7 @@
 // - 受講者の回答は日付（日本時間）ごとに Durable Object の保存領域へ置く。
 // - 回答一覧の取得・アンケートURLの設定は講師キー（Secret: INSTRUCTOR_KEY）が必要。
 //   INSTRUCTOR_KEY が未設定、または8文字未満のときは講師用 API をすべて拒否する。
+// - 講師（AI）からのコメントは講師キーで保存し、受講者は自分の studentId の分だけ受け取れる。
 
 const MAX_BODY = 64 * 1024;
 const ID_RE = /^stu_[a-z0-9]{4,16}$/;
@@ -75,6 +76,17 @@ function cleanRecord(r) {
   };
 }
 
+// コメント：{ m1: "...", ..., overall: "..." } のうち、決まった項目だけを残す（空文字は削除の意味）
+const CMT_KEY_RE = /^(m\d{1,2}|overall)$/;
+function cleanComments(obj) {
+  const out = {};
+  if (!obj || typeof obj !== "object") return out;
+  for (const [k, v] of Object.entries(obj).slice(0, 20)) {
+    if (CMT_KEY_RE.test(k)) out[k] = String(v == null ? "" : v).trim().slice(0, 1000);
+  }
+  return out;
+}
+
 // ---- Durable Object：教室1つ分の保存領域 ----
 export class Classroom {
   constructor(state, env) {
@@ -128,6 +140,50 @@ export class Classroom {
         const s = { surveyUrl, surveyOpen: !!body.surveyOpen && !!surveyUrl, updatedAt: new Date().toISOString() };
         await this.storage.put("settings", s);
         return json(s);
+      }
+      if (path === "/api/comments" && method === "GET") {
+        if (!isInstructor(request, this.env)) return json({ error: "unauthorized" }, 401);
+        const day = url.searchParams.get("day") || todayJst();
+        if (!DAY_RE.test(day)) return json({ error: "invalid day" }, 400);
+        const list = await this.storage.list({ prefix: `cmt:${day}:` });
+        const out = {};
+        for (const [k, v] of list.entries()) out[k.split(":")[2]] = v;
+        return json({ day, comments: out });
+      }
+      if (path === "/api/comments" && method === "PUT") {
+        // { day, comments: { stu_xxx: { m4: "...", overall: "..." } } } を受講者ごとに上書きで合わせる
+        if (!isInstructor(request, this.env)) return json({ error: "unauthorized" }, 401);
+        const body = await readJson(request);
+        const day = String(body.day || todayJst());
+        if (!DAY_RE.test(day)) return json({ error: "invalid day" }, 400);
+        if (!body.comments || typeof body.comments !== "object") return json({ error: "comments がありません" }, 400);
+        let saved = 0;
+        const skipped = [];
+        for (const [sid, obj] of Object.entries(body.comments).slice(0, 200)) {
+          if (!ID_RE.test(sid)) { skipped.push(sid); continue; }
+          const key = `cmt:${day}:${sid}`;
+          const cur = (await this.storage.get(key)) || {};
+          const items = { ...(cur.items || {}) };
+          for (const [k, v] of Object.entries(cleanComments(obj))) {
+            if (v) items[k] = v; else delete items[k];
+          }
+          if (Object.keys(items).length) await this.storage.put(key, { items, updatedAt: new Date().toISOString() });
+          else await this.storage.delete(key);
+          saved++;
+        }
+        return json({ ok: true, saved, skipped });
+      }
+      if (path === "/api/my-comments" && method === "GET") {
+        // 受講者本人用：自分の studentId の、いちばん新しい日のコメントだけを返す
+        const sid = url.searchParams.get("studentId") || "";
+        if (!ID_RE.test(sid)) return json({ error: "invalid studentId" }, 400);
+        const list = await this.storage.list({ prefix: "cmt:" });
+        let best = null;
+        for (const [k, v] of list.entries()) {
+          const [, day, id] = k.split(":");
+          if (id === sid && (!best || day > best.day)) best = { day, items: v.items || {}, updatedAt: v.updatedAt || "" };
+        }
+        return json(best || { day: "", items: {}, updatedAt: "" });
       }
       if (path === "/api/auth" && method === "GET") {
         return isInstructor(request, this.env) ? json({ ok: true }) : json({ error: "unauthorized" }, 401);

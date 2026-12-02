@@ -77,24 +77,27 @@
     <!-- 受講者の詳細 -->
     <section id="detail-box" class="hidden bg-white rounded-xl border-2 border-sky-300 shadow-sm p-4 space-y-3"></section>
 
-    <!-- 講師（AI）からのコメント -->
-    <section id="comment-box" class="bg-white rounded-xl border border-violet-200 shadow-sm p-4 space-y-3">
+    <!-- 最終提言へのコメント（AI） -->
+    <section id="comment-box" class="bg-white rounded-xl border-2 border-violet-300 shadow-sm p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-extrabold text-sm">💬 講師（AI）からのコメント</h2>
+        <h2 class="font-extrabold text-sm">💬 最終提言へのコメント（AI）</h2>
         <span id="cmt-count" class="text-xs font-bold text-violet-800"></span>
       </div>
-      <p class="text-[11px] text-slate-600">ここで保存したコメントは、受講者が「演習のまとめ」をダウンロードしたときに、その人の分だけ入ります（ほかの受講者には見えません）。1人ずつ直すときは、上の表で名前を押して詳細の「コメント」欄を使います。</p>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" id="btn-cmt-source" class="bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold px-3 py-2 rounded-lg">① コメント用に記録を表示</button>
-        <button type="button" id="btn-cmt-copy" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold px-3 py-2 rounded-lg">記録をコピー</button>
+      <p class="text-[11px] text-slate-600">M12 の案件ノート「最終提言を『空・雨・傘』で」に書いた文章へのコメントです。保存すると、受講者が「演習のまとめ」をダウンロードしたときに、その人の分だけ最初のページに入ります（ほかの受講者には見えません）。</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btn-cmt-source" class="bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold px-3 py-2 rounded-lg">① コメント用に提言を表示</button>
+        <button type="button" id="btn-cmt-copy" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold px-3 py-2 rounded-lg">提言をコピー</button>
+        <label class="text-xs font-bold text-slate-700 flex items-center gap-1 cursor-pointer"><input type="checkbox" id="cmt-only-new" checked> コメントがまだの人だけ</label>
       </div>
       <pre id="cmt-source" class="hidden text-[11px] bg-slate-50 border border-slate-200 rounded-lg p-3 max-h-80 overflow-auto whitespace-pre-wrap"></pre>
       <label class="block text-xs font-bold text-slate-700" for="cmt-bulk">② コメントをまとめて貼り付け（JSON）</label>
-      <textarea id="cmt-bulk" rows="6" class="w-full font-mono text-[11px] border border-slate-300 rounded-lg p-2" placeholder='{ "stu_xxxxxxx": { "m4": "（M4 の記録へのコメント）", "overall": "（全体へのひとこと）" } }'></textarea>
+      <textarea id="cmt-bulk" rows="4" class="w-full font-mono text-[11px] border border-slate-300 rounded-lg p-2" placeholder='{ "stu_xxxxxxx": "（最終提言へのコメント）", "stu_yyyyyyy": "…" }'></textarea>
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" id="btn-cmt-save" class="bg-violet-700 hover:bg-violet-600 text-white text-xs font-extrabold px-3 py-2 rounded-lg">③ まとめて保存</button>
         <span id="cmt-msg" class="text-xs font-bold"></span>
       </div>
+      <h3 class="font-extrabold text-xs text-slate-700 pt-2">④ 提言とコメントの確認（直したら行ごとに保存）</h3>
+      <div id="proposal-list" class="space-y-2"></div>
     </section>
   </main>
 
@@ -111,6 +114,8 @@
   let records = {};
   let comments = {};      // { stu_xxx: { items: { m4: "...", overall: "..." }, updatedAt } }
   let detailDirty = false; // 詳細のコメントを書きかけのときは、自動更新で消さない
+  const listDirty = new Set(); // ④で書きかけの受講者（自動更新で消さない）
+  const PROPOSAL = "m12";      // 最終提言を書く案件ノート
   let selected = "";
   let timer = null;
 
@@ -218,18 +223,20 @@
       }).join("");
       const time = r.receivedAt ? new Date(r.receivedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) : "";
       return `<tr class="${r.studentId === selected ? "bg-sky-50" : "hover:bg-slate-50"}">
-        <td class="p-2 sticky left-0 bg-white whitespace-nowrap min-w-[8rem]"><button type="button" data-sid="${esc(r.studentId)}" class="stu-btn text-left font-extrabold text-sky-800 underline">${esc(r.name)}</button>${cmtItems(r.studentId).length ? ' <span title="コメントあり">💬</span>' : ""}<div class="text-[10px] text-slate-500">${esc(r.dept)}</div></td>
+        <td class="p-2 sticky left-0 bg-white whitespace-nowrap min-w-[8rem]"><button type="button" data-sid="${esc(r.studentId)}" class="stu-btn text-left font-extrabold text-sky-800 underline">${esc(r.name)}</button>${cmtOf(r.studentId, PROPOSAL) ? ' <span title="最終提言にコメントあり">💬</span>' : ""}<div class="text-[10px] text-slate-500">${esc(r.dept)}</div></td>
         <td class="p-2 text-center font-bold">${esc((r.currentModule || "").toUpperCase())}</td>${cells}<td class="p-2 text-center text-slate-500">${esc(time)}</td></tr>`;
     }).join("");
     document.querySelectorAll(".stu-btn").forEach((b) => b.addEventListener("click", () => {
       if (detailDirty && b.dataset.sid !== selected && !confirm("書きかけのコメントがあります。保存せずにほかの人を開きますか？")) return;
       detailDirty = false; selected = b.dataset.sid; render();
     }));
-    $("cmt-count").textContent = `コメントあり ${Object.keys(comments).length} 名 ／ 受講者 ${list.length} 名`;
+    const nProp = list.filter((r) => r.labResponses && r.labResponses[PROPOSAL]).length;
+    const nCmt = list.filter((r) => cmtOf(r.studentId, PROPOSAL)).length;
+    $("cmt-count").textContent = `最終提言 ${nProp} 名提出 ／ コメント済み ${nCmt} 名 ／ 受講者 ${list.length} 名`;
     if (!detailDirty) renderDetail();
+    if (!listDirty.size) renderProposals(list);
   }
 
-  const cmtItems = (sid) => Object.entries((comments[sid] && comments[sid].items) || {}).filter(([, v]) => v);
   const cmtOf = (sid, k) => ((comments[sid] && comments[sid].items) || {})[k] || "";
 
   function renderDetail() {
@@ -242,17 +249,15 @@
       return `<tr class="align-top"><td class="p-2 font-bold whitespace-nowrap">${id.toUpperCase()} ${esc(t)}</td>
         <td class="p-2 whitespace-nowrap">${esc(choiceText(a)) || "－"}</td><td class="p-2 whitespace-nowrap">${esc(choiceText(b)) || "－"}</td>
         <td class="p-2 whitespace-pre-wrap">${lab ? esc(lab) : '<span class="text-slate-400">－</span>'}</td>
-        <td class="p-2 min-w-[16rem]">${lab || cmtOf(r.studentId, id) ? `<textarea data-k="${id}" rows="3" class="cmt-input w-full border border-violet-200 rounded p-1.5 text-xs">${esc(cmtOf(r.studentId, id))}</textarea>` : '<span class="text-slate-400">－</span>'}</td></tr>`;
+        <td class="p-2 min-w-[16rem]">${id === PROPOSAL && (lab || cmtOf(r.studentId, id)) ? `<textarea data-k="${id}" rows="3" class="cmt-input w-full border border-violet-200 rounded p-1.5 text-xs">${esc(cmtOf(r.studentId, id))}</textarea>` : '<span class="text-slate-400">－</span>'}</td></tr>`;
     }).join("");
     box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-extrabold">👤 ${esc(r.name)} <span class="text-xs text-slate-500 font-normal">${esc(r.dept)}</span></h2>
         <button type="button" id="btn-close-detail" class="text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1 rounded font-bold">閉じる</button></div>
       <p class="text-[11px] text-slate-500">導入・確認は「○/× (選んだ番号)」。演習の記録は受講者が保存した文章です。</p>
       <div class="overflow-x-auto border border-slate-200 rounded-lg"><table class="w-full text-xs border-collapse">
-        <thead class="bg-slate-100"><tr><th class="p-2 text-left">モジュール</th><th class="p-2 text-left">導入</th><th class="p-2 text-left">確認</th><th class="p-2 text-left">演習の記録（案件ノート）</th><th class="p-2 text-left">コメント（受講者のまとめに入る）</th></tr></thead>
+        <thead class="bg-slate-100"><tr><th class="p-2 text-left">モジュール</th><th class="p-2 text-left">導入</th><th class="p-2 text-left">確認</th><th class="p-2 text-left">演習の記録（案件ノート）</th><th class="p-2 text-left">最終提言へのコメント</th></tr></thead>
         <tbody class="divide-y divide-slate-200">${rows}</tbody></table></div>
-      <label class="block text-xs font-bold text-violet-900">全体へのひとこと
-        <textarea data-k="overall" rows="2" class="cmt-input mt-1 w-full border border-violet-200 rounded p-1.5 text-xs font-normal">${esc(cmtOf(r.studentId, "overall"))}</textarea></label>
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" id="btn-cmt-one" class="bg-violet-700 hover:bg-violet-600 text-white text-xs font-extrabold px-3 py-2 rounded-lg">この人のコメントを保存</button>
         <span id="cmt-one-msg" class="text-xs font-bold"></span>
@@ -261,6 +266,7 @@
     $("btn-cmt-one").addEventListener("click", async () => {
       const items = {};
       box.querySelectorAll(".cmt-input").forEach((el) => { items[el.dataset.k] = el.value.trim(); });
+      if (!Object.keys(items).length) return;
       const ok = await saveComments({ [r.studentId]: items }, $("cmt-one-msg"));
       if (ok) { detailDirty = false; render(); $("cmt-one-msg").className = "text-xs font-bold text-emerald-700"; $("cmt-one-msg").textContent = "保存しました。"; }
     });
@@ -304,14 +310,43 @@
     }
   }
   function commentSource() {
-    // コメントを書くための材料：演習の記録（自由記述）がある人・モジュールだけ
-    const title = Object.fromEntries(MODS);
-    const students = Object.values(records).map((r) => {
-      const labs = {};
-      MODS.forEach(([id]) => { if (r.labResponses && r.labResponses[id]) labs[id] = { module: title[id], text: r.labResponses[id] }; });
-      return { studentId: r.studentId, name: r.name, labs, existingComments: (comments[r.studentId] && comments[r.studentId].items) || {} };
-    }).filter((s) => Object.keys(s.labs).length);
-    return JSON.stringify({ day: $("day-select").value, students }, null, 2);
+    // コメントを書くための材料：最終提言（M12 の案件ノート）を書いた人だけ
+    const onlyNew = $("cmt-only-new").checked;
+    const students = Object.values(records)
+      .filter((r) => r.labResponses && r.labResponses[PROPOSAL])
+      .filter((r) => !onlyNew || !cmtOf(r.studentId, PROPOSAL))
+      .map((r) => ({ studentId: r.studentId, name: r.name, proposal: r.labResponses[PROPOSAL], currentComment: cmtOf(r.studentId, PROPOSAL) }));
+    return JSON.stringify({ day: $("day-select").value, task: "最終提言（空・雨・傘）へのコメント", answerFormat: { "stu_xxx": "コメント" }, students }, null, 2);
+  }
+  function renderProposals(list) {
+    const box = $("proposal-list");
+    const withProp = list.filter((r) => r.labResponses && r.labResponses[PROPOSAL]);
+    const without = list.filter((r) => !(r.labResponses && r.labResponses[PROPOSAL]));
+    box.innerHTML = withProp.map((r) => `
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2 border border-slate-200 rounded-lg p-2 ${cmtOf(r.studentId, PROPOSAL) ? "bg-violet-50/50" : "bg-amber-50/60"}">
+        <div class="md:col-span-2 text-xs font-extrabold">${esc(r.name)}<div class="text-[10px] text-slate-500 font-normal">${esc(r.dept)}</div></div>
+        <div class="md:col-span-5 text-xs whitespace-pre-wrap bg-white border border-slate-100 rounded p-2">${esc(r.labResponses[PROPOSAL])}</div>
+        <div class="md:col-span-5 space-y-1">
+          <textarea data-sid="${esc(r.studentId)}" rows="4" class="prop-cmt w-full border border-violet-200 rounded p-1.5 text-xs" placeholder="（コメントはまだありません）">${esc(cmtOf(r.studentId, PROPOSAL))}</textarea>
+          <div class="flex items-center gap-2"><button type="button" data-sid="${esc(r.studentId)}" class="prop-save bg-violet-700 hover:bg-violet-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded">保存</button><span class="prop-msg text-[11px] font-bold"></span></div>
+        </div>
+      </div>`).join("") + (without.length ? `<p class="text-[11px] text-slate-500">まだ最終提言がない人：${without.map((r) => esc(r.name)).join("、")}</p>` : "");
+    if (!list.length) box.innerHTML = '<p class="text-[11px] text-slate-500">まだ受講者の記録がありません。</p>';
+    box.querySelectorAll(".prop-cmt").forEach((el) => el.addEventListener("input", () => {
+      listDirty.add(el.dataset.sid);
+      const m = el.parentElement.querySelector(".prop-msg");
+      m.className = "prop-msg text-[11px] font-bold text-amber-700"; m.textContent = "（未保存）";
+    }));
+    box.querySelectorAll(".prop-save").forEach((b) => b.addEventListener("click", async () => {
+      const sid = b.dataset.sid;
+      const ta = box.querySelector(`.prop-cmt[data-sid="${sid}"]`);
+      const m = b.parentElement.querySelector(".prop-msg");
+      if (await saveComments({ [sid]: { [PROPOSAL]: ta.value.trim() } }, m)) {
+        listDirty.delete(sid);
+        m.textContent = "保存しました。";
+        if (!listDirty.size) render();
+      }
+    }));
   }
   $("btn-cmt-source").addEventListener("click", () => {
     const pre = $("cmt-source");
@@ -319,7 +354,7 @@
     pre.classList.remove("hidden");
   });
   $("btn-cmt-copy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(commentSource()); $("cmt-msg").className = "text-xs font-bold text-emerald-700"; $("cmt-msg").textContent = "記録をコピーしました。"; }
+    try { await navigator.clipboard.writeText(commentSource()); $("cmt-msg").className = "text-xs font-bold text-emerald-700"; $("cmt-msg").textContent = "提言をコピーしました。"; }
     catch (e) { $("cmt-msg").className = "text-xs font-bold text-rose-700"; $("cmt-msg").textContent = "コピーできませんでした。①で表示して選んでください。"; }
   });
   $("btn-cmt-save").addEventListener("click", async () => {
@@ -330,7 +365,10 @@
       return;
     }
     if (obj && obj.comments && typeof obj.comments === "object") obj = obj.comments;
-    if (await saveComments(obj, $("cmt-msg"))) { $("cmt-bulk").value = ""; render(); }
+    // { stu_xxx: "コメント" } の形は、最終提言へのコメントとして受け取る
+    const norm = {};
+    for (const [sid, v] of Object.entries(obj || {})) norm[sid] = typeof v === "string" ? { [PROPOSAL]: v } : v;
+    if (await saveComments(norm, $("cmt-msg"))) { $("cmt-bulk").value = ""; listDirty.clear(); render(); }
   });
 
   // ---- アンケートの案内 ----

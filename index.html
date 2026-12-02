@@ -5303,7 +5303,7 @@
           ${quizRow("導入クイズ", m.preQuiz, pre)}
           ${quizRow("確認クイズ", m.postQuiz, post)}
           ${m.record ? `<div class="note"><div class="ql">案件ノート${m.record.tag ? "【" + esc(m.record.tag) + "】" : ""}：${esc(m.record.prompt)}</div><div class="txt">${lab ? esc(lab) : "（記録なし）"}</div></div>` : (lab ? `<div class="note"><div class="ql">演習の記録</div><div class="txt">${esc(lab)}</div></div>` : "")}
-          ${cmtItems[m.id] ? `<div class="cmt"><div class="cl">💬 講師（AI）からのコメント</div><div>${esc(cmtItems[m.id])}</div></div>` : ""}
+          ${m.id !== "m12" && cmtItems[m.id] ? `<div class="cmt"><div class="cl">💬 講師（AI）からのコメント</div><div>${esc(cmtItems[m.id])}</div></div>` : ""}
         </section>`;
       }).join("");
       const note = caseNoteText();
@@ -5343,6 +5343,9 @@
   <div>確認クイズ<b>${postOk} / ${postN} 正解</b></div>
   <div>案件ノートの記録<b>${Object.values(studentState.labResponses || {}).filter(Boolean).length} 件</b></div>
 </div>
+${studentState.labResponses.m12 || cmtItems.m12 ? `<h3>📣 あなたの最終提言</h3>
+<div class="case">${studentState.labResponses.m12 ? esc(studentState.labResponses.m12) : "（記録なし）"}</div>
+${cmtItems.m12 ? `<div class="cmt"><div class="cl">💬 最終提言へのコメント（講師・AI）</div><div>${esc(cmtItems.m12)}</div></div>` : ""}` : ""}
 ${cmtItems.overall ? `<div class="cmt"><div class="cl">💬 講師（AI）から、全体へのひとこと</div><div>${esc(cmtItems.overall)}</div></div>` : ""}
 ${Object.values(cmtItems).some(Boolean) ? `<p class="cmt-note">💬 のコメントは、講師の確認のもとで AI（Claude）が書いたものです。正解を示すものではなく、ふり返りのヒントとしてお読みください。</p>` : ""}
 <h3>📒 案件ノート（空・雨・傘）</h3>

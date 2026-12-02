@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>講師モニター</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif; background: #f1f5f9; }
+    .cell { min-width: 3.6rem; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900">
+  <header class="bg-slate-900 text-white sticky top-0 z-20 shadow">
+    <div class="w-full px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded">INSTRUCTOR</span>
+        <h1 class="text-base sm:text-lg font-extrabold inline-block ml-2">講師モニター（受講者の進捗と回答）</h1>
+      </div>
+      <div id="hdr-controls" class="hidden flex flex-wrap items-center gap-2 text-xs">
+        <label class="flex items-center gap-1">日付
+          <select id="day-select" class="text-slate-900 rounded px-2 py-1"></select>
+        </label>
+        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="auto-refresh" checked> 15秒ごとに更新</label>
+        <button type="button" id="btn-refresh" class="bg-sky-600 hover:bg-sky-500 px-3 py-1.5 rounded font-bold">🔄 更新</button>
+        <button type="button" id="btn-csv" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded font-bold">⬇ CSV</button>
+        <button type="button" id="btn-logout" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded font-bold">ロック</button>
+        <span id="last-updated" class="text-slate-300"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 講師キーの入力 -->
+  <section id="login-view" class="max-w-md mx-auto mt-16 bg-white rounded-xl border border-slate-200 shadow p-6 space-y-3">
+    <h2 class="font-extrabold">講師キーを入力してください</h2>
+    <p class="text-xs text-slate-600">Cloudflare に設定した講師キー（INSTRUCTOR_KEY）です。このタブを閉じると、もう一度入力が必要です。</p>
+    <input id="key-input" type="password" autocomplete="off" class="w-full border-2 border-slate-300 focus:border-amber-500 rounded-lg px-3 py-2" placeholder="講師キー">
+    <button type="button" id="btn-login" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2 rounded-lg">開く</button>
+    <p id="login-msg" class="text-xs font-bold text-rose-700"></p>
+  </section>
+
+  <main id="app-view" class="hidden w-full px-3 sm:px-5 py-4 space-y-4">
+    <!-- アンケートの案内 -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-extrabold text-sm">📝 研修アンケートの案内</h2>
+        <span id="survey-state" class="text-xs font-bold"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <input id="survey-url" type="url" class="flex-1 min-w-[16rem] border border-slate-300 rounded-lg px-3 py-1.5" placeholder="https://forms.example.com/...（アンケートのURL）">
+        <button type="button" id="btn-survey-open" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3 py-2 rounded-lg">受講者に表示する</button>
+        <button type="button" id="btn-survey-close" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold px-3 py-2 rounded-lg">表示をやめる</button>
+      </div>
+      <p class="text-[11px] text-slate-500">「受講者に表示する」を押すと、1分以内に受講者の画面へ回答をお願いする画面が出ます。回答済みと押した人には再表示しません。</p>
+      <p id="survey-msg" class="text-xs font-bold"></p>
+    </section>
+
+    <!-- 全体の数字 -->
+    <section id="kpi-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></section>
+
+    <!-- 進捗表 -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-extrabold text-sm">📋 受講者 × モジュールの進捗</h2>
+        <p class="text-[11px] text-slate-500">各セル：導入（○正解 ×不正解）／確認（○×）／📝演習の記録。名前を押すと回答の詳細が出ます。</p>
+      </div>
+      <div class="overflow-auto border border-slate-200 rounded-lg max-h-[60vh]">
+        <table class="w-full text-xs border-collapse">
+          <thead id="grid-head" class="bg-slate-800 text-white sticky top-0"></thead>
+          <tbody id="grid-body" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+      <p id="empty-msg" class="hidden text-sm text-slate-500 py-6 text-center">まだ受講者の記録がありません。受講者がサイトで名前を設定して回答すると、ここに出ます。</p>
+    </section>
+
+    <!-- 受講者の詳細 -->
+    <section id="detail-box" class="hidden bg-white rounded-xl border-2 border-sky-300 shadow-sm p-4 space-y-3"></section>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+  const MODS = [
+    ["m1", "DS検定と3スキル"], ["m2", "AI利活用・疑似相関"], ["m3", "個人情報・倫理"], ["m4", "データドリブン・空雨傘"],
+    ["m5", "MECE・データ入手"], ["m6", "データ確認・4グラフ"], ["m7", "基本統計量・加工"], ["m8", "確率・推測統計"],
+    ["m9", "線形代数・微積分・ML"], ["m10", "データ基盤・DB"], ["m11", "SQL・サンプリング"], ["m12", "セキュリティ・まとめ"]
+  ];
+  const KEY_STORE = "ds_instructor_key";
+  let key = "";
+  let records = {};
+  let selected = "";
+  let timer = null;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const api = async (path, opts = {}) => {
+    const res = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", "X-Instructor-Key": key, ...(opts.headers || {}) } });
+    if (res.status === 401) throw new Error("unauthorized");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+    return data;
+  };
+  const choiceText = (a) => {
+    if (!a) return "";
+    const c = Array.isArray(a.choices) ? a.choices.map((x) => x + 1).join("・") : (Number.isFinite(a.choice) ? a.choice + 1 : "");
+    return `${a.correct ? "○" : "×"}${c ? "(" + c + ")" : ""}`;
+  };
+
+  // ---- 講師キー ----
+  async function login(k) {
+    key = k;
+    try {
+      await api("/api/auth");
+      try { sessionStorage.setItem(KEY_STORE, k); } catch (e) {}
+      $("login-view").classList.add("hidden");
+      $("app-view").classList.remove("hidden");
+      $("hdr-controls").classList.remove("hidden");
+      await loadDays();
+      await Promise.all([loadRecords(), loadSettings()]);
+      startTimer();
+    } catch (e) {
+      key = "";
+      try { sessionStorage.removeItem(KEY_STORE); } catch (err) {}
+      $("login-msg").textContent = e.message === "unauthorized" ? "講師キーが違うか、サーバーに講師キーが設定されていません。" : "サーバーにつながりません（" + e.message + "）";
+    }
+  }
+  $("btn-login").addEventListener("click", () => login($("key-input").value.trim()));
+  $("key-input").addEventListener("keydown", (e) => { if (e.key === "Enter") login($("key-input").value.trim()); });
+  $("btn-logout").addEventListener("click", () => { try { sessionStorage.removeItem(KEY_STORE); } catch (e) {} location.reload(); });
+
+  // ---- 日付 ----
+  async function loadDays() {
+    const d = await api("/api/days");
+    const days = Object.keys(d.days || {});
+    if (!days.includes(d.today)) days.push(d.today);
+    days.sort().reverse();
+    $("day-select").innerHTML = days.map((x) => `<option value="${esc(x)}">${esc(x)}${x === d.today ? "（今日）" : ""}${d.days[x] ? " " + d.days[x] + "名" : ""}</option>`).join("");
+    $("day-select").value = d.today;
+  }
+  $("day-select").addEventListener("change", () => { selected = ""; loadRecords(); });
+
+  // ---- 回答の一覧 ----
+  async function loadRecords() {
+    try {
+      const d = await api("/api/records?day=" + encodeURIComponent($("day-select").value));
+      records = d.records || {};
+      render();
+      $("last-updated").textContent = "最終更新 " + new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    } catch (e) {
+      $("last-updated").textContent = "更新できませんでした（" + e.message + "）";
+    }
+  }
+  $("btn-refresh").addEventListener("click", loadRecords);
+  function startTimer() {
+    clearInterval(timer);
+    if ($("auto-refresh").checked) timer = setInterval(loadRecords, 15000);
+  }
+  $("auto-refresh").addEventListener("change", startTimer);
+
+  function stats(r) {
+    let pre = 0, preOk = 0, post = 0, postOk = 0, labs = 0;
+    MODS.forEach(([id]) => {
+      const a = r.preAnswers && r.preAnswers[id], b = r.postAnswers && r.postAnswers[id];
+      if (a) { pre++; if (a.correct) preOk++; }
+      if (b) { post++; if (b.correct) postOk++; }
+      if (r.labResponses && r.labResponses[id]) labs++;
+    });
+    return { pre, preOk, post, postOk, labs, done: MODS.filter(([id]) => r.postAnswers && r.postAnswers[id]).length };
+  }
+
+  function render() {
+    const list = Object.values(records).sort((a, b) => String(a.name).localeCompare(String(b.name), "ja"));
+    $("empty-msg").classList.toggle("hidden", list.length > 0);
+    // KPI
+    const all = list.map(stats);
+    const sum = (f) => all.reduce((s, x) => s + f(x), 0);
+    const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "-");
+    const kpi = [
+      ["受講者", list.length + " 名"],
+      ["平均の進み（確認クイズまで）", list.length ? (sum((x) => x.done) / list.length).toFixed(1) + " / 12" : "-"],
+      ["導入クイズの正答率", pct(sum((x) => x.preOk), sum((x) => x.pre))],
+      ["確認クイズの正答率", pct(sum((x) => x.postOk), sum((x) => x.post))],
+    ];
+    $("kpi-row").innerHTML = kpi.map(([l, v]) => `<div class="bg-white rounded-xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500 font-bold">${esc(l)}</div><div class="text-xl font-extrabold">${esc(v)}</div></div>`).join("");
+    // 表
+    $("grid-head").innerHTML = `<tr><th class="p-2 text-left sticky left-0 bg-slate-800 whitespace-nowrap min-w-[8rem]">受講者</th><th class="p-2">今いる場所</th>${MODS.map(([id, t]) => `<th class="p-2 cell" title="${esc(t)}">${id.toUpperCase()}<div class="font-normal text-[10px] text-slate-300">${esc(t)}</div></th>`).join("")}<th class="p-2">更新</th></tr>`;
+    $("grid-body").innerHTML = list.map((r) => {
+      const cells = MODS.map(([id]) => {
+        const a = r.preAnswers && r.preAnswers[id], b = r.postAnswers && r.postAnswers[id], lab = r.labResponses && r.labResponses[id];
+        if (!a && !b && !lab) return `<td class="p-1.5 text-center text-slate-300">－</td>`;
+        const mark = (x) => !x ? `<span class="text-slate-300">・</span>` : x.correct ? `<span class="text-emerald-700 font-extrabold">○</span>` : `<span class="text-rose-600 font-extrabold">×</span>`;
+        return `<td class="p-1.5 text-center whitespace-nowrap ${b ? "bg-emerald-50" : "bg-amber-50"}">${mark(a)}/${mark(b)}${lab ? " 📝" : ""}</td>`;
+      }).join("");
+      const time = r.receivedAt ? new Date(r.receivedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) : "";
+      return `<tr class="${r.studentId === selected ? "bg-sky-50" : "hover:bg-slate-50"}">
+        <td class="p-2 sticky left-0 bg-white whitespace-nowrap min-w-[8rem]"><button type="button" data-sid="${esc(r.studentId)}" class="stu-btn text-left font-extrabold text-sky-800 underline">${esc(r.name)}</button><div class="text-[10px] text-slate-500">${esc(r.dept)}</div></td>
+        <td class="p-2 text-center font-bold">${esc((r.currentModule || "").toUpperCase())}</td>${cells}<td class="p-2 text-center text-slate-500">${esc(time)}</td></tr>`;
+    }).join("");
+    document.querySelectorAll(".stu-btn").forEach((b) => b.addEventListener("click", () => { selected = b.dataset.sid; render(); }));
+    renderDetail();
+  }
+
+  function renderDetail() {
+    const r = records[selected];
+    const box = $("detail-box");
+    if (!r) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    const rows = MODS.map(([id, t]) => {
+      const a = r.preAnswers && r.preAnswers[id], b = r.postAnswers && r.postAnswers[id], lab = r.labResponses && r.labResponses[id];
+      return `<tr class="align-top"><td class="p-2 font-bold whitespace-nowrap">${id.toUpperCase()} ${esc(t)}</td>
+        <td class="p-2 whitespace-nowrap">${esc(choiceText(a)) || "－"}</td><td class="p-2 whitespace-nowrap">${esc(choiceText(b)) || "－"}</td>
+        <td class="p-2 whitespace-pre-wrap">${lab ? esc(lab) : '<span class="text-slate-400">－</span>'}</td></tr>`;
+    }).join("");
+    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-extrabold">👤 ${esc(r.name)} <span class="text-xs text-slate-500 font-normal">${esc(r.dept)}</span></h2>
+        <button type="button" id="btn-close-detail" class="text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1 rounded font-bold">閉じる</button></div>
+      <p class="text-[11px] text-slate-500">導入・確認は「○/× (選んだ番号)」。演習の記録は受講者が保存した文章です。</p>
+      <div class="overflow-x-auto border border-slate-200 rounded-lg"><table class="w-full text-xs border-collapse">
+        <thead class="bg-slate-100"><tr><th class="p-2 text-left">モジュール</th><th class="p-2 text-left">導入</th><th class="p-2 text-left">確認</th><th class="p-2 text-left">演習の記録（案件ノート）</th></tr></thead>
+        <tbody class="divide-y divide-slate-200">${rows}</tbody></table></div>`;
+    $("btn-close-detail").addEventListener("click", () => { selected = ""; render(); });
+  }
+
+  // ---- CSV ----
+  $("btn-csv").addEventListener("click", () => {
+    const q = (s) => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+    const head = ["名前", "所属", "今いる場所"].concat(...MODS.map(([id]) => [id + "導入", id + "確認", id + "演習の記録"]));
+    const lines = [head.map(q).join(",")];
+    Object.values(records).forEach((r) => {
+      lines.push([r.name, r.dept, r.currentModule].concat(...MODS.map(([id]) => [choiceText(r.preAnswers && r.preAnswers[id]), choiceText(r.postAnswers && r.postAnswers[id]), (r.labResponses && r.labResponses[id]) || ""])).map(q).join(","));
+    });
+    const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `受講者回答_${$("day-select").value}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // ---- アンケートの案内 ----
+  async function loadSettings() {
+    const s = await (await fetch("/api/settings")).json();
+    $("survey-url").value = s.surveyUrl || "";
+    showSurveyState(s);
+  }
+  function showSurveyState(s) {
+    $("survey-state").innerHTML = s.surveyOpen
+      ? '<span class="text-emerald-700">● 受講者に表示中</span>'
+      : '<span class="text-slate-500">○ 表示していません</span>';
+  }
+  async function saveSurvey(open) {
+    $("survey-msg").textContent = "";
+    try {
+      const s = await api("/api/settings", { method: "PUT", body: JSON.stringify({ surveyUrl: $("survey-url").value.trim(), surveyOpen: open }) });
+      showSurveyState(s);
+      $("survey-msg").className = "text-xs font-bold text-emerald-700";
+      $("survey-msg").textContent = open ? (s.surveyOpen ? "受講者の画面に表示します。" : "URL を入力してください。") : "表示をやめました。";
+    } catch (e) {
+      $("survey-msg").className = "text-xs font-bold text-rose-700";
+      $("survey-msg").textContent = "保存できませんでした：" + e.message;
+    }
+  }
+  $("btn-survey-open").addEventListener("click", () => saveSurvey(true));
+  $("btn-survey-close").addEventListener("click", () => saveSurvey(false));
+
+  // 同じタブで開き直したときは、入力済みのキーで開く
+  let saved = "";
+  try { saved = sessionStorage.getItem(KEY_STORE) || ""; } catch (e) {}
+  if (saved) login(saved);
+})();
+</script>
+</body>
+</html>

@@ -41,11 +41,24 @@ sql.js 1.14.2 の本体は `assets/vendor/sql.js-1.14.2/` に同梱している�
 
 サイトは CSV を読み込むため、ファイルを直接開く（file://）と動きません。公開サイトか、`python3 -m http.server` などのローカルサーバーで開いてください。
 
-## Cloudflare Pages
-静的サイトとして公開できます。
-- Framework preset: None
-- Build command: 空欄
-- Build output directory: `/`
+## Cloudflare Workers（公開と講師モニター）
+`wrangler.jsonc` で、静的ファイルと小さなサーバー（`worker/index.js`）を一緒に公開します。`/api/*` だけをサーバーが処理し、それ以外はそのままファイルを返します。`.assetsignore` に書いたファイル（サーバーのコードや設定）は公開しません。
+
+| URL | 内容 |
+|---|---|
+| `/` | 受講者サイト。名前を設定して回答すると、3秒後に記録をサーバーへ送る |
+| `/instructor.html` | 講師モニター。講師キーで開き、受講者ごとの進捗・回答・演習の記録を見る。研修アンケートの URL を入力して「受講者に表示する」と、1分以内に受講者の画面にお願いの画面が出る |
+| `/api/records` | 受講者の記録の保存（POST）と一覧（GET・講師キーが必要） |
+| `/api/settings` | アンケートの URL（GET は誰でも、PUT は講師キーが必要） |
+
+記録は Durable Object（SQLite）に、日本時間の日付ごとに保存します。
+
+### 最初に1回だけ行う設定
+1. Cloudflare の管理画面 → Workers & Pages → `certificateofdatascientist` → Settings → Variables and Secrets
+2. 「Add」で Type を **Secret**、名前を `INSTRUCTOR_KEY`、値を講師キー（8文字以上、推測されにくいもの）にして保存
+3. 講師キーを設定するまでは、講師モニターは開けません（受講者サイトは使えます）
+
+講師キーはこのリポジトリには書きません。
 
 ## Version History
 | Version | 内容 |

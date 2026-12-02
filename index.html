@@ -4395,24 +4395,25 @@
               </div>
             </div>
             <div id="m11-panel-sample" class="space-y-3"></div>
-            <div id="m11-panel-sql" class="hidden space-y-3">
-            <span class="text-xs font-bold text-sky-800">ブラウザの中で本物の SQLite が動いています。自由に書き換えて実行できます</span>
-            <p class="text-xs text-slate-600">テーブル：<code>wait_times</code>（待ち時間）・<code>survey</code>（アンケート）・<code>daily_ops</code>（日別運営）・<code>students</code>・<code>club</code>（スライド p.153）。②と③を比べて、次回アンケートの回答者をどう選べばよいか考えましょう。</p>
+            <div id="m11-panel-sql" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            <div class="lg:col-span-2 space-y-3 min-w-0">
+            <span class="text-xs font-bold text-sky-800">ブラウザの中で本物の SQLite が動いています。右の一覧の表名・項目名をクリックすると、SQL 欄に入ります。</span>
             <div id="m11-mission" class="space-y-2"></div>
-            <div class="text-xs font-bold text-slate-700 pt-1">📖 お手本・自由に試す（クリックすると SQL 欄に入ります）</div>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              ${M11_PRESETS.map(([label, , color], i) => `<button type="button" data-idx="${i}" class="m11-sql-preset px-2.5 py-1 rounded bg-${color}-50 border border-${color}-300 font-bold text-${color}-900">${label}</button>`).join("")}
-            </div>
             <textarea id="m11-sql-input" rows="5" spellcheck="false" class="w-full font-mono text-xs bg-slate-900 text-sky-200 px-3 py-2 rounded-lg border border-slate-700">${M11_PRESETS[0][1]}</textarea>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="m11-sql-run" class="bg-[#1677a8] hover:bg-[#125e85] text-white text-xs font-extrabold px-4 py-2 rounded-lg">▶ SQL実行（Ctrl / ⌘ + Enter）</button>
               <button type="button" id="m11-sql-reset" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg">初期状態にリセット</button>
-              <a href="sql.html" class="text-xs font-bold text-sky-700 underline">広い画面の SQL Lab で開く</a>
             </div>
             <div id="m11-sql-status" class="text-xs font-bold text-slate-700">SQL エンジンを読み込んでいます…</div>
             <div class="overflow-x-auto max-h-60 border border-slate-200 rounded-lg bg-white">
               <table id="m11-sql-table" class="w-full text-xs text-left border-collapse [&_th]:bg-slate-800 [&_th]:text-white [&_th]:p-2 [&_th]:sticky [&_th]:top-0 [&_td]:p-2 [&_td]:border-b [&_td]:border-slate-200"></table>
             </div>
+            </div>
+            <aside class="lg:sticky lg:top-24 border border-slate-200 rounded-xl bg-white p-3 text-xs space-y-2 max-h-[75vh] overflow-y-auto">
+              <div class="font-extrabold text-slate-900">📚 テーブルと項目の一覧</div>
+              <div class="text-[11px] text-slate-500">クリックすると、SQL 欄のカーソルの位置に入ります。</div>
+              <div id="m11-fields" class="space-y-3">読み込んでいます…</div>
+            </aside>
             </div>
           </div>
           ${renderLabSaveBox(m, "", "")}
@@ -4456,9 +4457,6 @@
             tblEl.innerHTML = "";
           }
         };
-        box.querySelectorAll(".m11-sql-preset").forEach((btn) => {
-          btn.addEventListener("click", () => { inputEl.value = M11_PRESETS[Number(btn.dataset.idx)][1]; runM11Sql(); });
-        });
         document.getElementById("m11-sql-run").addEventListener("click", runM11Sql);
         inputEl.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runM11Sql(); } });
         document.getElementById("m11-sql-reset").addEventListener("click", () => {
@@ -4467,6 +4465,41 @@
           sqlCtx.db = ParkSQL.build(sqlCtx.SQL, sqlCtx.park);
           runM11Sql();
         });
+        // ---- 右側：テーブルと項目の一覧（クリックで SQL 欄に入れる）----
+        const COL_JA = {
+          date: "日付", year: "年", day_of_week: "曜日", weather: "天気（sunny/cloudy/rainy）", temperature_c: "気温（℃）", is_weekend: "週末（1/0）", is_holiday: "祝日（1/0）", event_flag: "イベント日（1/0）", park_visitors: "来園者数",
+          record_id: "記録ID", attraction: "アトラクション名", category: "分類（thrill/family/kids など）", hour: "時間帯（時）", capacity_per_hour: "1時間の輸送力", wait_time_min: "公式の待ち時間（分）", wait_standby_min: "一般列の待ち時間（分）", priority_riders_pct: "優先パス利用者の割合", downtime_flag: "運休（1/0）", satisfaction_1to5: "満足度（1〜5）", food_sales_yen: "飲食売上（円）",
+          response_id: "回答ID", channel: "回答方法（paper/app）", age_group: "年代", companion: "同行者", visit_type: "来園区分（初回/リピート）", priority_pass: "優先パスを買った（1/0）", overall_sat: "総合満足度（1〜5）", wait_sat: "待ち時間への満足度（1〜5）", food_sat: "食事への満足度（1〜5）", would_return: "また来たい（1/0）", complaint_flag: "苦情あり（1/0）", free_text: "自由記述",
+          food_sales_yen_total: "飲食売上の合計（円）", downtime_count: "運休の回数", priority_pass_sold: "優先パスの販売数", survey_channel: "その日の回答方法",
+          student_id: "学生ID", l_name: "姓", f_name: "名", birth_date: "誕生日", pref: "都道府県", height: "身長（cm）", club_id: "部活ID", club_name: "部活名",
+        };
+        const TBL_JA = { wait_times: "待ち時間（1行＝日付×アトラクション×時間帯）", survey: "アンケート（1行＝回答1件）", daily_ops: "日別運営記録（1行＝1日）", students: "学生（スライド p.153）", club: "部活（スライド p.153）" };
+        const insertAtCursor = (text) => {
+          const ta = inputEl;
+          const st = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+          const en = ta.selectionEnd == null ? st : ta.selectionEnd;
+          const before = ta.value.slice(0, st);
+          const sp = before && !/[\s(,.]$/.test(before) ? " " : "";
+          ta.value = before + sp + text + ta.value.slice(en);
+          const pos = (before + sp + text).length;
+          ta.focus(); ta.setSelectionRange(pos, pos);
+        };
+        const renderFields = () => {
+          const el = document.getElementById("m11-fields");
+          if (!el || !sqlCtx) return;
+          const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          el.innerHTML = ["survey", "wait_times", "daily_ops", "students", "club"].map((t) => {
+            const r = sqlCtx.db.exec(`PRAGMA table_info("${t}")`)[0];
+            const n = sqlCtx.db.exec(`SELECT COUNT(*) FROM "${t}"`)[0].values[0][0];
+            const cols = r ? r.values.map((v) => ({ name: v[1], type: v[2] })) : [];
+            return `<div>
+              <button type="button" data-ins="${t}" class="m11-ins w-full text-left font-extrabold text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded px-2 py-1">${t} <span class="font-normal text-slate-500">${n.toLocaleString()}行</span></button>
+              <div class="text-[10px] text-slate-500 px-1 py-0.5">${TBL_JA[t] || ""}</div>
+              <div class="space-y-0.5">${cols.map((c) => `<button type="button" data-ins="${esc(c.name)}" class="m11-ins w-full text-left flex items-baseline justify-between gap-2 px-2 py-0.5 rounded hover:bg-amber-50 border border-transparent hover:border-amber-200"><span><code class="font-bold text-slate-900">${esc(c.name)}</code> <span class="text-[10px] text-slate-400">${c.type}</span></span><span class="text-[10px] text-slate-500 text-right">${COL_JA[c.name] || ""}</span></button>`).join("")}</div>
+            </div>`;
+          }).join("");
+          el.querySelectorAll(".m11-ins").forEach((b) => b.addEventListener("click", () => insertAtCursor(b.dataset.ins)));
+        };
         // ---- 課題：マーケティング課の依頼に SQL で答える（答え合わせつき）----
         const MISSIONS = [
           { q: "2026年6月のアンケートは、何件ありますか？", cols: "1列（件数）", tpl: "SELECT COUNT(*)\nFROM survey\nWHERE ___;",
@@ -4528,7 +4561,7 @@
           show(text, ok);
         };
         renderMission();
-        ParkSQL.open(PARK).then((c) => { sqlCtx = c; runM11Sql(); })
+        ParkSQL.open(PARK).then((c) => { sqlCtx = c; renderFields(); runM11Sql(); })
           .catch((e) => { stEl.textContent = "⚠️ SQL エンジンを読み込めませんでした：" + e.message; });
         wireLabSaveBox(m, () => "回答方法（紙・アプリ）と年代で層に分け、2026年4月の構成比に合わせて各層から抽出する（層化抽出）。");
         return;

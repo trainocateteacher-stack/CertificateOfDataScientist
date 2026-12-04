@@ -116,6 +116,19 @@
     </div>
   </header>
 
+  <!-- 講師（AI）からのコメントのお知らせ（自分の分のコメントがあり、まだ閉じていないときだけ出る） -->
+  <div id="comment-notice" class="hidden bg-violet-50 border-b-2 border-violet-300 px-4 py-3" role="status">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center gap-3">
+      <span class="text-2xl" aria-hidden="true">💬</span>
+      <div class="flex-1 min-w-[16rem]">
+        <p class="text-sm font-extrabold text-violet-950">講師からのコメントが届いています</p>
+        <p class="text-xs text-violet-900">「演習のまとめ」をダウンロードすると、最初のページで読めます。あなたの記録とあわせて、1つの HTML ファイルに保存されます。</p>
+      </div>
+      <button type="button" id="btn-comment-notice-download" class="bg-violet-700 hover:bg-violet-600 text-white text-sm font-extrabold px-4 py-2 rounded-lg">⬇ まとめをダウンロード</button>
+      <button type="button" id="btn-comment-notice-close" class="bg-white hover:bg-violet-100 border border-violet-300 text-violet-900 text-sm font-bold px-3 py-2 rounded-lg">閉じる</button>
+    </div>
+  </div>
+
   <!-- Main Workspace Layout -->
   <div class="flex-1 w-full px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
@@ -6034,11 +6047,44 @@ ${modules}
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      markCommentNoticeSeen(cmt);
     }
     ["btn-download-summary", "btn-download-summary-2"].forEach((id) => {
       const b = document.getElementById(id);
       if (b) b.addEventListener("click", downloadSummary);
     });
+
+    // ---- 講師（AI）からのコメントのお知らせ ----
+    // サイトを開いたときに1回だけ、自分の分のコメントがあるかを確かめる。
+    // 閉じる・ダウンロードしたら、同じコメント（updatedAt が同じ）ではもう出さない。書き直されたら、また出す。
+    const COMMENT_SEEN_KEY = "ds_comment_notice_seen";
+    function commentStamp(cmt) {
+      const items = (cmt && cmt.items) || {};
+      if (!Object.values(items).some((v) => String(v || "").trim())) return "";
+      return String(cmt.day || "") + "|" + String(cmt.updatedAt || "");
+    }
+    function showCommentNotice(on) {
+      const el = document.getElementById("comment-notice");
+      if (el) el.classList.toggle("hidden", !on);
+    }
+    function markCommentNoticeSeen(cmt) {
+      const stamp = commentStamp(cmt);
+      if (stamp) { try { localStorage.setItem(COMMENT_SEEN_KEY, stamp); } catch (e) {} }
+      showCommentNotice(false);
+    }
+    let lastCommentCheck = null;
+    async function checkCommentNotice() {
+      if (!studentState.name) return;
+      const cmt = await fetchMyComments();
+      const stamp = commentStamp(cmt);
+      if (!stamp) return;
+      let seen = "";
+      try { seen = localStorage.getItem(COMMENT_SEEN_KEY) || ""; } catch (e) {}
+      lastCommentCheck = cmt;
+      if (seen !== stamp) showCommentNotice(true);
+    }
+    document.getElementById("btn-comment-notice-download").addEventListener("click", downloadSummary);
+    document.getElementById("btn-comment-notice-close").addEventListener("click", () => markCommentNoticeSeen(lastCommentCheck));
 
     (function initSidebarToggle() {
       const KEY = "ds_sidebar_hidden";
@@ -6066,6 +6112,7 @@ ${modules}
     initEvents();
     updateHeaderStats();
     renderActiveModule();
+    checkCommentNotice();
     ParkData.loadTables(PARK_TABLES)
       .then((t) => {
         PARK = t;
